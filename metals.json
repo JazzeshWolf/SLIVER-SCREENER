@@ -9,12 +9,12 @@
    "strike": 1000,
    "type": "PE",
    "conviction": 77,
-   "ltp": 4.97,
+   "ltp": 4.3,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 12425,
-   "margin": 163954,
-   "pop": 0.95409442569225
+   "credit": 10750,
+   "margin": 158651,
+   "pop": 0.9576840515309986
   },
   "copper|2026-12-23|1400|CE": {
    "metal": "copper",
@@ -24,12 +24,12 @@
    "strike": 1400,
    "type": "CE",
    "conviction": 81,
-   "ltp": 2.9,
+   "ltp": 2.97,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 7250,
-   "margin": 138460,
-   "pop": 0.9793186435253677
+   "credit": 7425,
+   "margin": 139761,
+   "pop": 0.9803552942419528
   },
   "copper|2026-12-23|1350|CE": {
    "metal": "copper",
@@ -39,12 +39,12 @@
    "strike": 1350,
    "type": "CE",
    "conviction": 65,
-   "ltp": 4.1,
+   "ltp": 4.41,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 10250,
-   "margin": 177309,
-   "pop": 0.9492026752244219
+   "credit": 11025,
+   "margin": 180811,
+   "pop": 0.9507305545154106
   },
   "crude|2026-12-16|9000|CE": {
    "metal": "crude",
@@ -54,12 +54,12 @@
    "strike": 9000,
    "type": "CE",
    "conviction": 65,
-   "ltp": 65.85,
+   "ltp": 66.35,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 659,
-   "margin": 24814,
-   "pop": 0.9329741518346927
+   "credit": 664,
+   "margin": 24955,
+   "pop": 0.9309253690711231
   },
   "crude|2026-12-16|9100|CE": {
    "metal": "crude",
@@ -69,12 +69,12 @@
    "strike": 9100,
    "type": "CE",
    "conviction": 63,
-   "ltp": 57.95,
+   "ltp": 58.65,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 580,
-   "margin": 23932,
-   "pop": 0.9465884784424772
+   "credit": 587,
+   "margin": 24074,
+   "pop": 0.9448620061358464
   },
   "crude|2026-12-16|6650|PE": {
    "metal": "crude",
@@ -88,41 +88,56 @@
    "unit": "₹/bbl",
    "lot": "10 bbl",
    "credit": 460,
-   "margin": 24223,
-   "pop": 0.9487172547428232
+   "margin": 24164,
+   "pop": 0.9500869620032317
+  },
+  "copper|2026-12-23|980|PE": {
+   "metal": "copper",
+   "emoji": "🟠",
+   "symbol": "COPPER",
+   "expiry": "2026-12-23",
+   "strike": 980,
+   "type": "PE",
+   "conviction": 77,
+   "ltp": 2.96,
+   "unit": "₹/kg",
+   "lot": "2500 kg",
+   "credit": 7400,
+   "margin": 132582,
+   "pop": 0.9745140952682515
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-11-30T03:30:54.878Z",
-   "fingerprint": "caca303de70be4a1",
+   "lastLiveAt": "2026-11-30T03:40:45.424Z",
+   "fingerprint": "1df7097cf254221c",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-11-30T03:34:24.640Z",
-   "fingerprint": "9a5be5a554d0e7cb",
+   "lastLiveAt": "2026-11-30T03:41:10.204Z",
+   "fingerprint": "92d098ae704de53d",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-11-30T03:34:31.472Z",
-   "fingerprint": "854562817577831d",
+   "lastLiveAt": "2026-11-30T03:41:13.728Z",
+   "fingerprint": "8ccc3693d8817194",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-11-30T03:34:35.730Z",
-   "fingerprint": "964be58c7b6d848a",
+   "lastLiveAt": "2026-11-30T03:41:19.913Z",
+   "fingerprint": "98401004c729b4d9",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-11-30",
   "runs": {
-   "silver": 1,
-   "gold": 1,
-   "copper": 1,
-   "crude": 1
+   "silver": 2,
+   "gold": 2,
+   "copper": 2,
+   "crude": 2
   },
-  "NEW": 3,
+  "NEW": 4,
   "MOVED": 0,
   "DROPPED": 0,
   "LEFT": 1,
@@ -209,9 +224,29 @@
      "why": "dropped off the fetched chain",
      "expiring": false
     }
+   },
+   "copper|2026-12-23|980|PE": {
+    "from": 77,
+    "row": {
+     "metal": "copper",
+     "emoji": "🟠",
+     "symbol": "COPPER",
+     "expiry": "2026-12-23",
+     "strike": 980,
+     "type": "PE",
+     "conviction": 77,
+     "ltp": 2.96,
+     "unit": "₹/kg",
+     "lot": "2500 kg",
+     "credit": 7400,
+     "margin": 132582,
+     "pop": 0.9745140952682515
+    },
+    "entered": true,
+    "exit": null
    }
   }
  },
- "lastRunAt": "2026-11-30T03:34:39.892Z",
+ "lastRunAt": "2026-11-30T03:41:23.467Z",
  "heartbeatDate": "2026-11-27"
 }
