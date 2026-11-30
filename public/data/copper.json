@@ -1,15 +1,15 @@
 {
-  "asOf": "2026-11-27T21:03:54.985Z",
+  "asOf": "2026-11-30T03:34:31.473Z",
   "stale": false,
   "partial": false,
   "estimated": false,
   "live": {
-    "metalUsd": 4.48,
-    "xauUsd": 3650,
+    "metalUsd": 4.64,
+    "xauUsd": 3696.25,
     "usdInr": 93,
     "dxy": 123.6,
     "usdBroad": true,
-    "real10y": 2.79,
+    "real10y": 2.73,
     "breakeven10y": 2.12,
     "metalHistory": [
       {
@@ -691,17 +691,13 @@
       {
         "t": "2026-11-26",
         "v": 4.478035428146411
+      },
+      {
+        "t": "2026-11-27",
+        "v": 4.635855148362675
       }
     ],
     "xauHistory": [
-      {
-        "t": "2026-05-07",
-        "v": 4686.81006
-      },
-      {
-        "t": "2026-05-08",
-        "v": 4714.89014
-      },
       {
         "t": "2026-05-11",
         "v": 4735.27002
@@ -1327,12 +1323,20 @@
         "v": 3567.46665
       },
       {
-        "t": "2026-11-28",
-        "v": 3654.48368
+        "t": "2026-11-27",
+        "v": 3654.39807
       },
       {
-        "t": "2026-11-27",
-        "v": 3650
+        "t": "2026-11-28",
+        "v": 3654.49077
+      },
+      {
+        "t": "2026-11-29",
+        "v": 3654.55725
+      },
+      {
+        "t": "2026-11-30",
+        "v": 3696.25
       }
     ],
     "dxyHistory": [
@@ -2111,10 +2115,6 @@
     ],
     "real10yHistory": [
       {
-        "t": "2026-02-18",
-        "v": 1.8
-      },
-      {
         "t": "2026-02-19",
         "v": 1.79
       },
@@ -2885,17 +2885,13 @@
       {
         "t": "2026-11-24",
         "v": 2.79
+      },
+      {
+        "t": "2026-11-25",
+        "v": 2.73
       }
     ],
     "usdInrHistory": [
-      {
-        "t": "2026-06-22",
-        "v": 94.59445
-      },
-      {
-        "t": "2026-06-23",
-        "v": 94.93191
-      },
       {
         "t": "2026-06-24",
         "v": 94.49054
@@ -3521,39 +3517,47 @@
         "v": 92.44502
       },
       {
-        "t": "2026-11-28",
-        "v": 92.97595
+        "t": "2026-11-27",
+        "v": 92.94527
       },
       {
-        "t": "2026-11-27",
+        "t": "2026-11-28",
+        "v": 93.05912
+      },
+      {
+        "t": "2026-11-29",
+        "v": 92.95004
+      },
+      {
+        "t": "2026-11-30",
         "v": 93
       }
     ],
-    "asOf": "2026-11-27T21:03:54.985Z",
+    "asOf": "2026-11-30T03:34:31.473Z",
     "partial": false
   },
   "mcx": {
     "symbol": "COPPER",
-    "fut": 1168,
-    "prevClose": 1131.25,
+    "fut": 1172,
+    "prevClose": 1129.3,
     "expiry": "2026-12-31",
-    "dte": 34,
+    "dte": 31,
     "optionExpiry": "2026-12-23",
-    "optionDte": 26,
+    "optionDte": 23,
     "optionExpiries": [
       "2026-12-23",
       "2027-01-21",
       "2027-02-19"
     ],
-    "oi": 6439,
-    "oiChg": -342
+    "oi": 6067,
+    "oiChg": -547
   },
   "options": {
     "atmStrike": 1170,
-    "atmIv": 0.3554,
+    "atmIv": 0.372,
     "ivEstimated": false,
-    "ivRank": 88.6,
-    "ivPercentile": 93.8,
+    "ivRank": 92.9,
+    "ivPercentile": 95.1,
     "ivRankEstimated": false,
     "ivHistory": [
       {
@@ -3879,32 +3883,36 @@
       {
         "t": "2026-11-27",
         "v": 0.3554
+      },
+      {
+        "t": "2026-11-30",
+        "v": 0.372
       }
     ],
-    "rv20": 0.3228,
-    "expectedMove1sd": 111,
+    "rv20": 0.3516,
+    "expectedMove1sd": 109,
     "chain": [
       {
         "strike": 1230,
         "type": "CE",
         "ltp": 20.17,
-        "iv": 0.35351718235015867,
-        "oi": 10,
-        "oiChg": 0
+        "iv": 0.3597434301376343,
+        "oi": 22,
+        "oiChg": 12
       },
       {
         "strike": 1220,
         "type": "CE",
-        "ltp": 23.98,
-        "iv": 0.3617254841327667,
-        "oi": 68,
-        "oiChg": 0
+        "ltp": 24.7,
+        "iv": 0.37423876428604125,
+        "oi": 148,
+        "oiChg": 80
       },
       {
         "strike": 1220,
         "type": "PE",
         "ltp": 107.68,
-        "iv": 0.6344158291816712,
+        "iv": 0.6830804393291474,
         "oi": 3,
         "oiChg": 0
       },
@@ -3912,95 +3920,95 @@
         "strike": 1210,
         "type": "CE",
         "ltp": 26.9,
-        "iv": 0.35907122421264653,
-        "oi": 21,
-        "oiChg": 0
+        "iv": 0.3641318383216857,
+        "oi": 27,
+        "oiChg": 6
       },
       {
         "strike": 1200,
         "type": "CE",
-        "ltp": 29.42,
-        "iv": 0.35049344754219053,
-        "oi": 1023,
-        "oiChg": -2
+        "ltp": 31.33,
+        "iv": 0.3711137218475342,
+        "oi": 876,
+        "oiChg": -147
       },
       {
         "strike": 1190,
         "type": "CE",
         "ltp": 35.21,
-        "iv": 0.3664940938949585,
-        "oi": 23,
-        "oiChg": 0
+        "iv": 0.3701578545570373,
+        "oi": 43,
+        "oiChg": 20
       },
       {
         "strike": 1200,
         "type": "PE",
-        "ltp": 61.2,
-        "iv": 0.35158876180648807,
-        "oi": 384,
-        "oiChg": 0
+        "ltp": 59.28,
+        "iv": 0.37067750310897823,
+        "oi": 349,
+        "oiChg": -35
       },
       {
         "strike": 1190,
         "type": "PE",
         "ltp": 54.4,
-        "iv": 0.34615032982826227,
-        "oi": 33,
-        "oiChg": 0
+        "iv": 0.38039707636833187,
+        "oi": 31,
+        "oiChg": -2
       },
       {
         "strike": 1140,
         "type": "PE",
         "ltp": 31.56,
-        "iv": 0.36687548732757563,
-        "oi": 51,
-        "oiChg": 0
+        "iv": 0.3970270218849182,
+        "oi": 56,
+        "oiChg": 5
       },
       {
         "strike": 1150,
         "type": "PE",
-        "ltp": 35.6,
-        "iv": 0.36421526813507077,
-        "oi": 609,
-        "oiChg": 0
+        "ltp": 33.2,
+        "iv": 0.37389551019668577,
+        "oi": 687,
+        "oiChg": 78
       },
       {
         "strike": 1140,
         "type": "CE",
-        "ltp": 60.7,
-        "iv": 0.37363568592071533,
-        "oi": 33,
-        "oiChg": 0
+        "ltp": 60.52,
+        "iv": 0.3695261716842651,
+        "oi": 32,
+        "oiChg": -1
       },
       {
         "strike": 1150,
         "type": "CE",
-        "ltp": 53.56,
-        "iv": 0.36095197057724,
-        "oi": 316,
-        "oiChg": 0
+        "ltp": 55.2,
+        "iv": 0.37389551019668577,
+        "oi": 252,
+        "oiChg": -64
       },
       {
         "strike": 1120,
         "type": "PE",
         "ltp": 23.7,
-        "iv": 0.364980438709259,
-        "oi": 18,
-        "oiChg": 0
+        "iv": 0.3936159343719482,
+        "oi": 17,
+        "oiChg": -1
       },
       {
         "strike": 1100,
         "type": "PE",
-        "ltp": 19.97,
-        "iv": 0.390726879119873,
-        "oi": 634,
-        "oiChg": -1
+        "ltp": 16.03,
+        "iv": 0.3770157852172852,
+        "oi": 727,
+        "oiChg": 93
       },
       {
         "strike": 1110,
         "type": "PE",
         "ltp": 21.64,
-        "iv": 0.37693831467628475,
+        "iv": 0.4056345949172973,
         "oi": 10,
         "oiChg": 0
       },
@@ -4008,7 +4016,7 @@
         "strike": 1090,
         "type": "PE",
         "ltp": 16.1,
-        "iv": 0.37930176210403443,
+        "iv": 0.407060052871704,
         "oi": 28,
         "oiChg": 0
       },
@@ -4016,127 +4024,127 @@
         "strike": 1070,
         "type": "PE",
         "ltp": 14.05,
-        "iv": 0.41054741907119746,
-        "oi": 19,
-        "oiChg": 0
+        "iv": 0.4391996006965637,
+        "oi": 20,
+        "oiChg": 1
       },
       {
         "strike": 1080,
         "type": "PE",
         "ltp": 13.95,
-        "iv": 0.3826556406021118,
-        "oi": 2,
-        "oiChg": 0
+        "iv": 0.4101326537132263,
+        "oi": 4,
+        "oiChg": 2
       },
       {
         "strike": 1060,
         "type": "PE",
         "ltp": 11.11,
-        "iv": 0.3995847415924072,
-        "oi": 25,
-        "oiChg": 0
+        "iv": 0.4272023935317994,
+        "oi": 28,
+        "oiChg": 3
       },
       {
         "strike": 1130,
         "type": "CE",
         "ltp": 66.08,
-        "iv": 0.3683998692035675,
-        "oi": 67,
-        "oiChg": 0
+        "iv": 0.36366224765777583,
+        "oi": 58,
+        "oiChg": -9
       },
       {
         "strike": 1130,
         "type": "PE",
-        "ltp": 27.56,
-        "iv": 0.36689694070816037,
-        "oi": 90,
-        "oiChg": -5
+        "ltp": 26.3,
+        "iv": 0.3845387706756591,
+        "oi": 79,
+        "oiChg": -11
       },
       {
         "strike": 1120,
         "type": "CE",
         "ltp": 76.8,
-        "iv": 0.40831865119934074,
-        "oi": 13,
-        "oiChg": 0
+        "iv": 0.40429495048522934,
+        "oi": 12,
+        "oiChg": -1
       },
       {
         "strike": 1100,
         "type": "CE",
         "ltp": 85,
-        "iv": 0.35687463641166695,
-        "oi": 177,
-        "oiChg": 0
+        "iv": 0.34270944595336916,
+        "oi": 287,
+        "oiChg": 110
       },
       {
         "strike": 1110,
         "type": "CE",
         "ltp": 83.99,
-        "iv": 0.41490007162094117,
-        "oi": 3,
-        "oiChg": 0
+        "iv": 0.4091839375495909,
+        "oi": 2,
+        "oiChg": -1
       },
       {
         "strike": 1060,
         "type": "CE",
         "ltp": 117,
-        "iv": 0.36573130702972406,
+        "iv": 0.33021881103515627,
         "oi": 1,
         "oiChg": 0
       },
       {
         "strike": 1160,
         "type": "PE",
-        "ltp": 39.3,
-        "iv": 0.355884205341339,
-        "oi": 61,
-        "oiChg": 0
+        "ltp": 37.58,
+        "iv": 0.3722984251976013,
+        "oi": 74,
+        "oiChg": 13
       },
       {
         "strike": 1170,
         "type": "PE",
         "ltp": 44.26,
-        "iv": 0.35503560495376585,
-        "oi": 9,
-        "oiChg": 0
+        "iv": 0.3872955300807952,
+        "oi": 93,
+        "oiChg": 84
       },
       {
         "strike": 1160,
         "type": "CE",
-        "ltp": 48.68,
-        "iv": 0.36437020921707153,
-        "oi": 64,
-        "oiChg": 0
+        "ltp": 49.77,
+        "iv": 0.3739431843757629,
+        "oi": 62,
+        "oiChg": -2
       },
       {
         "strike": 1170,
         "type": "CE",
         "ltp": 42.7,
-        "iv": 0.3557721710205078,
-        "oi": 23,
-        "oiChg": 0
+        "iv": 0.3568007414340973,
+        "oi": 28,
+        "oiChg": 5
       },
       {
         "strike": 1180,
         "type": "CE",
-        "ltp": 38.54,
-        "iv": 0.3591522703170777,
-        "oi": 175,
-        "oiChg": 0
+        "ltp": 39.9,
+        "iv": 0.3731196129322052,
+        "oi": 215,
+        "oiChg": 40
       },
       {
         "strike": 1180,
         "type": "PE",
-        "ltp": 49.89,
-        "iv": 0.35669466638565067,
-        "oi": 28,
-        "oiChg": 0
+        "ltp": 49.12,
+        "iv": 0.38355191516876214,
+        "oi": 34,
+        "oiChg": 6
       },
       {
         "strike": 1050,
         "type": "CE",
         "ltp": 126,
-        "iv": 0.37442946100234986,
+        "iv": 0.3322163591384888,
         "oi": 32,
         "oiChg": 0
       },
@@ -4144,17 +4152,17 @@
         "strike": 1040,
         "type": "PE",
         "ltp": 9.2,
-        "iv": 0.4218986411094665,
-        "oi": 14,
-        "oiChg": 0
+        "iv": 0.4500859994888306,
+        "oi": 15,
+        "oiChg": 1
       },
       {
         "strike": 1050,
         "type": "PE",
-        "ltp": 10.49,
-        "iv": 0.41615866994857786,
-        "oi": 471,
-        "oiChg": -1
+        "ltp": 8.28,
+        "iv": 0.41044730329513546,
+        "oi": 546,
+        "oiChg": 75
       },
       {
         "strike": 1000,
@@ -4167,40 +4175,40 @@
       {
         "strike": 1000,
         "type": "PE",
-        "ltp": 5.35,
-        "iv": 0.4449920134544373,
-        "oi": 817,
-        "oiChg": 1
+        "ltp": 4.97,
+        "iv": 0.4645265083312988,
+        "oi": 846,
+        "oiChg": 29
       },
       {
         "strike": 980,
         "type": "PE",
         "ltp": 4.1,
-        "iv": 0.4582144470214844,
-        "oi": 42,
-        "oiChg": 0
+        "iv": 0.4868046522140504,
+        "oi": 86,
+        "oiChg": 44
       },
       {
         "strike": 1250,
         "type": "PE",
         "ltp": 95.36,
-        "iv": 0.33742476320266723,
-        "oi": 202,
-        "oiChg": 0
+        "iv": 0.38308709192275997,
+        "oi": 204,
+        "oiChg": 2
       },
       {
         "strike": 1250,
         "type": "CE",
-        "ltp": 15.39,
-        "iv": 0.3549593262672424,
-        "oi": 663,
-        "oiChg": 13
+        "ltp": 16.5,
+        "iv": 0.3741076602935791,
+        "oi": 776,
+        "oiChg": 113
       },
       {
         "strike": 1240,
         "type": "PE",
         "ltp": 92.2,
-        "iv": 0.3821383757591248,
+        "iv": 0.42540030956268315,
         "oi": 8,
         "oiChg": 0
       },
@@ -4208,15 +4216,15 @@
         "strike": 1240,
         "type": "CE",
         "ltp": 17,
-        "iv": 0.3479023559093475,
-        "oi": 7,
-        "oiChg": 0
+        "iv": 0.354515956401825,
+        "oi": 17,
+        "oiChg": 10
       },
       {
         "strike": 1410,
         "type": "CE",
         "ltp": 2.01,
-        "iv": 0.40174914932250977,
+        "iv": 0.4154030342102051,
         "oi": 3,
         "oiChg": 0
       },
@@ -4224,7 +4232,7 @@
         "strike": 1370,
         "type": "CE",
         "ltp": 4.01,
-        "iv": 0.4064069166183471,
+        "iv": 0.4195173158645629,
         "oi": 1,
         "oiChg": 0
       },
@@ -4232,7 +4240,7 @@
         "strike": 1380,
         "type": "CE",
         "ltp": 3.5,
-        "iv": 0.4079324903488159,
+        "iv": 0.4212955627441406,
         "oi": 3,
         "oiChg": 0
       },
@@ -4240,7 +4248,7 @@
         "strike": 1390,
         "type": "CE",
         "ltp": 3.5,
-        "iv": 0.4214242830276489,
+        "iv": 0.43548339843749995,
         "oi": 0,
         "oiChg": 0
       },
@@ -4248,7 +4256,7 @@
         "strike": 1330,
         "type": "CE",
         "ltp": 14.78,
-        "iv": 0.5106298232078552,
+        "iv": 0.52676753282547,
         "oi": 3,
         "oiChg": 0
       },
@@ -4256,47 +4264,47 @@
         "strike": 1340,
         "type": "CE",
         "ltp": 6.39,
-        "iv": 0.4087477188110351,
-        "oi": 1,
-        "oiChg": 0
+        "iv": 0.4212693419456482,
+        "oi": 2,
+        "oiChg": 1
       },
       {
         "strike": 1350,
         "type": "CE",
         "ltp": 4.1,
-        "iv": 0.37980949211120607,
-        "oi": 394,
-        "oiChg": 0
+        "iv": 0.3915063519477844,
+        "oi": 400,
+        "oiChg": 6
       },
       {
         "strike": 1400,
         "type": "CE",
-        "ltp": 2.76,
-        "iv": 0.4140061807632445,
-        "oi": 657,
-        "oiChg": -1
+        "ltp": 2.9,
+        "iv": 0.4322463216781616,
+        "oi": 767,
+        "oiChg": 110
       },
       {
         "strike": 1260,
         "type": "CE",
-        "ltp": 12.9,
-        "iv": 0.3504135932922363,
-        "oi": 17,
-        "oiChg": 0
+        "ltp": 15,
+        "iv": 0.3816783199310302,
+        "oi": 24,
+        "oiChg": 7
       },
       {
         "strike": 1270,
         "type": "CE",
-        "ltp": 11.65,
-        "iv": 0.3570426878929139,
-        "oi": 17,
-        "oiChg": 0
+        "ltp": 12,
+        "iv": 0.36965727567672724,
+        "oi": 38,
+        "oiChg": 21
       },
       {
         "strike": 1280,
         "type": "CE",
         "ltp": 11.35,
-        "iv": 0.37351411676406865,
+        "iv": 0.3829059300422668,
         "oi": 9,
         "oiChg": 0
       },
@@ -4304,25 +4312,25 @@
         "strike": 1290,
         "type": "CE",
         "ltp": 8.01,
-        "iv": 0.34928609895706175,
+        "iv": 0.35818925189971923,
         "oi": 5,
         "oiChg": 0
       },
       {
         "strike": 1300,
         "type": "CE",
-        "ltp": 7.66,
-        "iv": 0.36217481327056883,
-        "oi": 1256,
-        "oiChg": -2
+        "ltp": 8.6,
+        "iv": 0.385761613368988,
+        "oi": 1239,
+        "oiChg": -17
       },
       {
         "strike": 1320,
         "type": "CE",
         "ltp": 6.59,
-        "iv": 0.3797856550216675,
-        "oi": 3,
-        "oiChg": 0
+        "iv": 0.39071972799301147,
+        "oi": 2,
+        "oiChg": -1
       },
       {
         "strike": 1330,
@@ -4336,7 +4344,7 @@
         "strike": 1350,
         "type": "PE",
         "ltp": 240,
-        "iv": 0.9862965612411501,
+        "iv": 1.0566791436672212,
         "oi": 7,
         "oiChg": 0
       },
@@ -4344,7 +4352,7 @@
         "strike": 1400,
         "type": "PE",
         "ltp": 282.41,
-        "iv": 1.0208603410720825,
+        "iv": 1.0955395588874817,
         "oi": 2,
         "oiChg": 0
       },
@@ -4352,9 +4360,9 @@
         "strike": 1300,
         "type": "PE",
         "ltp": 135.16,
-        "iv": 0.2920437121391296,
-        "oi": 378,
-        "oiChg": 0
+        "iv": 0.36421765184402466,
+        "oi": 387,
+        "oiChg": 9
       },
       {
         "strike": 1320,
@@ -4367,14 +4375,14 @@
     ]
   },
   "basis": {
-    "fairValue": 1129,
-    "basis": 39
+    "fairValue": 1169,
+    "basis": 3
   },
   "gex": {
-    "netPct": 14,
+    "netPct": 12,
     "regime": "balanced",
     "pinStrike": 1200,
-    "maxPain": 1200,
+    "maxPain": 1190,
     "callWall": 1300,
     "putWall": 1000,
     "coverage": 56
@@ -4398,60 +4406,60 @@
   "feed": {
     "upstox": "ok",
     "chainOk": true,
-    "lastLiveAt": "2026-11-27T21:03:54.984Z"
+    "lastLiveAt": "2026-11-30T03:34:31.472Z"
   },
   "expiries": [
     {
       "expiry": "2026-12-31",
       "optionExpiry": "2026-12-23",
-      "dte": 34,
-      "optionDte": 26,
-      "fut": 1168,
-      "prevClose": 1131.25,
-      "oi": 6439,
-      "oiChg": -342,
+      "dte": 31,
+      "optionDte": 23,
+      "fut": 1172,
+      "prevClose": 1129.3,
+      "oi": 6067,
+      "oiChg": -547,
       "atmStrike": 1170,
-      "atmIv": 0.3554,
+      "atmIv": 0.372,
       "ivEstimated": false,
-      "ivRank": 88.6,
-      "ivPercentile": 93.8,
+      "ivRank": 92.9,
+      "ivPercentile": 95.1,
       "ivRankEstimated": false,
-      "expectedMove1sd": 111,
+      "expectedMove1sd": 109,
       "gex": {
-        "netPct": 14,
+        "netPct": 12,
         "regime": "balanced",
         "pinStrike": 1200,
-        "maxPain": 1200,
+        "maxPain": 1190,
         "callWall": 1300,
         "putWall": 1000,
         "coverage": 56
       },
       "basis": {
-        "fairValue": 1129,
-        "basis": 39
+        "fairValue": 1169,
+        "basis": 3
       },
       "chain": [
         {
           "strike": 1230,
           "type": "CE",
           "ltp": 20.17,
-          "iv": 0.35351718235015867,
-          "oi": 10,
-          "oiChg": 0
+          "iv": 0.3597434301376343,
+          "oi": 22,
+          "oiChg": 12
         },
         {
           "strike": 1220,
           "type": "CE",
-          "ltp": 23.98,
-          "iv": 0.3617254841327667,
-          "oi": 68,
-          "oiChg": 0
+          "ltp": 24.7,
+          "iv": 0.37423876428604125,
+          "oi": 148,
+          "oiChg": 80
         },
         {
           "strike": 1220,
           "type": "PE",
           "ltp": 107.68,
-          "iv": 0.6344158291816712,
+          "iv": 0.6830804393291474,
           "oi": 3,
           "oiChg": 0
         },
@@ -4459,95 +4467,95 @@
           "strike": 1210,
           "type": "CE",
           "ltp": 26.9,
-          "iv": 0.35907122421264653,
-          "oi": 21,
-          "oiChg": 0
+          "iv": 0.3641318383216857,
+          "oi": 27,
+          "oiChg": 6
         },
         {
           "strike": 1200,
           "type": "CE",
-          "ltp": 29.42,
-          "iv": 0.35049344754219053,
-          "oi": 1023,
-          "oiChg": -2
+          "ltp": 31.33,
+          "iv": 0.3711137218475342,
+          "oi": 876,
+          "oiChg": -147
         },
         {
           "strike": 1190,
           "type": "CE",
           "ltp": 35.21,
-          "iv": 0.3664940938949585,
-          "oi": 23,
-          "oiChg": 0
+          "iv": 0.3701578545570373,
+          "oi": 43,
+          "oiChg": 20
         },
         {
           "strike": 1200,
           "type": "PE",
-          "ltp": 61.2,
-          "iv": 0.35158876180648807,
-          "oi": 384,
-          "oiChg": 0
+          "ltp": 59.28,
+          "iv": 0.37067750310897823,
+          "oi": 349,
+          "oiChg": -35
         },
         {
           "strike": 1190,
           "type": "PE",
           "ltp": 54.4,
-          "iv": 0.34615032982826227,
-          "oi": 33,
-          "oiChg": 0
+          "iv": 0.38039707636833187,
+          "oi": 31,
+          "oiChg": -2
         },
         {
           "strike": 1140,
           "type": "PE",
           "ltp": 31.56,
-          "iv": 0.36687548732757563,
-          "oi": 51,
-          "oiChg": 0
+          "iv": 0.3970270218849182,
+          "oi": 56,
+          "oiChg": 5
         },
         {
           "strike": 1150,
           "type": "PE",
-          "ltp": 35.6,
-          "iv": 0.36421526813507077,
-          "oi": 609,
-          "oiChg": 0
+          "ltp": 33.2,
+          "iv": 0.37389551019668577,
+          "oi": 687,
+          "oiChg": 78
         },
         {
           "strike": 1140,
           "type": "CE",
-          "ltp": 60.7,
-          "iv": 0.37363568592071533,
-          "oi": 33,
-          "oiChg": 0
+          "ltp": 60.52,
+          "iv": 0.3695261716842651,
+          "oi": 32,
+          "oiChg": -1
         },
         {
           "strike": 1150,
           "type": "CE",
-          "ltp": 53.56,
-          "iv": 0.36095197057724,
-          "oi": 316,
-          "oiChg": 0
+          "ltp": 55.2,
+          "iv": 0.37389551019668577,
+          "oi": 252,
+          "oiChg": -64
         },
         {
           "strike": 1120,
           "type": "PE",
           "ltp": 23.7,
-          "iv": 0.364980438709259,
-          "oi": 18,
-          "oiChg": 0
+          "iv": 0.3936159343719482,
+          "oi": 17,
+          "oiChg": -1
         },
         {
           "strike": 1100,
           "type": "PE",
-          "ltp": 19.97,
-          "iv": 0.390726879119873,
-          "oi": 634,
-          "oiChg": -1
+          "ltp": 16.03,
+          "iv": 0.3770157852172852,
+          "oi": 727,
+          "oiChg": 93
         },
         {
           "strike": 1110,
           "type": "PE",
           "ltp": 21.64,
-          "iv": 0.37693831467628475,
+          "iv": 0.4056345949172973,
           "oi": 10,
           "oiChg": 0
         },
@@ -4555,7 +4563,7 @@
           "strike": 1090,
           "type": "PE",
           "ltp": 16.1,
-          "iv": 0.37930176210403443,
+          "iv": 0.407060052871704,
           "oi": 28,
           "oiChg": 0
         },
@@ -4563,127 +4571,127 @@
           "strike": 1070,
           "type": "PE",
           "ltp": 14.05,
-          "iv": 0.41054741907119746,
-          "oi": 19,
-          "oiChg": 0
+          "iv": 0.4391996006965637,
+          "oi": 20,
+          "oiChg": 1
         },
         {
           "strike": 1080,
           "type": "PE",
           "ltp": 13.95,
-          "iv": 0.3826556406021118,
-          "oi": 2,
-          "oiChg": 0
+          "iv": 0.4101326537132263,
+          "oi": 4,
+          "oiChg": 2
         },
         {
           "strike": 1060,
           "type": "PE",
           "ltp": 11.11,
-          "iv": 0.3995847415924072,
-          "oi": 25,
-          "oiChg": 0
+          "iv": 0.4272023935317994,
+          "oi": 28,
+          "oiChg": 3
         },
         {
           "strike": 1130,
           "type": "CE",
           "ltp": 66.08,
-          "iv": 0.3683998692035675,
-          "oi": 67,
-          "oiChg": 0
+          "iv": 0.36366224765777583,
+          "oi": 58,
+          "oiChg": -9
         },
         {
           "strike": 1130,
           "type": "PE",
-          "ltp": 27.56,
-          "iv": 0.36689694070816037,
-          "oi": 90,
-          "oiChg": -5
+          "ltp": 26.3,
+          "iv": 0.3845387706756591,
+          "oi": 79,
+          "oiChg": -11
         },
         {
           "strike": 1120,
           "type": "CE",
           "ltp": 76.8,
-          "iv": 0.40831865119934074,
-          "oi": 13,
-          "oiChg": 0
+          "iv": 0.40429495048522934,
+          "oi": 12,
+          "oiChg": -1
         },
         {
           "strike": 1100,
           "type": "CE",
           "ltp": 85,
-          "iv": 0.35687463641166695,
-          "oi": 177,
-          "oiChg": 0
+          "iv": 0.34270944595336916,
+          "oi": 287,
+          "oiChg": 110
         },
         {
           "strike": 1110,
           "type": "CE",
           "ltp": 83.99,
-          "iv": 0.41490007162094117,
-          "oi": 3,
-          "oiChg": 0
+          "iv": 0.4091839375495909,
+          "oi": 2,
+          "oiChg": -1
         },
         {
           "strike": 1060,
           "type": "CE",
           "ltp": 117,
-          "iv": 0.36573130702972406,
+          "iv": 0.33021881103515627,
           "oi": 1,
           "oiChg": 0
         },
         {
           "strike": 1160,
           "type": "PE",
-          "ltp": 39.3,
-          "iv": 0.355884205341339,
-          "oi": 61,
-          "oiChg": 0
+          "ltp": 37.58,
+          "iv": 0.3722984251976013,
+          "oi": 74,
+          "oiChg": 13
         },
         {
           "strike": 1170,
           "type": "PE",
           "ltp": 44.26,
-          "iv": 0.35503560495376585,
-          "oi": 9,
-          "oiChg": 0
+          "iv": 0.3872955300807952,
+          "oi": 93,
+          "oiChg": 84
         },
         {
           "strike": 1160,
           "type": "CE",
-          "ltp": 48.68,
-          "iv": 0.36437020921707153,
-          "oi": 64,
-          "oiChg": 0
+          "ltp": 49.77,
+          "iv": 0.3739431843757629,
+          "oi": 62,
+          "oiChg": -2
         },
         {
           "strike": 1170,
           "type": "CE",
           "ltp": 42.7,
-          "iv": 0.3557721710205078,
-          "oi": 23,
-          "oiChg": 0
+          "iv": 0.3568007414340973,
+          "oi": 28,
+          "oiChg": 5
         },
         {
           "strike": 1180,
           "type": "CE",
-          "ltp": 38.54,
-          "iv": 0.3591522703170777,
-          "oi": 175,
-          "oiChg": 0
+          "ltp": 39.9,
+          "iv": 0.3731196129322052,
+          "oi": 215,
+          "oiChg": 40
         },
         {
           "strike": 1180,
           "type": "PE",
-          "ltp": 49.89,
-          "iv": 0.35669466638565067,
-          "oi": 28,
-          "oiChg": 0
+          "ltp": 49.12,
+          "iv": 0.38355191516876214,
+          "oi": 34,
+          "oiChg": 6
         },
         {
           "strike": 1050,
           "type": "CE",
           "ltp": 126,
-          "iv": 0.37442946100234986,
+          "iv": 0.3322163591384888,
           "oi": 32,
           "oiChg": 0
         },
@@ -4691,17 +4699,17 @@
           "strike": 1040,
           "type": "PE",
           "ltp": 9.2,
-          "iv": 0.4218986411094665,
-          "oi": 14,
-          "oiChg": 0
+          "iv": 0.4500859994888306,
+          "oi": 15,
+          "oiChg": 1
         },
         {
           "strike": 1050,
           "type": "PE",
-          "ltp": 10.49,
-          "iv": 0.41615866994857786,
-          "oi": 471,
-          "oiChg": -1
+          "ltp": 8.28,
+          "iv": 0.41044730329513546,
+          "oi": 546,
+          "oiChg": 75
         },
         {
           "strike": 1000,
@@ -4714,40 +4722,40 @@
         {
           "strike": 1000,
           "type": "PE",
-          "ltp": 5.35,
-          "iv": 0.4449920134544373,
-          "oi": 817,
-          "oiChg": 1
+          "ltp": 4.97,
+          "iv": 0.4645265083312988,
+          "oi": 846,
+          "oiChg": 29
         },
         {
           "strike": 980,
           "type": "PE",
           "ltp": 4.1,
-          "iv": 0.4582144470214844,
-          "oi": 42,
-          "oiChg": 0
+          "iv": 0.4868046522140504,
+          "oi": 86,
+          "oiChg": 44
         },
         {
           "strike": 1250,
           "type": "PE",
           "ltp": 95.36,
-          "iv": 0.33742476320266723,
-          "oi": 202,
-          "oiChg": 0
+          "iv": 0.38308709192275997,
+          "oi": 204,
+          "oiChg": 2
         },
         {
           "strike": 1250,
           "type": "CE",
-          "ltp": 15.39,
-          "iv": 0.3549593262672424,
-          "oi": 663,
-          "oiChg": 13
+          "ltp": 16.5,
+          "iv": 0.3741076602935791,
+          "oi": 776,
+          "oiChg": 113
         },
         {
           "strike": 1240,
           "type": "PE",
           "ltp": 92.2,
-          "iv": 0.3821383757591248,
+          "iv": 0.42540030956268315,
           "oi": 8,
           "oiChg": 0
         },
@@ -4755,15 +4763,15 @@
           "strike": 1240,
           "type": "CE",
           "ltp": 17,
-          "iv": 0.3479023559093475,
-          "oi": 7,
-          "oiChg": 0
+          "iv": 0.354515956401825,
+          "oi": 17,
+          "oiChg": 10
         },
         {
           "strike": 1410,
           "type": "CE",
           "ltp": 2.01,
-          "iv": 0.40174914932250977,
+          "iv": 0.4154030342102051,
           "oi": 3,
           "oiChg": 0
         },
@@ -4771,7 +4779,7 @@
           "strike": 1370,
           "type": "CE",
           "ltp": 4.01,
-          "iv": 0.4064069166183471,
+          "iv": 0.4195173158645629,
           "oi": 1,
           "oiChg": 0
         },
@@ -4779,7 +4787,7 @@
           "strike": 1380,
           "type": "CE",
           "ltp": 3.5,
-          "iv": 0.4079324903488159,
+          "iv": 0.4212955627441406,
           "oi": 3,
           "oiChg": 0
         },
@@ -4787,7 +4795,7 @@
           "strike": 1390,
           "type": "CE",
           "ltp": 3.5,
-          "iv": 0.4214242830276489,
+          "iv": 0.43548339843749995,
           "oi": 0,
           "oiChg": 0
         },
@@ -4795,7 +4803,7 @@
           "strike": 1330,
           "type": "CE",
           "ltp": 14.78,
-          "iv": 0.5106298232078552,
+          "iv": 0.52676753282547,
           "oi": 3,
           "oiChg": 0
         },
@@ -4803,47 +4811,47 @@
           "strike": 1340,
           "type": "CE",
           "ltp": 6.39,
-          "iv": 0.4087477188110351,
-          "oi": 1,
-          "oiChg": 0
+          "iv": 0.4212693419456482,
+          "oi": 2,
+          "oiChg": 1
         },
         {
           "strike": 1350,
           "type": "CE",
           "ltp": 4.1,
-          "iv": 0.37980949211120607,
-          "oi": 394,
-          "oiChg": 0
+          "iv": 0.3915063519477844,
+          "oi": 400,
+          "oiChg": 6
         },
         {
           "strike": 1400,
           "type": "CE",
-          "ltp": 2.76,
-          "iv": 0.4140061807632445,
-          "oi": 657,
-          "oiChg": -1
+          "ltp": 2.9,
+          "iv": 0.4322463216781616,
+          "oi": 767,
+          "oiChg": 110
         },
         {
           "strike": 1260,
           "type": "CE",
-          "ltp": 12.9,
-          "iv": 0.3504135932922363,
-          "oi": 17,
-          "oiChg": 0
+          "ltp": 15,
+          "iv": 0.3816783199310302,
+          "oi": 24,
+          "oiChg": 7
         },
         {
           "strike": 1270,
           "type": "CE",
-          "ltp": 11.65,
-          "iv": 0.3570426878929139,
-          "oi": 17,
-          "oiChg": 0
+          "ltp": 12,
+          "iv": 0.36965727567672724,
+          "oi": 38,
+          "oiChg": 21
         },
         {
           "strike": 1280,
           "type": "CE",
           "ltp": 11.35,
-          "iv": 0.37351411676406865,
+          "iv": 0.3829059300422668,
           "oi": 9,
           "oiChg": 0
         },
@@ -4851,25 +4859,25 @@
           "strike": 1290,
           "type": "CE",
           "ltp": 8.01,
-          "iv": 0.34928609895706175,
+          "iv": 0.35818925189971923,
           "oi": 5,
           "oiChg": 0
         },
         {
           "strike": 1300,
           "type": "CE",
-          "ltp": 7.66,
-          "iv": 0.36217481327056883,
-          "oi": 1256,
-          "oiChg": -2
+          "ltp": 8.6,
+          "iv": 0.385761613368988,
+          "oi": 1239,
+          "oiChg": -17
         },
         {
           "strike": 1320,
           "type": "CE",
           "ltp": 6.59,
-          "iv": 0.3797856550216675,
-          "oi": 3,
-          "oiChg": 0
+          "iv": 0.39071972799301147,
+          "oi": 2,
+          "oiChg": -1
         },
         {
           "strike": 1330,
@@ -4883,7 +4891,7 @@
           "strike": 1350,
           "type": "PE",
           "ltp": 240,
-          "iv": 0.9862965612411501,
+          "iv": 1.0566791436672212,
           "oi": 7,
           "oiChg": 0
         },
@@ -4891,7 +4899,7 @@
           "strike": 1400,
           "type": "PE",
           "ltp": 282.41,
-          "iv": 1.0208603410720825,
+          "iv": 1.0955395588874817,
           "oi": 2,
           "oiChg": 0
         },
@@ -4899,9 +4907,9 @@
           "strike": 1300,
           "type": "PE",
           "ltp": 135.16,
-          "iv": 0.2920437121391296,
-          "oi": 378,
-          "oiChg": 0
+          "iv": 0.36421765184402466,
+          "oi": 387,
+          "oiChg": 9
         },
         {
           "strike": 1320,
@@ -4916,21 +4924,21 @@
   ],
   "oiBaseline": {
     "2026-12-23": {
-      "date": "2026-11-28",
+      "date": "2026-11-30",
       "byStrike": {
         "980": {
           "PE": 42
         },
         "1000": {
           "CE": 2,
-          "PE": 816
+          "PE": 817
         },
         "1040": {
           "PE": 14
         },
         "1050": {
           "CE": 32,
-          "PE": 472
+          "PE": 471
         },
         "1060": {
           "PE": 25,
@@ -4946,7 +4954,7 @@
           "PE": 28
         },
         "1100": {
-          "PE": 635,
+          "PE": 634,
           "CE": 177
         },
         "1110": {
@@ -4959,7 +4967,7 @@
         },
         "1130": {
           "CE": 67,
-          "PE": 95
+          "PE": 90
         },
         "1140": {
           "PE": 51,
@@ -4986,7 +4994,7 @@
           "PE": 33
         },
         "1200": {
-          "CE": 1025,
+          "CE": 1023,
           "PE": 384
         },
         "1210": {
@@ -5005,7 +5013,7 @@
         },
         "1250": {
           "PE": 202,
-          "CE": 650
+          "CE": 663
         },
         "1260": {
           "CE": 17
@@ -5020,7 +5028,7 @@
           "CE": 5
         },
         "1300": {
-          "CE": 1258,
+          "CE": 1256,
           "PE": 378
         },
         "1320": {
@@ -5048,7 +5056,7 @@
           "CE": 0
         },
         "1400": {
-          "CE": 658,
+          "CE": 657,
           "PE": 2
         },
         "1410": {
@@ -5379,6 +5387,16 @@
   },
   "news": [
     {
+      "title": "Is selloff in copper prices a buying opportunity? Strategist answers By Investing.com",
+      "url": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZEpjNTVMR0h2d3Mxd0s5bDd1YU81MWRkWnJLNURxRDR0cGNTWUdsM0JiekJfYVF1SVJSeERqTEVsMUNxclJfc0ZiSkhGN1MxYmVpY3pieVVrX1hFd1ZWa3o0dlVmeFl4X2dDTTltUWtVV0lxNGcyVmxJWVpxcmV1VjdzR011eGZpX1JlTEtxMFFaenNVR1ZkR1hJaHJGOUJFZDRfWmNlQlMwdHpfdUxOT3EzTnFycnA2dk9WTEtKWmk?oc=5",
+      "source": "Investing.com UK",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-11-29T00:00:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiwAFBVV95cUxQZEpjNTVMR0h2d3Mxd0s5bDd1YU81MWRkWnJLNURxRDR0cGNTWUdsM0JiekJfYVF1SVJSeERqTEVsMUNxclJfc0ZiSkhGN1MxYmVpY3pieVVrX1hFd1ZWa3o0dlVmeFl4X2dDTTltUW",
+      "impact": "twoway"
+    },
+    {
       "title": "Latin America has the copper and energy the AI build-out needs. Infrastructure is the test",
       "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOcXdGeU02TjRKZTRpRDFCVlRzemxUYkdnRHdJS0NoMlgzaFV3Q1J4MFNnTnphNlhqS0JhbDRPbU4zbjc5VTFiV3o2RkpWTDJhOUZlOWF6SkJaTUc3aVVTcUhpTXNCLWVtRmtDQlI3VGpIeHFxemR0MkhQSGI4NEJBajY1dE_SAYoBQVVfeXFMT0R0RURoZHN3bEIzdk5TaDJOOWhheW5vS1V1UFJXeUZSWWZxbGFyVlBwTTR2VDRVUG9wU2ZndWdNYmg2NU1Na0ZZU1pEMUV1SEJ3dzhmMzMwQnpidlUxNG5xVFRDSHhpWU5XcVNETU9IempSeDFMRENwZGVNcUl3X2o3bDUzZHJnWGVB?oc=5",
       "source": "CNBC",
@@ -5386,16 +5404,6 @@
       "indirect": false,
       "publishedAt": "2026-11-26T08:59:11.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxOcXdGeU02TjRKZTRpRDFCVlRzemxUYkdnRHdJS0NoMlgzaFV3Q1J4MFNnTnphNlhqS0JhbDRPbU4zbjc5VTFiV3o2RkpWTDJhOUZlOWF6SkJaTUc3aVVTcUhpTXNCLWVtRmtDQlI3VG",
-      "impact": "twoway"
-    },
-    {
-      "title": "Copper Falls as Risk Aversion and Renewed U.S. Tariff Uncertainty Weigh on Demand By Kedia Advisory",
-      "url": "https://news.google.com/rss/articles/CBMizwFBVV95cUxNQks2bnhwR0JNWjVVaXBTVXRKdExmY2QzNnVESGJtbTdKdzRVd19IWnU0UFBEU1Vadk5YdVNyc1htbEd5Zm5FWGYtUDdSb2VnLTFOUUlrYVd3RmNpT09nYVFfN1ZRM0cxYWRMZmVTMzZjVXpSRm5aZFltcEJOVW5wY1RCaENOMlFZakI2Q1RaUHl5Wm1WWXNLS1pXT0xzM3ZpSWNqMzZXUUsyTHlCakdhYlJKV2U4dnlMY2hfWTBfZThLRzVudnc3dmg1RUhDMTg?oc=5",
-      "source": "Investing.com India",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-11-26T05:37:19.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMizwFBVV95cUxNQks2bnhwR0JNWjVVaXBTVXRKdExmY2QzNnVESGJtbTdKdzRVd19IWnU0UFBEU1Vadk5YdVNyc1htbEd5Zm5FWGYtUDdSb2VnLTFOUUlrYVd3RmNpT09nYVFfN1ZRM0cxYWRMZmVTMz",
       "impact": "twoway"
     },
     {
@@ -5411,32 +5419,12 @@
     {
       "title": "Copper Resumes Decline as Investors Look Beyond Drama at Nvidia",
       "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORmkwMElFUWtfQlhMcVNNY010SXlpbm12cW1IT3BEWExiOTkyMWU5Ulk2T0tva1lkMnd5R2d5LXFJbW9jNDFMOS0tOVZmdG9rYnFrWGhybmNfaHVOaGRIYzRuMEJ3S2lQa0R1YWl1R2JvRTI4b2k4YkdFWjV2QnF4bnl3VlUzSkdySHZJVmtMU2x0bk9vNmUxS2JPb3RPZjl5OHNEa1BkOHNaM3JDdklPVDU0MWI?oc=5",
-      "source": "Bloomberg",
+      "source": "Bloomberg.com",
       "trusted": true,
       "indirect": false,
       "publishedAt": "2026-11-24T21:20:12.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxORmkwMElFUWtfQlhMcVNNY010SXlpbm12cW1IT3BEWExiOTkyMWU5Ulk2T0tva1lkMnd5R2d5LXFJbW9jNDFMOS0tOVZmdG9rYnFrWGhybmNfaHVOaGRIYzRuMEJ3S2lQa0R1YWl1R2",
       "impact": "twoway"
-    },
-    {
-      "title": "Copper’s Contradiction Between AI and Supply",
-      "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxPU1RNTWdpV1VOczhxZVpSc0tQSW9xcDlsaWNOZUV4aFYzN0FNVmdEUFRuRklTaXhoc1VodF8wU3hyZ3Z4TDZINEdvQUJLS1pTZzdpWTY3b1NaWGpqYndNTW9ZbWVhZHZ0MUJ4ZHkwVDFkZTFVOFY4QjBmRGNMVXMzX0ZuckVNSmw5LWE0VmVEX0g?oc=5",
-      "source": "Investing.com India",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-11-24T21:01:30.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMikAFBVV95cUxPU1RNTWdpV1VOczhxZVpSc0tQSW9xcDlsaWNOZUV4aFYzN0FNVmdEUFRuRklTaXhoc1VodF8wU3hyZ3Z4TDZINEdvQUJLS1pTZzdpWTY3b1NaWGpqYndNTW9ZbWVhZHZ0MUJ4ZHkwVD",
-      "impact": "twoway"
-    },
-    {
-      "title": "Copper Smelters Face Worsening Squeeze As Negotiations Stall",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQRW9WVTFNeVRWcjdUM0c2dWNfRTV3RjFjLWJNcEpNWTZtaURFTlZad1ZuS1hJWHZXZDRoWHF4dGt6TXBXcno2d1pLUDljRGRPT0dRNUhXalNFTldXOGMxSWthaG9Ea2ljUG9mZXd5UzVyRk9iWXowdlBQWTNEcUZYWjNtaW9DWDRVNGhmRUpHV21laWJUNk00UkZEbUJYQ0J0U3MwQ3hKMjc1RWlVZ3ktTQ?oc=5",
-      "source": "Bloomberg.com",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-11-24T01:29:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxQRW9WVTFNeVRWcjdUM0c2dWNfRTV3RjFjLWJNcEpNWTZtaURFTlZad1ZuS1hJWHZXZDRoWHF4dGt6TXBXcno2d1pLUDljRGRPT0dRNUhXalNFTldXOGMxSWthaG9Ea2ljUG9mZXd5Uz",
-      "impact": "up"
     },
     {
       "title": "Traders start to move US copper to China as Trump tariff fears ease",
@@ -5449,12 +5437,22 @@
       "impact": "up"
     },
     {
+      "title": "EXCLUSIVE Two Chinese copper smelters blend concentrate overseas to boost supply, sources say",
+      "url": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdVZOcmxHRTFWdTktS3pnaUpNQXZ1aG1YMURQTEZPN0tZbUtxRXI4SlhhU1dyNHVNZC1IYTVSd1N6cFJUMnBpTktiTHNlUE93RWd1bkxOeXplakh0SmFwZndoOWxrUE1sdFNRUDlmR1hFTkY3Qzd5ODFBZ0ZKODVzTmI5WFBVZ1ZLdnpkTGZrY0FjM2ZkOU5KTjh5VEFPVDk3MlFLVUZhNWFkbzFkWVM3MW94QU5hcmZMNGFLUGdTVV9yTFBXVWN5RU1rY2ktaGk3?oc=5",
+      "source": "Reuters",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-11-22T08:00:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi0AFBVV95cUxOdVZOcmxHRTFWdTktS3pnaUpNQXZ1aG1YMURQTEZPN0tZbUtxRXI4SlhhU1dyNHVNZC1IYTVSd1N6cFJUMnBpTktiTHNlUE93RWd1bkxOeXplakh0SmFwZndoOWxrUE1sdFNRUDlmR1",
+      "impact": "down"
+    },
+    {
       "title": "COMMENTARY: Funds dump copper but Shanghai has run out of metal",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxOYW5RRDVsNzBhcFdKb19ZT05oazZRYVktcFZfcndaXzhQTjVWbTlFUEVQOS16bUsydmI5UVZ0MUYzZ3g0bDRRc0ZFVDJiMVY1RDBZT1paMkR4WHlrUDZidk9MUnprLXFvTk1jLUVxSEt1elJ3c3E3ZlpPazhHT055QmxUbEdVVnh4QUI5TWJEdmVWcktvNmpQRkNRNll2NjEwRDFFOTJsNTJDdXdKOTZ4eVZvbw?oc=5",
       "source": "Reuters",
       "trusted": true,
       "indirect": false,
-      "publishedAt": "2026-11-19T14:26:00.000Z",
+      "publishedAt": "2026-11-19T08:00:00.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxOYW5RRDVsNzBhcFdKb19ZT05oazZRYVktcFZfcndaXzhQTjVWbTlFUEVQOS16bUsydmI5UVZ0MUYzZ3g0bDRRc0ZFVDJiMVY1RDBZT1paMkR4WHlrUDZidk9MUnprLXFvTk1jLUVxSE",
       "impact": "twoway"
     },
@@ -5499,33 +5497,43 @@
       "impact": "twoway"
     },
     {
-      "title": "A Shortage of Ore is Causing a Pricing Revolution in Copper",
-      "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxPVm5KejJnMmR0Mm1Icl9Fb0pqSGd4TkU5dE1MbGRBZmFKU05yT3VkZ2J2TFUwbWlvenFWaDNac2FhandsWnRjcmFNbmtnVml5NTh6SGNtaUZYRTNlWFlmaG1WaTdRa2FmNGU3V1huRnA1NHc3MHg4eUFTeUgwRVNjcVc4RFE4a29uSlJ0c2IxWlBpbHh1Z0lma2pUQVdkenM4YmVjQTFHYUdUMFVncGMw?oc=5",
-      "source": "Bloomberg.com",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-11-12T08:00:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMirwFBVV95cUxPVm5KejJnMmR0Mm1Icl9Fb0pqSGd4TkU5dE1MbGRBZmFKU05yT3VkZ2J2TFUwbWlvenFWaDNac2FhandsWnRjcmFNbmtnVml5NTh6SGNtaUZYRTNlWFlmaG1WaTdRa2FmNGU3V1huRn",
-      "impact": "up"
-    },
-    {
-      "title": "How an aluminum squeeze brought the LME to the brink of crisis again",
-      "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNNVZXdnF2X05WdUVkVUQ1SmVjLVNjLVlHNDZtTXVtelZOZUQ5WFZWT0dpTjBKNFNCaTJ0V29fSzNHdUYwaXN2M1E1UEhmOS01RUpiSk91aURPZGttdUhpRGREWHVqSm5ncjZKTWhBMk12WTZ5SnFJenZnaldxZUZnNlo3VTVRelpZQURSVXRUV3ROeTRNOThSNjZ3aUs?oc=5",
-      "source": "Mining.com",
+      "title": "Caravel Minerals eyes funding for major WA copper mine",
+      "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNY3hiOGgzYlVPWVEwakhUdzFWNHk3aTcxLTBMM1pnM1JWZnB5WTdWTjB5ZWpLT3MwUTZUazVrU19SdUxUOEdHaXpXM01FOXplS1pXQUtiUTBhZWZsNTZBaDZfN29rTXZZU1dUOEJ3dWFXRXp0a0kwYzJyRE9zMFFiWWNHNGlFaGJBTjMybTVB?oc=5",
+      "source": "Mining Magazine Australia",
       "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-11-27T20:06:36.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMinAFBVV95cUxNNVZXdnF2X05WdUVkVUQ1SmVjLVNjLVlHNDZtTXVtelZOZUQ5WFZWT0dpTjBKNFNCaTJ0V29fSzNHdUYwaXN2M1E1UEhmOS01RUpiSk91aURPZGttdUhpRGREWHVqSm5ncjZKTWhBMk",
-      "impact": "up"
+      "publishedAt": "2026-11-30T02:24:25.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMijgFBVV95cUxNY3hiOGgzYlVPWVEwakhUdzFWNHk3aTcxLTBMM1pnM1JWZnB5WTdWTjB5ZWpLT3MwUTZUazVrU19SdUxUOEdHaXpXM01FOXplS1pXQUtiUTBhZWZsNTZBaDZfN29rTXZZU1dUOEJ3dW",
+      "impact": "twoway"
     },
     {
-      "title": "‘We’re all in’: Inside the bet to turn Australia into a copper superpower",
-      "url": "https://news.google.com/rss/articles/CBMi9AFBVV95cUxPaklLWHBkc0FoTHVSWW52V3paOUZLdjNvcU1vbkJ0RWpINlVUSzVSYm1VcFJQX1JxN0p2VXpjNkxkYjJxZmo0dmRMaHNTWExqREU3T1E0RUw5ZjNKcmd4YkFmU2phREkxcWxuU1lHcElLMlFwdlIwb0N0TVFnR3hHd1dlZWJwWXFyY1VfOWVOR1NCcHY0SHMxUGdGRFFMMnNOWGFhOG5ybE1xZm14aWl2WDdJbnEzMHpKNHYxVWMyYXdDSWNQZ0tyQ0dGVFcyV3VGMzRqaU52Wkk2cnpoV1NHTWdXMGZvWU5SeS1Yd3JyMEtQV3dP?oc=5",
+      "title": "Deterra Royalties 2026 AGM Highlights MAC Outperformance and $74M Santa Cruz Copper Royalty Acquisition",
+      "url": "https://news.google.com/rss/articles/CBMi4wFBVV95cUxQanZtdFNydHQ3eWlnb1JYYV9LNlJEdnFpZy05QmNCTHYzVkdybjhna21BY3ItR0xrTy1iOXF3UGtFcU5YQTR1TWpiMXNsalZySXNNVVRLYUdPX1RHQ0pzeUM1UEk5NWJySjZPTHUzNDZmRHZ6Nml0WVVxa0JsUXlNaS1QR0RsVUtuWFlCTVNReTloaURGVGlScmdaNWU3bHhJZS1uNl9ORG5FbjNINHQ5b0l3dnNRWUg1Vkw0aXQ3QkFSQTF6T0g0akNkZmo2MVhYSXdCOC1UWEtHcXRzbTdvejJaYw?oc=5",
+      "source": "Kalkine Media",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-11-30T01:52:28.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi4wFBVV95cUxQanZtdFNydHQ3eWlnb1JYYV9LNlJEdnFpZy05QmNCTHYzVkdybjhna21BY3ItR0xrTy1iOXF3UGtFcU5YQTR1TWpiMXNsalZySXNNVVRLYUdPX1RHQ0pzeUM1UEk5NWJySjZPTHUzND",
+      "impact": "twoway"
+    },
+    {
+      "title": "Caravel study sets out 27-year copper plan",
+      "url": "https://news.google.com/rss/articles/CBMi9gFBVV95cUxQTWV3S0hzS1dTeGtQWnFVNXRRY0lackx6dU04X294aU9FNTNqNWxJS3BCVERrOVJqcHQ5eG1JSDZ5OTZQYm1KcVd1RUhoMnM1Q0dzR2tWajl4eEd1ZzRUWEVqQlVWTldFc0FGSXlqTjltVUthdGFhQ0ZnZ3RvQ1JvaU01QVA0NDU3M3o5UEl0TEQtUUxSOURYMkhwU1FYRHdmZW5qbzBoZVdQaGFWM1RsZnJkOVB4VDMyNUFfdzFua1NhLVRrcTJheVlhdWJSNnoyQll5dXhjdkRwLVhSM3pnTlA2QXJKV3NjN1JXblB6SUVwU0dqSEE?oc=5",
       "source": "The Australian",
       "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-11-27T19:29:46.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi9AFBVV95cUxPaklLWHBkc0FoTHVSWW52V3paOUZLdjNvcU1vbkJ0RWpINlVUSzVSYm1VcFJQX1JxN0p2VXpjNkxkYjJxZmo0dmRMaHNTWExqREU3T1E0RUw5ZjNKcmd4YkFmU2phREkxcWxuU1lHcE",
+      "publishedAt": "2026-11-30T00:11:07.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi9gFBVV95cUxQTWV3S0hzS1dTeGtQWnFVNXRRY0lackx6dU04X294aU9FNTNqNWxJS3BCVERrOVJqcHQ5eG1JSDZ5OTZQYm1KcVd1RUhoMnM1Q0dzR2tWajl4eEd1ZzRUWEVqQlVWTldFc0FGSXlqTj",
+      "impact": "twoway"
+    },
+    {
+      "title": "Copper Becomes a Proxy Bet on the AI Boom",
+      "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQeGQwdldSNkh6cllLRy1lMlVaS0FVTzc4VzlHRUsyZm5DbllIUFpyX0ZETFc1UzAwcHZMbWFmMmtGYkhPQW9BM2R6MnhjM1VFRFJLZTVsUEk4T0k3Umc1Q2o5SFdFdEVsNUo4ZWhoT3VPbmZrN2Q0VHJRVlpzS2RvWUpqVnZYUQ?oc=5",
+      "source": "kalkine.com",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-11-29T17:04:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMihgFBVV95cUxQeGQwdldSNkh6cllLRy1lMlVaS0FVTzc4VzlHRUsyZm5DbllIUFpyX0ZETFc1UzAwcHZMbWFmMmtGYkhPQW9BM2R6MnhjM1VFRFJLZTVsUEk4T0k3Umc1Q2o5SFdFdEVsNUo4ZWhoT3",
       "impact": "twoway"
     }
   ],
