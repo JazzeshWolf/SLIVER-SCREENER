@@ -9,12 +9,12 @@
    "strike": 8700,
    "type": "CE",
    "conviction": 74,
-   "ltp": 15,
+   "ltp": 15.5,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 150,
-   "margin": 24253,
-   "pop": 0.9942633663549209
+   "credit": 155,
+   "margin": 24383,
+   "pop": 0.9937900853087179
   },
   "crude|2026-12-16|8600|CE": {
    "metal": "crude",
@@ -24,12 +24,12 @@
    "strike": 8600,
    "type": "CE",
    "conviction": 75,
-   "ltp": 18.15,
+   "ltp": 18.9,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 182,
-   "margin": 25234,
-   "pop": 0.9895776599818277
+   "credit": 189,
+   "margin": 25365,
+   "pop": 0.988793016364712
   },
   "crude|2026-12-16|8650|CE": {
    "metal": "crude",
@@ -39,12 +39,12 @@
    "strike": 8650,
    "type": "CE",
    "conviction": 71,
-   "ltp": 17.5,
+   "ltp": 17.35,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 175,
-   "margin": 24746,
-   "pop": 0.9922328940405365
+   "credit": 174,
+   "margin": 24874,
+   "pop": 0.9916203360629091
   },
   "copper|2026-12-23|1300|CE": {
    "metal": "copper",
@@ -54,12 +54,12 @@
    "strike": 1300,
    "type": "CE",
    "conviction": 69,
-   "ltp": 2.94,
+   "ltp": 2.95,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 7350,
-   "margin": 204762,
-   "pop": 0.9473550322509365
+   "credit": 7375,
+   "margin": 205108,
+   "pop": 0.946135379075692
   },
   "copper|2026-12-23|1000|PE": {
    "metal": "copper",
@@ -73,8 +73,8 @@
    "unit": "₹/kg",
    "lot": "2500 kg",
    "credit": 4575,
-   "margin": 139685,
-   "pop": 0.9862793000941836
+   "margin": 139546,
+   "pop": 0.9856740749303716
   },
   "copper|2026-12-23|1050|PE": {
    "metal": "copper",
@@ -84,12 +84,12 @@
    "strike": 1050,
    "type": "PE",
    "conviction": 65,
-   "ltp": 3.6,
+   "ltp": 3.54,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 9000,
-   "margin": 211944,
-   "pop": 0.9323972492596273
+   "credit": 8850,
+   "margin": 211484,
+   "pop": 0.9308551033836496
   },
   "silver|2026-12-28|135000|PE": {
    "metal": "silver",
@@ -98,47 +98,47 @@
    "expiry": "2026-12-28",
    "strike": 135000,
    "type": "PE",
-   "conviction": 67,
-   "ltp": 1380,
+   "conviction": 64,
+   "ltp": 1452,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 6900,
-   "margin": 70692,
-   "pop": 0.9079961555524156
+   "credit": 7260,
+   "margin": 72092,
+   "pop": 0.9018398775884341
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-09T05:40:31.311Z",
-   "fingerprint": "8311d98a6df729cf",
-   "regime": "chop"
+   "lastLiveAt": "2026-12-09T05:50:31.411Z",
+   "fingerprint": "a96383b2561097bf",
+   "regime": "no_conviction"
   },
   "gold": {
-   "lastLiveAt": "2026-12-09T05:40:34.772Z",
-   "fingerprint": "a81d71c41f33dc8e",
+   "lastLiveAt": "2026-12-09T05:50:34.702Z",
+   "fingerprint": "652ba8d10467c76d",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-09T05:40:38.963Z",
-   "fingerprint": "dfbfbdeedf26275d",
+   "lastLiveAt": "2026-12-09T05:50:38.328Z",
+   "fingerprint": "9cf572a85a4cb411",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-12-09T05:40:42.023Z",
-   "fingerprint": "a13e61222f5ca793",
+   "lastLiveAt": "2026-12-09T05:50:41.742Z",
+   "fingerprint": "d87699ba9939afc9",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-09",
   "runs": {
-   "silver": 14,
-   "gold": 14,
-   "copper": 14,
-   "crude": 14
+   "silver": 15,
+   "gold": 15,
+   "copper": 15,
+   "crude": 15
   },
   "NEW": 2,
-  "MOVED": 5,
+  "MOVED": 6,
   "DROPPED": 0,
   "LEFT": 3,
   "trades": {
@@ -253,19 +253,19 @@
      "expiry": "2026-12-28",
      "strike": 135000,
      "type": "PE",
-     "conviction": 67,
-     "ltp": 1326.5,
+     "conviction": 64,
+     "ltp": 1452,
      "unit": "₹/kg",
      "lot": "5 kg",
-     "credit": 6633,
-     "margin": 69428,
-     "pop": 0.9139319050543026
+     "credit": 7260,
+     "margin": 72092,
+     "pop": 0.9018398775884341
     },
     "exit": null,
     "entered": true
    }
   }
  },
- "lastRunAt": "2026-12-09T05:40:46.011Z",
+ "lastRunAt": "2026-12-09T05:50:45.629Z",
  "heartbeatDate": "2026-12-08"
 }
