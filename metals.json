@@ -9,12 +9,12 @@
    "strike": 8700,
    "type": "CE",
    "conviction": 74,
-   "ltp": 13.9,
+   "ltp": 14.15,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 139,
-   "margin": 24668,
-   "pop": 0.9946586048214611
+   "credit": 142,
+   "margin": 24811,
+   "pop": 0.9942731116513328
   },
   "crude|2026-12-16|8600|CE": {
    "metal": "crude",
@@ -24,12 +24,12 @@
    "strike": 8600,
    "type": "CE",
    "conviction": 75,
-   "ltp": 16.6,
+   "ltp": 17.1,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 166,
-   "margin": 25651,
-   "pop": 0.9900149088303299
+   "credit": 171,
+   "margin": 25796,
+   "pop": 0.9893428248415143
   },
   "crude|2026-12-16|8650|CE": {
    "metal": "crude",
@@ -39,12 +39,12 @@
    "strike": 8650,
    "type": "CE",
    "conviction": 71,
-   "ltp": 15.7,
+   "ltp": 15.9,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 157,
-   "margin": 25160,
-   "pop": 0.9926611323471367
+   "credit": 159,
+   "margin": 25304,
+   "pop": 0.9921492754413838
   },
   "copper|2026-12-23|1000|PE": {
    "metal": "copper",
@@ -54,12 +54,12 @@
    "strike": 1000,
    "type": "PE",
    "conviction": 93,
-   "ltp": 1.92,
+   "ltp": 1.9,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 4800,
-   "margin": 140160,
-   "pop": 0.9870772076867274
+   "credit": 4750,
+   "margin": 138972,
+   "pop": 0.9876033914653367
   },
   "copper|2026-12-23|1050|PE": {
    "metal": "copper",
@@ -69,27 +69,12 @@
    "strike": 1050,
    "type": "PE",
    "conviction": 65,
-   "ltp": 3.64,
+   "ltp": 3.53,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 9100,
-   "margin": 209902,
-   "pop": 0.9359338625827047
-  },
-  "silver|2026-12-28|135000|PE": {
-   "metal": "silver",
-   "emoji": "🥈",
-   "symbol": "SILVERM",
-   "expiry": "2026-12-28",
-   "strike": 135000,
-   "type": "PE",
-   "conviction": 67,
-   "ltp": 1365,
-   "unit": "₹/kg",
-   "lot": "5 kg",
-   "credit": 6825,
-   "margin": 70158,
-   "pop": 0.9123386984398502
+   "credit": 8825,
+   "margin": 207899,
+   "pop": 0.9377882376023678
   },
   "copper|2026-12-23|1300|CE": {
    "metal": "copper",
@@ -99,48 +84,48 @@
    "strike": 1300,
    "type": "CE",
    "conviction": 68,
-   "ltp": 3.57,
+   "ltp": 3.62,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 8925,
-   "margin": 215047,
-   "pop": 0.9421840428181599
+   "credit": 9050,
+   "margin": 217299,
+   "pop": 0.941013907791799
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-09T13:20:37.700Z",
-   "fingerprint": "c339f8d32c57055e",
+   "lastLiveAt": "2026-12-09T13:31:12.868Z",
+   "fingerprint": "ba49154290540d3c",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-09T13:20:41.713Z",
-   "fingerprint": "e838a9927fefb134",
+   "lastLiveAt": "2026-12-09T13:31:19.584Z",
+   "fingerprint": "70a6ba9a46b02c36",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-09T13:20:46.907Z",
-   "fingerprint": "8458e6cfdc6f3f6c",
+   "lastLiveAt": "2026-12-09T13:31:31.840Z",
+   "fingerprint": "c871aac7c42151e1",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-12-09T13:20:54.944Z",
-   "fingerprint": "339080b75801ef02",
+   "lastLiveAt": "2026-12-09T13:31:43.840Z",
+   "fingerprint": "a6b6375068819517",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-09",
   "runs": {
-   "silver": 60,
-   "gold": 60,
-   "copper": 60,
-   "crude": 60
+   "silver": 61,
+   "gold": 61,
+   "copper": 61,
+   "crude": 61
   },
   "NEW": 3,
   "MOVED": 19,
   "DROPPED": 1,
-  "LEFT": 3,
+  "LEFT": 4,
   "trades": {
    "copper|2026-12-23|1050|PE": {
     "from": 65,
@@ -256,18 +241,22 @@
      "strike": 135000,
      "type": "PE",
      "conviction": 67,
-     "ltp": 1359,
+     "ltp": 1365,
      "unit": "₹/kg",
      "lot": "5 kg",
-     "credit": 6795,
-     "margin": 69937,
-     "pop": 0.9121637462360397
+     "credit": 6825,
+     "margin": 70158,
+     "pop": 0.9123386984398502
     },
-    "exit": null,
+    "exit": {
+     "kind": "LEFT",
+     "why": "dropped off the fetched chain",
+     "expiring": false
+    },
     "entered": true
    }
   }
  },
- "lastRunAt": "2026-12-09T13:20:59.296Z",
+ "lastRunAt": "2026-12-09T13:31:48.135Z",
  "heartbeatDate": "2026-12-08"
 }
