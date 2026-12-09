@@ -9,12 +9,12 @@
    "strike": 8700,
    "type": "CE",
    "conviction": 74,
-   "ltp": 14.65,
+   "ltp": 15.05,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 147,
-   "margin": 24420,
-   "pop": 0.9953700999210756
+   "credit": 151,
+   "margin": 24634,
+   "pop": 0.9948700566280682
   },
   "crude|2026-12-16|8600|CE": {
    "metal": "crude",
@@ -24,12 +24,12 @@
    "strike": 8600,
    "type": "CE",
    "conviction": 75,
-   "ltp": 17.3,
+   "ltp": 17.65,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 173,
-   "margin": 25397,
-   "pop": 0.9912583852048857
+   "credit": 177,
+   "margin": 25613,
+   "pop": 0.9903628852064427
   },
   "crude|2026-12-16|8650|CE": {
    "metal": "crude",
@@ -39,12 +39,12 @@
    "strike": 8650,
    "type": "CE",
    "conviction": 71,
-   "ltp": 16.3,
+   "ltp": 16.6,
    "unit": "₹/bbl",
    "lot": "10 bbl",
-   "credit": 163,
-   "margin": 24908,
-   "pop": 0.9936069896580222
+   "credit": 166,
+   "margin": 25123,
+   "pop": 0.9929340417259842
   },
   "copper|2026-12-23|1050|PE": {
    "metal": "copper",
@@ -54,12 +54,12 @@
    "strike": 1050,
    "type": "PE",
    "conviction": 70,
-   "ltp": 3.34,
+   "ltp": 3.3,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 8350,
-   "margin": 203174,
-   "pop": 0.9448759621152965
+   "credit": 8250,
+   "margin": 201916,
+   "pop": 0.9462241719354317
   },
   "copper|2026-12-23|1300|CE": {
    "metal": "copper",
@@ -69,12 +69,12 @@
    "strike": 1300,
    "type": "CE",
    "conviction": 62,
-   "ltp": 3.38,
+   "ltp": 3.36,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 8450,
-   "margin": 221397,
-   "pop": 0.9359358735868032
+   "credit": 8400,
+   "margin": 222714,
+   "pop": 0.9343443573775664
   },
   "copper|2026-12-23|1350|CE": {
    "metal": "copper",
@@ -84,63 +84,48 @@
    "strike": 1350,
    "type": "CE",
    "conviction": 84,
-   "ltp": 1.8,
+   "ltp": 1.82,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 4500,
-   "margin": 158316,
-   "pop": 0.980895681714342
-  },
-  "copper|2026-12-23|1000|PE": {
-   "metal": "copper",
-   "emoji": "🟠",
-   "symbol": "COPPER",
-   "expiry": "2026-12-23",
-   "strike": 1000,
-   "type": "PE",
-   "conviction": 94,
-   "ltp": 1.8,
-   "unit": "₹/kg",
-   "lot": "2500 kg",
-   "credit": 4500,
-   "margin": 136038,
-   "pop": 0.9895424303469469
+   "credit": 4550,
+   "margin": 159607,
+   "pop": 0.9802994386632798
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-09T17:01:13.629Z",
-   "fingerprint": "9ce1a3e5e819211a",
+   "lastLiveAt": "2026-12-09T17:10:35.997Z",
+   "fingerprint": "bd880f0f0a167e75",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-09T17:01:18.429Z",
-   "fingerprint": "746806bb42dc92c0",
+   "lastLiveAt": "2026-12-09T17:10:39.937Z",
+   "fingerprint": "1cbda59a72eeb818",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-09T17:01:25.335Z",
-   "fingerprint": "be31f28da5dad2bd",
+   "lastLiveAt": "2026-12-09T17:10:43.995Z",
+   "fingerprint": "1c38778871dcdd11",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-12-09T17:01:28.961Z",
-   "fingerprint": "79c5f8a03cdaf17e",
+   "lastLiveAt": "2026-12-09T17:10:48.066Z",
+   "fingerprint": "e9dae2bb924cf52d",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-09",
   "runs": {
-   "silver": 83,
-   "gold": 83,
-   "copper": 83,
-   "crude": 83
+   "silver": 84,
+   "gold": 84,
+   "copper": 84,
+   "crude": 84
   },
   "NEW": 11,
   "MOVED": 30,
   "DROPPED": 3,
-  "LEFT": 9,
+  "LEFT": 10,
   "trades": {
    "copper|2026-12-23|1050|PE": {
     "from": 65,
@@ -202,7 +187,11 @@
      "margin": 136038,
      "pop": 0.9895424303469469
     },
-    "exit": null,
+    "exit": {
+     "kind": "LEFT",
+     "why": "filtered out: premium decayed below the screen's floor",
+     "expiring": false
+    },
     "entered": true
    },
    "copper|2026-12-23|1350|CE": {
@@ -295,6 +284,6 @@
    }
   }
  },
- "lastRunAt": "2026-12-09T17:01:33.996Z",
+ "lastRunAt": "2026-12-09T17:10:51.806Z",
  "heartbeatDate": "2026-12-08"
 }
