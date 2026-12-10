@@ -9,12 +9,12 @@
    "strike": 1050,
    "type": "PE",
    "conviction": 65,
-   "ltp": 2.55,
+   "ltp": 2.5,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 6375,
-   "margin": 214522,
-   "pop": 0.9371806724302545
+   "credit": 6250,
+   "margin": 215692,
+   "pop": 0.934522815979363
   },
   "copper|2026-12-23|1300|CE": {
    "metal": "copper",
@@ -28,8 +28,8 @@
    "unit": "₹/kg",
    "lot": "2500 kg",
    "credit": 5575,
-   "margin": 191901,
-   "pop": 0.966252575397183
+   "margin": 190362,
+   "pop": 0.9662058088574994
   },
   "silver|2026-12-28|135000|PE": {
    "metal": "silver",
@@ -38,47 +38,62 @@
    "expiry": "2026-12-28",
    "strike": 135000,
    "type": "PE",
-   "conviction": 66,
-   "ltp": 1229,
+   "conviction": 62,
+   "ltp": 1259.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 6145,
-   "margin": 71753,
-   "pop": 0.9032562865188598
+   "credit": 6298,
+   "margin": 72442,
+   "pop": 0.8975248075058251
+  },
+  "gold|2026-12-29|115000|PE": {
+   "metal": "gold",
+   "emoji": "🥇",
+   "symbol": "GOLDM",
+   "expiry": "2026-12-29",
+   "strike": 115000,
+   "type": "PE",
+   "conviction": 67,
+   "ltp": 468,
+   "unit": "₹/10g",
+   "lot": "100 g",
+   "credit": 4680,
+   "margin": 94164,
+   "pop": 0.9163754834306049
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-10T15:40:48.139Z",
-   "fingerprint": "91ed53d8fdbbe9cf",
+   "lastLiveAt": "2026-12-10T15:50:42.435Z",
+   "fingerprint": "7d3c97b0e1355510",
    "regime": "no_conviction"
   },
   "gold": {
-   "lastLiveAt": "2026-12-10T15:40:51.913Z",
-   "fingerprint": "054a10b7778d4d34",
+   "lastLiveAt": "2026-12-10T15:50:46.411Z",
+   "fingerprint": "aeefa437815c38aa",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-10T15:40:56.447Z",
-   "fingerprint": "9c2ffe1ea4063776",
+   "lastLiveAt": "2026-12-10T15:50:51.308Z",
+   "fingerprint": "3fdc431a49366a58",
    "regime": "chop"
   },
   "crude": {
-   "lastLiveAt": "2026-12-10T15:41:00.129Z",
-   "fingerprint": "0b45a2449d01388a",
-   "regime": "chop"
+   "lastLiveAt": "2026-12-10T15:51:01.327Z",
+   "fingerprint": "ddf4ba722d4cbd3f",
+   "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-10",
   "runs": {
-   "silver": 71,
-   "gold": 71,
-   "copper": 71,
-   "crude": 71
+   "silver": 72,
+   "gold": 72,
+   "copper": 72,
+   "crude": 72
   },
-  "NEW": 14,
-  "MOVED": 15,
+  "NEW": 15,
+  "MOVED": 16,
   "DROPPED": 6,
   "LEFT": 11,
   "trades": {
@@ -174,13 +189,13 @@
      "expiry": "2026-12-28",
      "strike": 135000,
      "type": "PE",
-     "conviction": 66,
-     "ltp": 1195,
+     "conviction": 62,
+     "ltp": 1259.5,
      "unit": "₹/kg",
      "lot": "5 kg",
-     "credit": 5975,
-     "margin": 70668,
-     "pop": 0.9088879268166531
+     "credit": 6298,
+     "margin": 72442,
+     "pop": 0.8975248075058251
     },
     "entered": true,
     "exit": null
@@ -301,9 +316,29 @@
      "why": "filtered out: premium decayed below the screen's floor",
      "expiring": false
     }
+   },
+   "gold|2026-12-29|115000|PE": {
+    "from": 67,
+    "row": {
+     "metal": "gold",
+     "emoji": "🥇",
+     "symbol": "GOLDM",
+     "expiry": "2026-12-29",
+     "strike": 115000,
+     "type": "PE",
+     "conviction": 67,
+     "ltp": 468,
+     "unit": "₹/10g",
+     "lot": "100 g",
+     "credit": 4680,
+     "margin": 94164,
+     "pop": 0.9163754834306049
+    },
+    "entered": true,
+    "exit": null
    }
   }
  },
- "lastRunAt": "2026-12-10T15:41:04.198Z",
+ "lastRunAt": "2026-12-10T15:51:05.951Z",
  "heartbeatDate": "2026-12-09"
 }
