@@ -1,21 +1,6 @@
 {
  "version": 1,
  "tracked": {
-  "crude|2026-12-16|8600|CE": {
-   "metal": "crude",
-   "emoji": "🛢️",
-   "symbol": "CRUDEOILM",
-   "expiry": "2026-12-16",
-   "strike": 8600,
-   "type": "CE",
-   "conviction": 75,
-   "ltp": 12.3,
-   "unit": "₹/bbl",
-   "lot": "10 bbl",
-   "credit": 123,
-   "margin": 26223,
-   "pop": 0.9933387253610275
-  },
   "copper|2026-12-23|1050|PE": {
    "metal": "copper",
    "emoji": "🟠",
@@ -23,13 +8,13 @@
    "expiry": "2026-12-23",
    "strike": 1050,
    "type": "PE",
-   "conviction": 70,
-   "ltp": 2.48,
+   "conviction": 65,
+   "ltp": 2.46,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 6200,
-   "margin": 208950,
-   "pop": 0.9431972538581254
+   "credit": 6150,
+   "margin": 212804,
+   "pop": 0.936992780282672
   },
   "copper|2026-12-23|1300|CE": {
    "metal": "copper",
@@ -38,13 +23,13 @@
    "expiry": "2026-12-23",
    "strike": 1300,
    "type": "CE",
-   "conviction": 72,
-   "ltp": 2.41,
+   "conviction": 75,
+   "ltp": 2.19,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 6025,
-   "margin": 199104,
-   "pop": 0.9602786741287855
+   "credit": 5475,
+   "margin": 192517,
+   "pop": 0.9639943808432365
   },
   "silver|2026-12-28|135000|PE": {
    "metal": "silver",
@@ -53,49 +38,49 @@
    "expiry": "2026-12-28",
    "strike": 135000,
    "type": "PE",
-   "conviction": 69,
-   "ltp": 1024,
+   "conviction": 66,
+   "ltp": 1195,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 5120,
-   "margin": 66753,
-   "pop": 0.9252500466297485
+   "credit": 5975,
+   "margin": 70668,
+   "pop": 0.9088879268166531
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-10T15:01:09.897Z",
-   "fingerprint": "f49a4716ec77c6bf",
+   "lastLiveAt": "2026-12-10T15:10:54.407Z",
+   "fingerprint": "fb7ad748f34c230f",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-10T15:01:21.353Z",
-   "fingerprint": "771ee9e423555dc4",
+   "lastLiveAt": "2026-12-10T15:10:57.973Z",
+   "fingerprint": "45cdff67b91800b9",
    "regime": "chop"
   },
   "copper": {
-   "lastLiveAt": "2026-12-10T15:01:25.545Z",
-   "fingerprint": "b58fe9fece82ba39",
-   "regime": "no_conviction"
+   "lastLiveAt": "2026-12-10T15:11:01.576Z",
+   "fingerprint": "f5f8090aa8445dfa",
+   "regime": "chop"
   },
   "crude": {
-   "lastLiveAt": "2026-12-10T15:01:28.939Z",
-   "fingerprint": "9d162d675e934593",
+   "lastLiveAt": "2026-12-10T15:11:05.020Z",
+   "fingerprint": "1304059f7a286002",
    "regime": "chop"
   }
  },
  "day": {
   "date": "2026-12-10",
   "runs": {
-   "silver": 67,
-   "gold": 67,
-   "copper": 67,
-   "crude": 67
+   "silver": 68,
+   "gold": 68,
+   "copper": 68,
+   "crude": 68
   },
   "NEW": 14,
-  "MOVED": 11,
+  "MOVED": 14,
   "DROPPED": 6,
-  "LEFT": 10,
+  "LEFT": 11,
   "trades": {
    "copper|2026-12-23|1000|PE": {
     "from": 94,
@@ -153,13 +138,13 @@
      "expiry": "2026-12-23",
      "strike": 1300,
      "type": "CE",
-     "conviction": 72,
-     "ltp": 2.45,
+     "conviction": 75,
+     "ltp": 2.19,
      "unit": "₹/kg",
      "lot": "2500 kg",
-     "credit": 6125,
-     "margin": 203255,
-     "pop": 0.9574705685937323
+     "credit": 5475,
+     "margin": 192517,
+     "pop": 0.9639943808432365
     }
    },
    "copper|2026-12-23|1050|PE": {
@@ -171,13 +156,13 @@
      "expiry": "2026-12-23",
      "strike": 1050,
      "type": "PE",
-     "conviction": 70,
-     "ltp": 2.6,
+     "conviction": 65,
+     "ltp": 2.46,
      "unit": "₹/kg",
      "lot": "2500 kg",
-     "credit": 6500,
-     "margin": 205845,
-     "pop": 0.9471653250348857
+     "credit": 6150,
+     "margin": 212804,
+     "pop": 0.936992780282672
     }
    },
    "silver|2026-12-28|135000|PE": {
@@ -189,13 +174,13 @@
      "expiry": "2026-12-28",
      "strike": 135000,
      "type": "PE",
-     "conviction": 69,
-     "ltp": 1024,
+     "conviction": 66,
+     "ltp": 1195,
      "unit": "₹/kg",
      "lot": "5 kg",
-     "credit": 5120,
-     "margin": 66753,
-     "pop": 0.9252500466297485
+     "credit": 5975,
+     "margin": 70668,
+     "pop": 0.9088879268166531
     },
     "entered": true,
     "exit": null
@@ -293,9 +278,32 @@
      "why": "filtered out: premium decayed below the screen's floor",
      "expiring": false
     }
+   },
+   "crude|2026-12-16|8600|CE": {
+    "from": 75,
+    "row": {
+     "metal": "crude",
+     "emoji": "🛢️",
+     "symbol": "CRUDEOILM",
+     "expiry": "2026-12-16",
+     "strike": 8600,
+     "type": "CE",
+     "conviction": 75,
+     "ltp": 12.3,
+     "unit": "₹/bbl",
+     "lot": "10 bbl",
+     "credit": 123,
+     "margin": 26223,
+     "pop": 0.9933387253610275
+    },
+    "exit": {
+     "kind": "LEFT",
+     "why": "filtered out: premium decayed below the screen's floor",
+     "expiring": false
+    }
    }
   }
  },
- "lastRunAt": "2026-12-10T15:01:33.841Z",
+ "lastRunAt": "2026-12-10T15:11:09.730Z",
  "heartbeatDate": "2026-12-09"
 }
