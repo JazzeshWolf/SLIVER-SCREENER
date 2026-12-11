@@ -9,62 +9,47 @@
    "strike": 130000,
    "type": "PE",
    "conviction": 70,
-   "ltp": 916.5,
+   "ltp": 912.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 4583,
-   "margin": 63875,
-   "pop": 0.9252220367434862
-  },
-  "gold|2026-12-29|114000|PE": {
-   "metal": "gold",
-   "emoji": "🥇",
-   "symbol": "GOLDM",
-   "expiry": "2026-12-29",
-   "strike": 114000,
-   "type": "PE",
-   "conviction": 60,
-   "ltp": 400.5,
-   "unit": "₹/10g",
-   "lot": "100 g",
-   "credit": 4005,
-   "margin": 93226,
-   "pop": 0.9208426380771132
+   "credit": 4563,
+   "margin": 63721,
+   "pop": 0.925669074514309
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-11T16:30:55.789Z",
-   "fingerprint": "b7d7e385e5bf6aba",
+   "lastLiveAt": "2026-12-11T16:40:39.035Z",
+   "fingerprint": "2048cdf22c8783e0",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-11T16:30:59.758Z",
-   "fingerprint": "f8ba6aeedbcf4cac",
-   "regime": "chop"
+   "lastLiveAt": "2026-12-11T16:40:42.780Z",
+   "fingerprint": "b81f51bb30ff7b05",
+   "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-11T16:31:03.866Z",
-   "fingerprint": "3d6874ac4c690cd1",
+   "lastLiveAt": "2026-12-11T16:40:47.276Z",
+   "fingerprint": "7991f3ac6858366b",
    "regime": "chop"
   },
   "crude": {
-   "lastLiveAt": "2026-12-11T16:31:07.495Z",
-   "fingerprint": "0ef760530d4bc32c",
+   "lastLiveAt": "2026-12-11T16:40:56.213Z",
+   "fingerprint": "abddb6873bb02e3a",
    "regime": "chop"
   }
  },
  "day": {
   "date": "2026-12-11",
   "runs": {
-   "silver": 77,
-   "gold": 77,
-   "copper": 77,
-   "crude": 77
+   "silver": 78,
+   "gold": 78,
+   "copper": 78,
+   "crude": 78
   },
   "NEW": 49,
   "MOVED": 13,
-  "DROPPED": 33,
+  "DROPPED": 34,
   "LEFT": 18,
   "trades": {
    "silver|2026-12-28|130000|PE": {
@@ -360,19 +345,23 @@
      "expiry": "2026-12-29",
      "strike": 114000,
      "type": "PE",
-     "conviction": 60,
-     "ltp": 432,
+     "conviction": 59,
+     "ltp": 389,
      "unit": "₹/10g",
      "lot": "100 g",
-     "credit": 4320,
-     "margin": 95325,
-     "pop": 0.9169179755465242
+     "credit": 3890,
+     "margin": 92915,
+     "pop": 0.9216057943217333
     },
     "entered": true,
-    "exit": null
+    "exit": {
+     "kind": "DROPPED",
+     "why": null,
+     "expiring": false
+    }
    }
   }
  },
- "lastRunAt": "2026-12-11T16:31:11.372Z",
+ "lastRunAt": "2026-12-11T16:41:00.728Z",
  "heartbeatDate": "2026-12-10"
 }
