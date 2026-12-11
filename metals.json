@@ -9,62 +9,47 @@
    "strike": 130000,
    "type": "PE",
    "conviction": 68,
-   "ltp": 1046.5,
+   "ltp": 1058.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 5233,
-   "margin": 65127,
-   "pop": 0.9184615267819978
-  },
-  "gold|2026-12-29|113000|PE": {
-   "metal": "gold",
-   "emoji": "🥇",
-   "symbol": "GOLDM",
-   "expiry": "2026-12-29",
-   "strike": 113000,
-   "type": "PE",
-   "conviction": 60,
-   "ltp": 461.5,
-   "unit": "₹/10g",
-   "lot": "100 g",
-   "credit": 4615,
-   "margin": 92383,
-   "pop": 0.9224516936233749
+   "credit": 5293,
+   "margin": 65342,
+   "pop": 0.9180475837794594
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-11T07:20:34.987Z",
-   "fingerprint": "08ebf9343cac1866",
+   "lastLiveAt": "2026-12-11T07:30:49.495Z",
+   "fingerprint": "0cc663e9b470b7a1",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-11T07:20:38.343Z",
-   "fingerprint": "e9ac497754b22415",
+   "lastLiveAt": "2026-12-11T07:30:52.749Z",
+   "fingerprint": "4c1946bfb8337091",
    "regime": "chop"
   },
   "copper": {
-   "lastLiveAt": "2026-12-11T07:20:41.843Z",
-   "fingerprint": "8c244ab0b00d0c9f",
+   "lastLiveAt": "2026-12-11T07:30:56.285Z",
+   "fingerprint": "32959ef0870ff72c",
    "regime": "chop"
   },
   "crude": {
-   "lastLiveAt": "2026-12-11T07:20:45.724Z",
-   "fingerprint": "951154dac7a45b66",
+   "lastLiveAt": "2026-12-11T07:30:59.192Z",
+   "fingerprint": "07421b5fd62f6bf0",
    "regime": "chop"
   }
  },
  "day": {
   "date": "2026-12-11",
   "runs": {
-   "silver": 24,
-   "gold": 24,
-   "copper": 24,
-   "crude": 24
+   "silver": 25,
+   "gold": 25,
+   "copper": 25,
+   "crude": 25
   },
   "NEW": 13,
   "MOVED": 2,
-  "DROPPED": 8,
+  "DROPPED": 9,
   "LEFT": 7,
   "trades": {
    "silver|2026-12-28|130000|PE": {
@@ -237,16 +222,20 @@
      "expiry": "2026-12-29",
      "strike": 113000,
      "type": "PE",
-     "conviction": 60,
-     "ltp": 470.5,
+     "conviction": 59,
+     "ltp": 471,
      "unit": "₹/10g",
      "lot": "100 g",
-     "credit": 4705,
-     "margin": 92506,
-     "pop": 0.9229393510910711
+     "credit": 4710,
+     "margin": 93115,
+     "pop": 0.919254622517539
     },
     "entered": true,
-    "exit": null
+    "exit": {
+     "kind": "DROPPED",
+     "why": null,
+     "expiring": false
+    }
    },
    "copper|2026-12-23|1000|PE": {
     "from": 93,
@@ -298,6 +287,6 @@
    }
   }
  },
- "lastRunAt": "2026-12-11T07:20:49.956Z",
+ "lastRunAt": "2026-12-11T07:31:03.179Z",
  "heartbeatDate": "2026-12-10"
 }
