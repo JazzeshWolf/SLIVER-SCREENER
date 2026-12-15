@@ -8,13 +8,13 @@
    "expiry": "2026-12-28",
    "strike": 130000,
    "type": "PE",
-   "conviction": 78,
-   "ltp": 606,
+   "conviction": 75,
+   "ltp": 631.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 3030,
-   "margin": 62065,
-   "pop": 0.9485604538294553
+   "credit": 3158,
+   "margin": 63249,
+   "pop": 0.9443002217832966
   },
   "silver|2026-12-28|128000|PE": {
    "metal": "silver",
@@ -24,12 +24,12 @@
    "strike": 128000,
    "type": "PE",
    "conviction": 74,
-   "ltp": 500,
+   "ltp": 518,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 2500,
-   "margin": 56133,
-   "pop": 0.9637306416230765
+   "credit": 2590,
+   "margin": 57178,
+   "pop": 0.9604903618541413
   },
   "silver|2026-12-28|132000|PE": {
    "metal": "silver",
@@ -39,12 +39,12 @@
    "strike": 132000,
    "type": "PE",
    "conviction": 63,
-   "ltp": 732,
+   "ltp": 756,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 3660,
-   "margin": 68417,
-   "pop": 0.929069848146586
+   "credit": 3780,
+   "margin": 69623,
+   "pop": 0.923637773485821
   },
   "silver|2026-12-28|131000|PE": {
    "metal": "silver",
@@ -54,46 +54,61 @@
    "strike": 131000,
    "type": "PE",
    "conviction": 60,
-   "ltp": 681,
+   "ltp": 700.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 3405,
-   "margin": 65367,
-   "pop": 0.9393891966714772
+   "credit": 3503,
+   "margin": 66491,
+   "pop": 0.9345605240072133
+  },
+  "gold|2026-12-29|113000|PE": {
+   "metal": "gold",
+   "emoji": "🥇",
+   "symbol": "GOLDM",
+   "expiry": "2026-12-29",
+   "strike": 113000,
+   "type": "PE",
+   "conviction": 60,
+   "ltp": 192.5,
+   "unit": "₹/10g",
+   "lot": "100 g",
+   "credit": 1925,
+   "margin": 85688,
+   "pop": 0.9504674391843964
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-15T12:50:43.430Z",
-   "fingerprint": "3eccefd3c8501e9a",
+   "lastLiveAt": "2026-12-15T13:01:01.880Z",
+   "fingerprint": "0312dfdc93387180",
    "regime": "no_conviction"
   },
   "gold": {
-   "lastLiveAt": "2026-12-15T12:50:46.958Z",
-   "fingerprint": "d6b65ee47a0c8ba1",
+   "lastLiveAt": "2026-12-15T13:01:06.997Z",
+   "fingerprint": "5b2eb31bf68a80dc",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-15T12:50:50.864Z",
-   "fingerprint": "49195fe5b4292210",
+   "lastLiveAt": "2026-12-15T13:01:11.058Z",
+   "fingerprint": "c0aedd318bd4cdb3",
    "regime": "trend_down"
   },
   "crude": {
-   "lastLiveAt": "2026-12-15T12:50:54.214Z",
-   "fingerprint": "f1da7b2fa5a8ec0f",
+   "lastLiveAt": "2026-12-15T13:01:14.230Z",
+   "fingerprint": "e27f940483fac48e",
    "regime": "trend_down"
   }
  },
  "day": {
   "date": "2026-12-15",
   "runs": {
-   "silver": 55,
-   "gold": 55,
-   "copper": 55,
-   "crude": 55
+   "silver": 56,
+   "gold": 56,
+   "copper": 56,
+   "crude": 56
   },
-  "NEW": 18,
-  "MOVED": 15,
+  "NEW": 19,
+  "MOVED": 16,
   "DROPPED": 13,
   "LEFT": 7,
   "trades": {
@@ -194,13 +209,13 @@
      "expiry": "2026-12-28",
      "strike": 130000,
      "type": "PE",
-     "conviction": 78,
-     "ltp": 619,
+     "conviction": 75,
+     "ltp": 631.5,
      "unit": "₹/kg",
      "lot": "5 kg",
-     "credit": 3095,
-     "margin": 62279,
-     "pop": 0.9487246662770452
+     "credit": 3158,
+     "margin": 63249,
+     "pop": 0.9443002217832966
     }
    },
    "silver|2026-12-28|131000|PE": {
@@ -232,19 +247,15 @@
      "expiry": "2026-12-29",
      "strike": 113000,
      "type": "PE",
-     "conviction": 59,
-     "ltp": 194.5,
+     "conviction": 60,
+     "ltp": 192.5,
      "unit": "₹/10g",
      "lot": "100 g",
-     "credit": 1945,
-     "margin": 86033,
-     "pop": 0.9498321553507172
+     "credit": 1925,
+     "margin": 85688,
+     "pop": 0.9504674391843964
     },
-    "exit": {
-     "kind": "DROPPED",
-     "why": null,
-     "expiring": false
-    },
+    "exit": null,
     "entered": true
    },
    "silver|2026-12-28|132000|PE": {
@@ -293,6 +304,6 @@
    }
   }
  },
- "lastRunAt": "2026-12-15T12:50:58.282Z",
+ "lastRunAt": "2026-12-15T13:01:18.548Z",
  "heartbeatDate": "2026-12-14"
 }
