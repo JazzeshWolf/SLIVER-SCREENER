@@ -9,12 +9,12 @@
    "strike": 130000,
    "type": "PE",
    "conviction": 75,
-   "ltp": 702.5,
+   "ltp": 707.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 3513,
-   "margin": 64030,
-   "pop": 0.941638863348438
+   "credit": 3538,
+   "margin": 64347,
+   "pop": 0.9403395611968458
   },
   "silver|2026-12-28|128000|PE": {
    "metal": "silver",
@@ -23,13 +23,13 @@
    "expiry": "2026-12-28",
    "strike": 128000,
    "type": "PE",
-   "conviction": 77,
-   "ltp": 587,
+   "conviction": 74,
+   "ltp": 590,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 2935,
-   "margin": 58071,
-   "pop": 0.9583310175451069
+   "credit": 2950,
+   "margin": 58345,
+   "pop": 0.9573324782386596
   },
   "silver|2026-12-28|131000|PE": {
    "metal": "silver",
@@ -39,12 +39,12 @@
    "strike": 131000,
    "type": "PE",
    "conviction": 60,
-   "ltp": 764,
+   "ltp": 771.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 3820,
-   "margin": 67126,
-   "pop": 0.9316430415219065
+   "credit": 3858,
+   "margin": 67479,
+   "pop": 0.9301776159160322
   },
   "silver|2026-12-28|132000|PE": {
    "metal": "silver",
@@ -54,46 +54,61 @@
    "strike": 132000,
    "type": "PE",
    "conviction": 60,
-   "ltp": 817,
+   "ltp": 833.5,
    "unit": "₹/kg",
    "lot": "5 kg",
-   "credit": 4085,
-   "margin": 70192,
-   "pop": 0.920465838652043
+   "credit": 4168,
+   "margin": 70644,
+   "pop": 0.9188251226041507
+  },
+  "gold|2026-12-29|113000|PE": {
+   "metal": "gold",
+   "emoji": "🥇",
+   "symbol": "GOLDM",
+   "expiry": "2026-12-29",
+   "strike": 113000,
+   "type": "PE",
+   "conviction": 66,
+   "ltp": 226,
+   "unit": "₹/10g",
+   "lot": "100 g",
+   "credit": 2260,
+   "margin": 86189,
+   "pop": 0.94786608240015
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-15T08:10:35.952Z",
-   "fingerprint": "672086f0fd34e3b0",
+   "lastLiveAt": "2026-12-15T08:20:29.716Z",
+   "fingerprint": "255737421fff3738",
    "regime": "no_conviction"
   },
   "gold": {
-   "lastLiveAt": "2026-12-15T08:10:39.110Z",
-   "fingerprint": "eea03d0d1e89f91d",
+   "lastLiveAt": "2026-12-15T08:20:32.879Z",
+   "fingerprint": "129b12d772e15506",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-15T08:10:43.708Z",
-   "fingerprint": "de88d87ed5555213",
+   "lastLiveAt": "2026-12-15T08:20:36.513Z",
+   "fingerprint": "a5a25c0117b35d1c",
    "regime": "trend_down"
   },
   "crude": {
-   "lastLiveAt": "2026-12-15T08:10:48.389Z",
-   "fingerprint": "011aef52142de1ec",
+   "lastLiveAt": "2026-12-15T08:20:39.790Z",
+   "fingerprint": "abeb2a0486c98420",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-15",
   "runs": {
-   "silver": 29,
-   "gold": 29,
-   "copper": 29,
-   "crude": 29
+   "silver": 30,
+   "gold": 30,
+   "copper": 30,
+   "crude": 30
   },
-  "NEW": 12,
-  "MOVED": 11,
+  "NEW": 13,
+  "MOVED": 12,
   "DROPPED": 10,
   "LEFT": 4,
   "trades": {
@@ -176,13 +191,13 @@
      "expiry": "2026-12-28",
      "strike": 128000,
      "type": "PE",
-     "conviction": 77,
-     "ltp": 619,
+     "conviction": 74,
+     "ltp": 590,
      "unit": "₹/kg",
      "lot": "5 kg",
-     "credit": 3095,
-     "margin": 58088,
-     "pop": 0.9600003405789801
+     "credit": 2950,
+     "margin": 58345,
+     "pop": 0.9573324782386596
     }
    },
    "silver|2026-12-28|130000|PE": {
@@ -232,19 +247,15 @@
      "expiry": "2026-12-29",
      "strike": 113000,
      "type": "PE",
-     "conviction": 65,
-     "ltp": 247.5,
+     "conviction": 66,
+     "ltp": 226,
      "unit": "₹/10g",
      "lot": "100 g",
-     "credit": 2475,
-     "margin": 86509,
-     "pop": 0.9478240771452344
+     "credit": 2260,
+     "margin": 86189,
+     "pop": 0.94786608240015
     },
-    "exit": {
-     "kind": "LEFT",
-     "why": "dropped off the fetched chain",
-     "expiring": false
-    },
+    "exit": null,
     "entered": true
    },
    "silver|2026-12-28|132000|PE": {
@@ -293,6 +304,6 @@
    }
   }
  },
- "lastRunAt": "2026-12-15T08:10:52.493Z",
+ "lastRunAt": "2026-12-15T08:20:44.190Z",
  "heartbeatDate": "2026-12-14"
 }
