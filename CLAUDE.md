@@ -113,7 +113,7 @@ phone and breaks the alignment. The replay counts events from `run()`'s
 |---|---|
 | 🔔 NEW | a strike on the **displayed** list (Sell tab: top 8 per side per expiry), on the **current or next expiry**, with **10+ days to expiry**, at CONV ≥ 60, that ranks in its commodity's **top 3 by return per year** (`/YR`) |
 | ⬆️⬇️ MOVED | tracked, still above the bar, CONV moved **3+ points** from the value last reported (was: any amount, until 3 Oct 2026) |
-| 🔻 DROPPED | tracked, fell below the bar → untracked (re-crossing is NEW again) |
+| 🔻 DROPPED | tracked, fell below the bar → untracked (re-crossing stays quiet: a strike is announced **once per expiry**, owner's call 2026-12-16) |
 | 🚪 LEFT | tracked, no longer scored: filtered out (the reason is printed — mostly "premium decayed"), in the money, off the fetched chain, or expiry day → untracked |
 
 One message per run, **always with sound** — the owner explicitly asked for no
@@ -204,6 +204,13 @@ Things that will bite:
   Message count barely moves (it follows the number of data runs, ~2.6 a day
   at today's cadence); what shrinks is the content: fewer new lines, and moves
   only at 3+ points (`DEFAULT_MOVE_MIN`), measured from the CONV last reported.
+- **Once per expiry** (`announced` in the state file, key → expiry, pruned
+  after expiry). Before this, a strike whose CONV wobbled around the bar was
+  re-announced on every return: 715 "new" alerts on a few dozen strikes in
+  November, 258 in the first 12 days of December. Replay 11 Aug → 16 Dec: 848
+  messages instead of 1,822, NEW 303 instead of 1,213. A state file without
+  `announced` seeds it from what it is tracking, so the switch-over re-announces
+  nothing. DROPPED and LEFT are still reported.
 - **The alerts do not score anything.** They call the Sell tab's own screen;
   moving its glue into `sellView.ts` was checked against `main` over 894
   archived snapshots (40,243 scored strikes) with zero differences. A change
