@@ -161,7 +161,7 @@ describe("diff", () => {
 
   it("drops expired contracts without a message, even on a held run", () => {
     const { tracked } = diffAt({}, cur(row({ expiry: "2026-10-15" })), { today: "2026-10-14" });
-    expect(diffAt(tracked, new Map(), { today: "2026-10-16" })).toEqual({ events: [], tracked: {} });
+    expect(diffAt(tracked, new Map(), { today: "2026-10-16" })).toEqual({ events: [], tracked: {}, announced: null });
     expect(diffAt(tracked, new Map(), { today: "2026-10-16", isFresh: () => false }).tracked).toEqual({});
   });
 
@@ -230,6 +230,29 @@ describe("diff", () => {
     expect(diffAt(three.tracked, cur(row({ conviction: 73 })), { moveMin: 3 }).events).toEqual([]);
     expect(diffAt(three.tracked, cur(row({ conviction: 72 })), { moveMin: 3 }).events)
       .toMatchObject([{ kind: "MOVED", from: 75 }]);
+  });
+
+  it("announces a strike once per expiry: a drop and a return stays quiet", () => {
+    const opts = { announced: {} };
+    const a = diffAt({}, cur(row({ conviction: 72 })), opts);
+    expect(a.events.map((e) => e.kind)).toEqual(["NEW"]);
+    expect(a.announced).toEqual({ [k(row())]: "2026-10-27" });
+    // Falls below the bar: the drop is still reported…
+    const b = diffAt(a.tracked, cur(row({ conviction: 58 })), { announced: a.announced });
+    expect(b.events.map((e) => e.kind)).toEqual(["DROPPED"]);
+    // …but crossing back is not a second NEW on the same expiry.
+    const c = diffAt(b.tracked, cur(row({ conviction: 71 })), { announced: b.announced });
+    expect(c.events).toEqual([]);
+    expect(c.tracked).toEqual({});
+    // Without the memory (null) the old behaviour holds: a re-cross is NEW.
+    expect(diffAt(b.tracked, cur(row({ conviction: 71 }))).events.map((e) => e.kind)).toEqual(["NEW"]);
+  });
+
+  it("forgets announcements once their expiry has passed", () => {
+    const old = { [k(row({ expiry: "2026-10-10" }))]: "2026-10-10" };
+    const d = diffAt({}, cur(row({ expiry: "2026-11-23", dte: 40 })), { announced: old });
+    expect(d.events.map((e) => e.kind)).toEqual(["NEW"]);
+    expect(Object.values(d.announced)).toEqual(["2026-11-23"]);
   });
 
   it("keeps metals apart: the same strike on two metals is two contracts", () => {

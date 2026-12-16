@@ -253,11 +253,18 @@ const snapshotOf = (r) => ({
 const keyOf = (r) => key(r.metal, r.expiry, r.strike, r.type);
 
 /**
- * Compare tracked state with the current rows. Pure: returns the events and
- * the next tracked map, never mutates its inputs.
+ * Compare tracked state with the current rows. Pure: returns the events, the
+ * next tracked map and the next announced map, never mutates its inputs.
+ *
+ * `announced` (key → expiry) remembers every strike already sent as NEW. A
+ * strike is announced ONCE per expiry (owner's call, 2026-12-16): when its
+ * CONV wobbles around the bar it drops out and comes back, and before this
+ * each return was a fresh NEW — 715 "new" alerts on a few dozen strikes in
+ * November. Its DROPPED/LEFT is still reported; a return stays quiet.
  */
 export function diff(tracked, current, {
   threshold, today, isFresh, minDte = 0, topN = Infinity, moveMin = 1, explain = () => "no longer on the list",
+  announced = null,
 }) {
   const next = {};
   const events = [];
@@ -283,20 +290,25 @@ export function diff(tracked, current, {
     }
   }
   const exited = new Set(events.map((e) => keyOf(e.row)));
+  // Forget announcements once their expiry has passed; null = feature off.
+  const seen = announced == null ? null
+    : Object.fromEntries(Object.entries(announced).filter(([, exp]) => exp >= today));
   // Entry only (a tracked strike that runs under minDte keeps reporting), and
   // only the best: the commodity's top N by return per year.
   for (const k of topPicks(current, { threshold, today, minDte, topN, isFresh })) {
     // A contract that just dropped out this run is not re-entered in the same run.
     if (k in tracked || exited.has(k)) continue;
+    if (seen && k in seen) continue; // already announced on this expiry
     const r = current.get(k);
     events.push({ kind: "NEW", row: r });
     next[k] = snapshotOf(r);
+    if (seen) seen[k] = r.expiry;
   }
   const order = { NEW: 0, DROPPED: 1, LEFT: 2, MOVED: 3 };
   // New picks lead with the best return per year; the rest by CONV.
   const rank = (e) => (e.kind === "NEW" ? romPerYear(e.row) ?? -1 : e.row.conviction);
   events.sort((a, b) => order[a.kind] - order[b.kind] || rank(b) - rank(a));
-  return { events, tracked: next };
+  return { events, tracked: next, announced: seen };
 }
 
 // --- formatting -------------------------------------------------------------
@@ -567,8 +579,9 @@ export async function activeMessages({ dataDir, stateDir, now, threshold, minDte
     events.push({ kind: "ACTIVE", row: rows.get(k) ?? t });
   }
   const tracking = events.length;
+  const announced = state?.announced ?? {};
   for (const k of topPicks(rows, { threshold, today, minDte, topN })) {
-    if (!(k in tracked)) events.push({ kind: "ACTIVE", row: rows.get(k) });
+    if (!(k in tracked) && !(k in announced)) events.push({ kind: "ACTIVE", row: rows.get(k) });
   }
   const priced = asOf ? `${dm(istDate(new Date(asOf)))} ${istTime(new Date(asOf))} IST` : "no live data";
   const banner = [
@@ -679,12 +692,16 @@ export async function run({
 
   let state = prev ? { ...prev } : null;
   if (fresh.size) {
-    const { events, tracked } = diff(prev?.tracked ?? {}, rows, {
-      threshold, today, minDte, topN, moveMin,
+    // A state written before announcements were remembered starts from what
+    // it is tracking, so switching this on never re-announces those.
+    const priorAnnounced = prev?.announced
+      ?? Object.fromEntries(Object.entries(prev?.tracked ?? {}).map(([k, t]) => [k, t.expiry]));
+    const { events, tracked, announced } = diff(prev?.tracked ?? {}, rows, {
+      threshold, today, minDte, topN, moveMin, announced: priorAnnounced,
       isFresh: (t) => fresh.has(t.metal),
       explain: (t) => explainMissing(t, contexts[t.metal]),
     });
-    state = { version: 1, ...(prev ?? {}), tracked, metals };
+    state = { version: 1, ...(prev ?? {}), tracked, announced, metals };
     // First ever run: announce the starting set in ONE message rather than a
     // loud NEW per contract — switching alerts on never floods, and nothing
     // already above the bar is swallowed either.
