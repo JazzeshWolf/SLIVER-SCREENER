@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-16T05:40:47.222Z",
+  "asOf": "2026-12-16T05:50:45.860Z",
   "stale": false,
   "partial": false,
   "estimated": false,
   "live": {
-    "metalUsd": 3687.14,
-    "xauUsd": 3687.14,
+    "metalUsd": 3683.82,
+    "xauUsd": 3683.82,
     "usdInr": 92,
     "dxy": 125.16,
     "usdBroad": true,
@@ -834,7 +834,7 @@
       },
       {
         "t": "2026-12-16",
-        "v": 3687.139893
+        "v": 3683.820068
       }
     ],
     "xauHistory": [
@@ -1476,7 +1476,7 @@
       },
       {
         "t": "2026-12-16",
-        "v": 3687.139893
+        "v": 3683.820068
       }
     ],
     "dxyHistory": [
@@ -3669,7 +3669,7 @@
         "v": 92
       }
     ],
-    "asOf": "2026-12-16T05:40:47.222Z",
+    "asOf": "2026-12-16T05:50:45.860Z",
     "partial": false
   },
   "mcx": {
@@ -3681,9 +3681,7 @@
     "optionExpiry": "2026-12-29",
     "optionDte": 13,
     "optionExpiries": [
-      "2026-12-29",
-      "2027-01-29",
-      "2027-02-26"
+      "2026-12-29"
     ],
     "oi": 40399,
     "oiChg": -1079
@@ -4073,7 +4071,7 @@
         "v": 0.2765
       }
     ],
-    "rv20": 0.309,
+    "rv20": 0.3082,
     "expectedMove1sd": 6535,
     "chain": [
       {
@@ -4847,8 +4845,8 @@
     ]
   },
   "basis": {
-    "fairValue": 128692,
-    "basis": -3448
+    "fairValue": 128576,
+    "basis": -3332
   },
   "gex": {
     "netPct": 7,
@@ -4876,8 +4874,8 @@
     "source": "carry"
   },
   "feed": {
-    "upstox": "ok",
-    "chainOk": true,
+    "upstox": "degraded",
+    "chainOk": false,
     "lastLiveAt": "2026-12-16T05:40:47.221Z"
   },
   "expiries": [
@@ -4907,8 +4905,8 @@
         "coverage": 90
       },
       "basis": {
-        "fairValue": 128692,
-        "basis": -3448
+        "fairValue": 128576,
+        "basis": -3332
       },
       "chain": [
         {
@@ -5680,326 +5678,6 @@
           "oiChg": -24
         }
       ]
-    },
-    {
-      "expiry": "2027-02-05",
-      "optionExpiry": "2027-01-29",
-      "dte": 51,
-      "optionDte": 44,
-      "fut": 126118,
-      "prevClose": 125724,
-      "oi": 13831,
-      "oiChg": -668,
-      "atmStrike": 126000,
-      "atmIv": 0.2476,
-      "ivEstimated": false,
-      "ivRank": 38.4,
-      "ivPercentile": 59.7,
-      "ivRankEstimated": true,
-      "expectedMove1sd": 10842,
-      "gex": {
-        "netPct": -4,
-        "regime": "balanced",
-        "pinStrike": 125000,
-        "maxPain": 125000,
-        "callWall": 130000,
-        "putWall": 120000,
-        "coverage": 31
-      },
-      "basis": {
-        "fairValue": 128692,
-        "basis": -2574
-      },
-      "chain": [
-        {
-          "strike": 120000,
-          "type": "CE",
-          "ltp": 8304,
-          "iv": 0.2715838074404745,
-          "oi": 24,
-          "oiChg": 1
-        },
-        {
-          "strike": 128000,
-          "type": "PE",
-          "ltp": 5237,
-          "iv": 0.24104774152114983,
-          "oi": 4,
-          "oiChg": 2
-        },
-        {
-          "strike": 127000,
-          "type": "PE",
-          "ltp": 4201.5,
-          "iv": 0.21420177811011676,
-          "oi": 18,
-          "oiChg": 0
-        },
-        {
-          "strike": 126500,
-          "type": "PE",
-          "ltp": 7200,
-          "iv": 0.4019294638689608,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 126000,
-          "type": "PE",
-          "ltp": 4108,
-          "iv": 0.23934573608264326,
-          "oi": 21,
-          "oiChg": 1
-        },
-        {
-          "strike": 125000,
-          "type": "PE",
-          "ltp": 3721,
-          "iv": 0.24549114261567587,
-          "oi": 747,
-          "oiChg": 10
-        },
-        {
-          "strike": 124500,
-          "type": "PE",
-          "ltp": 4936,
-          "iv": 0.3299643966611475,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 132000,
-          "type": "PE",
-          "ltp": 7595.5,
-          "iv": 0.22347632408142087,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 131000,
-          "type": "PE",
-          "ltp": 6758.5,
-          "iv": 0.21591240587085486,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 130000,
-          "type": "PE",
-          "ltp": 6450,
-          "iv": 0.23912049420922996,
-          "oi": 308,
-          "oiChg": 5
-        },
-        {
-          "strike": 129000,
-          "type": "PE",
-          "ltp": 5650,
-          "iv": 0.22972613892890512,
-          "oi": 6,
-          "oiChg": 4
-        },
-        {
-          "strike": 123000,
-          "type": "PE",
-          "ltp": 3296,
-          "iv": 0.272746694266796,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 121000,
-          "type": "CE",
-          "ltp": 10000,
-          "iv": 0.41941826158389445,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 138000,
-          "type": "CE",
-          "ltp": 2863,
-          "iv": 0.40189684616401794,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 136000,
-          "type": "CE",
-          "ltp": 2823,
-          "iv": 0.3663131182417273,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 135000,
-          "type": "CE",
-          "ltp": 1460,
-          "iv": 0.2552302883602679,
-          "oi": 637,
-          "oiChg": 15
-        },
-        {
-          "strike": 134000,
-          "type": "CE",
-          "ltp": 1341.5,
-          "iv": 0.2307560967355967,
-          "oi": 25,
-          "oiChg": -1
-        },
-        {
-          "strike": 128000,
-          "type": "CE",
-          "ltp": 3787.5,
-          "iv": 0.2660678397417068,
-          "oi": 8,
-          "oiChg": 0
-        },
-        {
-          "strike": 126500,
-          "type": "CE",
-          "ltp": 5832.5,
-          "iv": 0.3453142439126968,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 126000,
-          "type": "CE",
-          "ltp": 4514,
-          "iv": 0.25590053889900444,
-          "oi": 8,
-          "oiChg": 0
-        },
-        {
-          "strike": 125500,
-          "type": "CE",
-          "ltp": 5001,
-          "iv": 0.2697024185918271,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 125000,
-          "type": "CE",
-          "ltp": 4952,
-          "iv": 0.25204714301601044,
-          "oi": 375,
-          "oiChg": -7
-        },
-        {
-          "strike": 127000,
-          "type": "CE",
-          "ltp": 3950,
-          "iv": 0.2504316028952599,
-          "oi": 54,
-          "oiChg": 0
-        },
-        {
-          "strike": 132000,
-          "type": "CE",
-          "ltp": 2250,
-          "iv": 0.2584762667827308,
-          "oi": 6,
-          "oiChg": -1
-        },
-        {
-          "strike": 130000,
-          "type": "CE",
-          "ltp": 2735,
-          "iv": 0.24919817318208518,
-          "oi": 816,
-          "oiChg": 12
-        },
-        {
-          "strike": 129500,
-          "type": "CE",
-          "ltp": 2931.5,
-          "iv": 0.2503303231988102,
-          "oi": 2,
-          "oiChg": 1
-        },
-        {
-          "strike": 129000,
-          "type": "CE",
-          "ltp": 3400,
-          "iv": 0.26689650450088076,
-          "oi": 19,
-          "oiChg": 0
-        },
-        {
-          "strike": 135000,
-          "type": "PE",
-          "ltp": 10100,
-          "iv": 0.2367323716692627,
-          "oi": 35,
-          "oiChg": 7
-        },
-        {
-          "strike": 119500,
-          "type": "CE",
-          "ltp": 8800,
-          "iv": 0.28192830352298914,
-          "oi": 3,
-          "oiChg": 0
-        },
-        {
-          "strike": 120000,
-          "type": "PE",
-          "ltp": 1894,
-          "iv": 0.2515823383927345,
-          "oi": 885,
-          "oiChg": -7
-        },
-        {
-          "strike": 115000,
-          "type": "PE",
-          "ltp": 876.5,
-          "iv": 0.2616267851106823,
-          "oi": 53,
-          "oiChg": 26
-        }
-      ]
-    },
-    {
-      "expiry": "2027-03-05",
-      "optionExpiry": "2027-02-26",
-      "dte": 79,
-      "optionDte": 72,
-      "fut": 126964,
-      "prevClose": 126516,
-      "oi": 5910,
-      "oiChg": -70,
-      "atmStrike": 127000,
-      "atmIv": 0.3244,
-      "ivEstimated": true,
-      "ivRank": 62.4,
-      "ivPercentile": 86,
-      "ivRankEstimated": true,
-      "expectedMove1sd": 18293,
-      "gex": null,
-      "basis": {
-        "fairValue": 128692,
-        "basis": -1728
-      },
-      "chain": [
-        {
-          "strike": 130000,
-          "type": "CE",
-          "ltp": 5000,
-          "iv": 0.2819579415917396,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 117500,
-          "type": "PE",
-          "ltp": 12400,
-          "iv": 0.7768981211259962,
-          "oi": 1,
-          "oiChg": 0
-        }
-      ]
     }
   ],
   "oiBaseline": {
@@ -6207,105 +5885,6 @@
         "139000": {
           "PE": 71,
           "CE": 1673
-        }
-      }
-    },
-    "2027-01-29": {
-      "date": "2026-12-16",
-      "byStrike": {
-        "115000": {
-          "PE": 27
-        },
-        "119500": {
-          "CE": 3
-        },
-        "120000": {
-          "CE": 23,
-          "PE": 892
-        },
-        "121000": {
-          "CE": 2
-        },
-        "123000": {
-          "PE": 1
-        },
-        "124500": {
-          "PE": 1
-        },
-        "125000": {
-          "PE": 737,
-          "CE": 382
-        },
-        "125500": {
-          "CE": 1
-        },
-        "126000": {
-          "PE": 20,
-          "CE": 8
-        },
-        "126500": {
-          "PE": 1,
-          "CE": 2
-        },
-        "127000": {
-          "PE": 18,
-          "CE": 54
-        },
-        "128000": {
-          "PE": 2,
-          "CE": 8
-        },
-        "129000": {
-          "PE": 2,
-          "CE": 19
-        },
-        "129500": {
-          "CE": 1
-        },
-        "130000": {
-          "PE": 303,
-          "CE": 804
-        },
-        "131000": {
-          "PE": 1
-        },
-        "132000": {
-          "PE": 1,
-          "CE": 7
-        },
-        "134000": {
-          "CE": 26
-        },
-        "135000": {
-          "CE": 622,
-          "PE": 28
-        },
-        "136000": {
-          "CE": 1
-        },
-        "138000": {
-          "CE": 2
-        },
-        "139000": {
-          "CE": 5
-        },
-        "140000": {
-          "CE": 1075,
-          "PE": 1
-        }
-      }
-    },
-    "2027-02-26": {
-      "date": "2026-12-16",
-      "byStrike": {
-        "117500": {
-          "PE": 1
-        },
-        "130000": {
-          "CE": 2
-        },
-        "140000": {
-          "CE": 1
         }
       }
     }
@@ -6632,13 +6211,13 @@
   },
   "news": [
     {
-      "title": "Gold prices slip as dollar strengthens on Fed hike expectations",
-      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT2RsSUNNUUx1OHFoWm5NcHNpYzFXNEVyX2JVN0VtV1N5WFpyWVk4akFGcWZOaFVVTHd5NXY5OXF6NUpvVHRMbjd2X29OMGtTSkZPYWxHTm1pMzluaHlaZV8wRlhYTHJyMGpGSE1NXzRIUk1lS283NEU4Rk83Y3hDOVl1Um9RWmhVSWxiWThOS2VRdjdrZjR5aXd6aWE0TDg3eUFPV0loOUdnUHdPMjZNZ3pvMTM0NHoyRVJj?oc=5",
-      "source": "Investing.com",
+      "title": "MCX Gold prices drop Rs 1,200/10 grams; silver dips Rs 3,260/kg as US Fed rate hike bets in January rise.",
+      "url": "https://news.google.com/rss/articles/CBMipwJBVV95cUxOX3QyZk5QbFJSRVZxakljZDRmdHhkckdUblpSM3JyY3I3dHZiZE44R2tjUTZMLU5hdFFabzdPZjY4NngzZ1hHRXJTdjlZMjJpOGF1Z3V4TTB1eURNcEFPVEVYbzFuYmEzTnZZZEdfOVZhNXA2UUtYM1V0M3JvMHdKd040VHp6d0hzbXlNUnhiUW5hNDNkc1VickZLbWZJRjBKaTR6Z0UwRWlHaGd5bl9UMXBwLUdSSzdFa3hlV24wblAweGtrMlFvdXp6YkpRYXJhSXFzX2g0RVA3VFpvVTdxbDVYZnBpQWRvbmE0MHlHRGFBcXAxWm0xc2pyazdCX2tMVDgwQVVzS0xuWVNUSk56dnZqRDhJY3VZOElSZ3l5al9ncG11MG1R0gGsAkFVX3lxTE1ZMGx5X1I4TG5EZVpUcHVjRExVT18zdW1YMjNQd1l3TXpnbkVUZGt5dUZMYzB3OTJLRlozUFB6RTlaVVpQYkVtVXlpZDIzblF4bWt3WXdWUkg5TlFJeFpfdjkwd09VTFpUMUd5Z0tTUjZZbGY2VmZoZnRUZkNnZ202YjhMdUloaW1UMmhTdGdVVXVTM2F0WkRLQWRRSGxaMTByakx4bHpSVHg1ZHlXUk9vc1Bab2laVjBVOWR0WjVxS2gyMHRUVUpHR2tZNzVmMDd2SGlNMVJ4RUZlOVRRcEYwTGFJV0FVWXB1YmhWa1lZaWM2eXA4Qzc0QnFmWTZhdmp2SWV6aUI2SEdTYkJ5LU5qQXpiay00WVozYkJNREJ2a212ekdwS29Sald4cg?oc=5",
+      "source": "The Economic Times",
       "trusted": true,
       "indirect": false,
-      "publishedAt": "2026-12-16T04:06:05.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxOT2RsSUNNUUx1OHFoWm5NcHNpYzFXNEVyX2JVN0VtV1N5WFpyWVk4akFGcWZOaFVVTHd5NXY5OXF6NUpvVHRMbjd2X29OMGtTSkZPYWxHTm1pMzluaHlaZV8wRlhYTHJyMGpGSE1NXz",
+      "publishedAt": "2026-12-16T04:55:42.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMipwJBVV95cUxOX3QyZk5QbFJSRVZxakljZDRmdHhkckdUblpSM3JyY3I3dHZiZE44R2tjUTZMLU5hdFFabzdPZjY4NngzZ1hHRXJTdjlZMjJpOGF1Z3V4TTB1eURNcEFPVEVYbzFuYmEzTnZZZEdfOV",
       "impact": "down"
     },
     {

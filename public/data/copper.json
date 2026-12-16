@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-16T05:40:50.987Z",
+  "asOf": "2026-12-16T05:50:50.111Z",
   "stale": false,
   "partial": false,
   "estimated": false,
   "live": {
     "metalUsd": 4.5,
-    "xauUsd": 3687.14,
+    "xauUsd": 3683.82,
     "usdInr": 92,
     "dxy": 125.16,
     "usdBroad": true,
@@ -1384,7 +1384,7 @@
       },
       {
         "t": "2026-12-16",
-        "v": 3687.139893
+        "v": 3683.820068
       }
     ],
     "dxyHistory": [
@@ -3577,7 +3577,7 @@
         "v": 92
       }
     ],
-    "asOf": "2026-12-16T05:40:50.987Z",
+    "asOf": "2026-12-16T05:50:50.111Z",
     "partial": false
   },
   "mcx": {
@@ -3589,10 +3589,7 @@
     "optionExpiry": "2026-12-23",
     "optionDte": 7,
     "optionExpiries": [
-      "2026-12-23",
-      "2027-01-21",
-      "2027-02-19",
-      "2027-03-23"
+      "2026-12-23"
     ],
     "oi": 7524,
     "oiChg": -378
@@ -4513,8 +4510,8 @@
     "source": "carry"
   },
   "feed": {
-    "upstox": "ok",
-    "chainOk": true,
+    "upstox": "degraded",
+    "chainOk": false,
     "lastLiveAt": "2026-12-16T05:40:50.986Z"
   },
   "expiries": [
@@ -5045,142 +5042,6 @@
           "oiChg": 0
         }
       ]
-    },
-    {
-      "expiry": "2027-01-29",
-      "optionExpiry": "2027-01-21",
-      "dte": 44,
-      "optionDte": 36,
-      "fut": 1127,
-      "prevClose": 1126.65,
-      "oi": 3825,
-      "oiChg": 286,
-      "atmStrike": 1130,
-      "atmIv": 0.3186,
-      "ivEstimated": false,
-      "ivRank": 82.8,
-      "ivPercentile": 90.2,
-      "ivRankEstimated": true,
-      "expectedMove1sd": 113,
-      "gex": {
-        "netPct": 73,
-        "regime": "pinning",
-        "pinStrike": 1200,
-        "maxPain": 1130,
-        "callWall": 1300,
-        "putWall": 1100,
-        "coverage": 13
-      },
-      "basis": {
-        "fairValue": 1123,
-        "basis": 4
-      },
-      "chain": [
-        {
-          "strike": 1200,
-          "type": "CE",
-          "ltp": 17.5,
-          "iv": 0.30948531055450434,
-          "oi": 27,
-          "oiChg": 2
-        },
-        {
-          "strike": 1100,
-          "type": "PE",
-          "ltp": 30,
-          "iv": 0.3025487174987793,
-          "oi": 3,
-          "oiChg": 0
-        },
-        {
-          "strike": 1110,
-          "type": "PE",
-          "ltp": 30,
-          "iv": 0.27079294681549065,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1120,
-          "type": "PE",
-          "ltp": 41,
-          "iv": 0.31603216719627375,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1130,
-          "type": "PE",
-          "ltp": 46.5,
-          "iv": 0.31864352035522453,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 1120,
-          "type": "CE",
-          "ltp": 41,
-          "iv": 0.2674021208286284,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1170,
-          "type": "CE",
-          "ltp": 24,
-          "iv": 0.2938624820709228,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1180,
-          "type": "CE",
-          "ltp": 19,
-          "iv": 0.27863296556472783,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1190,
-          "type": "CE",
-          "ltp": 20,
-          "iv": 0.30897519683837893,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1190,
-          "type": "PE",
-          "ltp": 69.4,
-          "iv": 0.18472198390960692,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1300,
-          "type": "CE",
-          "ltp": 6.2,
-          "iv": 0.3536077632904052,
-          "oi": 49,
-          "oiChg": 2
-        },
-        {
-          "strike": 1310,
-          "type": "CE",
-          "ltp": 18.31,
-          "iv": 0.5138716673851014,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 1250,
-          "type": "CE",
-          "ltp": 9.29,
-          "iv": 0.32059816169738764,
-          "oi": 7,
-          "oiChg": 0
-        }
-      ]
     }
   ],
   "oiBaseline": {
@@ -5317,46 +5178,6 @@
           "PE": 5
         },
         "1370": {
-          "CE": 1
-        }
-      }
-    },
-    "2027-01-21": {
-      "date": "2026-12-16",
-      "byStrike": {
-        "1100": {
-          "PE": 3
-        },
-        "1110": {
-          "PE": 1
-        },
-        "1120": {
-          "PE": 1,
-          "CE": 1
-        },
-        "1130": {
-          "PE": 2
-        },
-        "1170": {
-          "CE": 1
-        },
-        "1180": {
-          "CE": 1
-        },
-        "1190": {
-          "CE": 1,
-          "PE": 1
-        },
-        "1200": {
-          "CE": 25
-        },
-        "1250": {
-          "CE": 7
-        },
-        "1300": {
-          "CE": 47
-        },
-        "1310": {
           "CE": 1
         }
       }
@@ -5704,16 +5525,6 @@
       "impact": "twoway"
     },
     {
-      "title": "India weighs copper producers' requests for import tariffs, source and documents say",
-      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSUM1UWh3bWtoenNOXy1WdFY5eGZkOG05MHpSdGdKRG1LbjdpUnFXMTh4S1Y5Rm5HcDRNNnAzTzAyQTJhc1kzNGxxbE9NcHpoYlpNWmozMmw4dXpuUEo1RDdwV2lnQ0tpUmprWXNKandDcmRld0Z0NUZ3amppSm83MmFUbmhfMkF0SFh5N0ZkTndWZU51N0d0aTRZaURnVDMwLVVZWVVjTS1WczhjVnJUYjFVekJVZzh5WWcyQTJnMA?oc=5",
-      "source": "Reuters",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-15T08:41:11.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxOSUM1UWh3bWtoenNOXy1WdFY5eGZkOG05MHpSdGdKRG1LbjdpUnFXMTh4S1Y5Rm5HcDRNNnAzTzAyQTJhc1kzNGxxbE9NcHpoYlpNWmozMmw4dXpuUEo1RDdwV2lnQ0tpUmprWXNKan",
-      "impact": "up"
-    },
-    {
       "title": "Wells Fargo downgrades Southern Copper stock to Underweight on supply outlook",
       "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxORlVkLXFoWnp4MkYwbDlHV1dVckpPcFRQXzFoQjU3SVd2ZUNzMm5kUURybE1zeEVWYjNmaHdiRjJzX291blJSTklhREs0VW5NcUFESk04cDdsNnUzNkEyTXNKSl9ubzR2WVpuSEo3eDlqSDNzMDZGZm10RGJ1WFNxS0R3VVU2c0d5bEczZ1M1ODh3QloyTVU1VEVjZ0VONmFONXkyQVdWNERtYm15eFU1UE1WYkFRX2Jja0lhaEktc3l1M05RcVN3TC1aYzFRMXZTMHR5UQ?oc=5",
       "source": "Investing.com India",
@@ -5731,6 +5542,16 @@
       "indirect": false,
       "publishedAt": "2026-12-14T08:01:49.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMihAFBVV95cUxPSmhkWUpTOTNiZFRyb3lFbGpSR0tmYTQ0bmpwS1RjWGc3OXo3NEpvYnFYanNrMDBJR2g3Ymdod2VhbzhIcnMzU05ZbjVSY2RXQTJPa2MxZVRTMDE5dmxxVnRsRXBnRmkxVnloZkFMYk",
+      "impact": "twoway"
+    },
+    {
+      "title": "Copper down 20% from peak: Will tariff shifts and rate hikes push prices lower?",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxOS2JWcDNkUDNDMWFoRFJMdHdTWlkydW1YS0tDSXFzOXFGcW82VWZJT25zTHljdHlLVFgtQ2wzNm1vWHJSb3NiVXdTdGpkV1pMUUlaV1FSSEVmUlMya0RRX1JWNDBpMXFvdEhrQVdJcUp6RzMyZFNvbGVQS1FnQVZQMGJoM2tKVlBLWlg1ejcwN1hMRXZEdnhHQ2p6dWFhdzYySEd5QmFyaXd0MzZ2NEgxYWdILXZSMVNhMW1kak1qbFJIa3fSAcoBQVVfeXFMTW5Zb0hEQ3JWX3MzR3BTSkt3R3NkWjh2REExQXRHbm5DUVlSUVZOVlhSQ2FEbkx3cUFyYjYyemRBV25hV1pINDFEblgwOHpaa2dkdUY0LVZzekludTE4R2Fzem9NaXRDY3lLRFlDTU83M0Z3TU92UmMtejJmN3JMRzFNZlRsTzNtMzlVR2R1bEhCakYtZmRQVlhGTXBxWGVMQ1FDdl8xLUoxUk5YUm1rZ3pQQmdhMWFFalJJZXNpeEZfeUVtOVNubnhXZw?oc=5",
+      "source": "The Financial Express",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-14T06:43:42.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxOS2JWcDNkUDNDMWFoRFJMdHdTWlkydW1YS0tDSXFzOXFGcW82VWZJT25zTHljdHlLVFgtQ2wzNm1vWHJSb3NiVXdTdGpkV1pMUUlaV1FSSEVmUlMya0RRX1JWNDBpMXFvdEhrQVdJcU",
       "impact": "twoway"
     },
     {

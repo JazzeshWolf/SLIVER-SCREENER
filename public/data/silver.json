@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-16T05:40:43.823Z",
+  "asOf": "2026-12-16T05:50:42.400Z",
   "stale": false,
   "partial": false,
   "estimated": false,
   "live": {
-    "metalUsd": 42.59,
-    "xauUsd": 3687.14,
+    "metalUsd": 42.39,
+    "xauUsd": 3683.82,
     "usdInr": 92,
     "dxy": 125.16,
     "usdBroad": true,
@@ -1110,7 +1110,7 @@
       },
       {
         "t": "2026-12-16",
-        "v": 42.592499
+        "v": 42.386002
       }
     ],
     "xauHistory": [
@@ -1752,7 +1752,7 @@
       },
       {
         "t": "2026-12-16",
-        "v": 3687.139893
+        "v": 3683.820068
       }
     ],
     "dxyHistory": [
@@ -3945,7 +3945,7 @@
         "v": 92
       }
     ],
-    "asOf": "2026-12-16T05:40:43.823Z",
+    "asOf": "2026-12-16T05:50:42.400Z",
     "partial": false
   },
   "mcx": {
@@ -3957,10 +3957,7 @@
     "optionExpiry": "2026-12-28",
     "optionDte": 12,
     "optionExpiries": [
-      "2026-12-28",
-      "2027-01-25",
-      "2027-02-19",
-      "2027-03-25"
+      "2026-12-28"
     ],
     "oi": 36651,
     "oiChg": -672
@@ -4454,7 +4451,7 @@
         "v": 0.4823
       }
     ],
-    "rv20": 0.504,
+    "rv20": 0.5077,
     "expectedMove1sd": 13248,
     "chain": [
       {
@@ -5188,8 +5185,8 @@
     ]
   },
   "basis": {
-    "fairValue": 148660,
-    "basis": 2832
+    "fairValue": 147939,
+    "basis": 3553
   },
   "gex": {
     "netPct": 15,
@@ -5217,8 +5214,8 @@
     "source": "carry"
   },
   "feed": {
-    "upstox": "ok",
-    "chainOk": true,
+    "upstox": "degraded",
+    "chainOk": false,
     "lastLiveAt": "2026-12-16T05:40:43.821Z"
   },
   "expiries": [
@@ -5248,8 +5245,8 @@
         "coverage": 87
       },
       "basis": {
-        "fairValue": 148660,
-        "basis": 2832
+        "fairValue": 147939,
+        "basis": 3553
       },
       "chain": [
         {
@@ -5981,246 +5978,6 @@
           "oiChg": 109
         }
       ]
-    },
-    {
-      "expiry": "2027-02-26",
-      "optionExpiry": "2027-01-25",
-      "dte": 72,
-      "optionDte": 40,
-      "fut": 151492,
-      "prevClose": 149959,
-      "oi": 36651,
-      "oiChg": -672,
-      "atmStrike": 152000,
-      "atmIv": 0.503,
-      "ivEstimated": false,
-      "ivRank": 20.6,
-      "ivPercentile": 57.3,
-      "ivRankEstimated": true,
-      "expectedMove1sd": 25226,
-      "gex": {
-        "netPct": 27,
-        "regime": "pinning",
-        "pinStrike": 160000,
-        "maxPain": 156000,
-        "callWall": 160000,
-        "putWall": 150000,
-        "coverage": 21
-      },
-      "basis": {
-        "fairValue": 148660,
-        "basis": 2832
-      },
-      "chain": [
-        {
-          "strike": 161000,
-          "type": "PE",
-          "ltp": 14956.5,
-          "iv": 0.45997310279309744,
-          "oi": 4,
-          "oiChg": 0
-        },
-        {
-          "strike": 160000,
-          "type": "PE",
-          "ltp": 13704,
-          "iv": 0.4297477105036377,
-          "oi": 167,
-          "oiChg": -3
-        },
-        {
-          "strike": 160000,
-          "type": "CE",
-          "ltp": 5756,
-          "iv": 0.45910793749056766,
-          "oi": 524,
-          "oiChg": -22
-        },
-        {
-          "strike": 156000,
-          "type": "PE",
-          "ltp": 9663,
-          "iv": 0.3551431232634932,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 155000,
-          "type": "PE",
-          "ltp": 10438,
-          "iv": 0.4250708921588958,
-          "oi": 7,
-          "oiChg": 0
-        },
-        {
-          "strike": 150000,
-          "type": "PE",
-          "ltp": 8290,
-          "iv": 0.45466406151652344,
-          "oi": 310,
-          "oiChg": 1
-        },
-        {
-          "strike": 150000,
-          "type": "CE",
-          "ltp": 10000,
-          "iv": 0.4657018816955387,
-          "oi": 154,
-          "oiChg": 17
-        },
-        {
-          "strike": 156000,
-          "type": "CE",
-          "ltp": 11558.5,
-          "iv": 0.6779166366942226,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 155000,
-          "type": "CE",
-          "ltp": 8233.5,
-          "iv": 0.490609256554395,
-          "oi": 39,
-          "oiChg": -1
-        },
-        {
-          "strike": 153000,
-          "type": "CE",
-          "ltp": 12001,
-          "iv": 0.6367179705947636,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 151000,
-          "type": "CE",
-          "ltp": 10253,
-          "iv": 0.5029549135491252,
-          "oi": 1,
-          "oiChg": null
-        },
-        {
-          "strike": 145000,
-          "type": "CE",
-          "ltp": 13305.5,
-          "iv": 0.4983954370021821,
-          "oi": 3,
-          "oiChg": 0
-        },
-        {
-          "strike": 145000,
-          "type": "PE",
-          "ltp": 5582,
-          "iv": 0.4324667868223041,
-          "oi": 9,
-          "oiChg": 2
-        },
-        {
-          "strike": 140000,
-          "type": "PE",
-          "ltp": 4500,
-          "iv": 0.4757931180130691,
-          "oi": 107,
-          "oiChg": 6
-        },
-        {
-          "strike": 130000,
-          "type": "PE",
-          "ltp": 2100,
-          "iv": 0.49091146615520126,
-          "oi": 50,
-          "oiChg": 13
-        },
-        {
-          "strike": 135000,
-          "type": "PE",
-          "ltp": 2896.5,
-          "iv": 0.46692274106852716,
-          "oi": 8,
-          "oiChg": 0
-        },
-        {
-          "strike": 170000,
-          "type": "CE",
-          "ltp": 3110,
-          "iv": 0.4580811269246042,
-          "oi": 483,
-          "oiChg": 64
-        },
-        {
-          "strike": 175000,
-          "type": "CE",
-          "ltp": 3729,
-          "iv": 0.5596396614536642,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 170000,
-          "type": "PE",
-          "ltp": 19887,
-          "iv": 0.33644027278199795,
-          "oi": 13,
-          "oiChg": 0
-        },
-        {
-          "strike": 165000,
-          "type": "PE",
-          "ltp": 16445,
-          "iv": 0.38088862322643396,
-          "oi": 13,
-          "oiChg": 0
-        },
-        {
-          "strike": 165000,
-          "type": "CE",
-          "ltp": 4430,
-          "iv": 0.4676286448165774,
-          "oi": 49,
-          "oiChg": 11
-        }
-      ]
-    },
-    {
-      "expiry": "2027-02-26",
-      "optionExpiry": "2027-02-19",
-      "dte": 72,
-      "optionDte": 65,
-      "fut": 151492,
-      "prevClose": 149959,
-      "oi": 36651,
-      "oiChg": -672,
-      "atmStrike": 151000,
-      "atmIv": 0.5292,
-      "ivEstimated": true,
-      "ivRank": 20.6,
-      "ivPercentile": 57.6,
-      "ivRankEstimated": true,
-      "expectedMove1sd": 33831,
-      "gex": null,
-      "basis": {
-        "fairValue": 148660,
-        "basis": 2832
-      },
-      "chain": [
-        {
-          "strike": 150000,
-          "type": "CE",
-          "ltp": 20000,
-          "iv": 0.7629716833289715,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 165000,
-          "type": "CE",
-          "ltp": 9550.5,
-          "iv": 0.5797422612160446,
-          "oi": 1,
-          "oiChg": 0
-        }
-      ]
     }
   ],
   "oiBaseline": {
@@ -6422,71 +6179,6 @@
         "178000": {
           "CE": 174,
           "PE": 26
-        }
-      }
-    },
-    "2027-01-25": {
-      "date": "2026-12-16",
-      "byStrike": {
-        "130000": {
-          "PE": 37
-        },
-        "135000": {
-          "PE": 8
-        },
-        "140000": {
-          "PE": 101
-        },
-        "145000": {
-          "CE": 3,
-          "PE": 7
-        },
-        "150000": {
-          "PE": 309,
-          "CE": 137
-        },
-        "153000": {
-          "CE": 1
-        },
-        "155000": {
-          "PE": 7,
-          "CE": 40
-        },
-        "156000": {
-          "PE": 1,
-          "CE": 1
-        },
-        "160000": {
-          "PE": 170,
-          "CE": 546
-        },
-        "161000": {
-          "PE": 4
-        },
-        "165000": {
-          "PE": 13,
-          "CE": 38
-        },
-        "170000": {
-          "CE": 419,
-          "PE": 13
-        },
-        "175000": {
-          "CE": 1
-        },
-        "177000": {
-          "CE": 1
-        }
-      }
-    },
-    "2027-02-19": {
-      "date": "2026-12-16",
-      "byStrike": {
-        "150000": {
-          "CE": 1
-        },
-        "165000": {
-          "CE": 1
         }
       }
     }
@@ -6813,26 +6505,6 @@
   },
   "news": [
     {
-      "title": "Gold eases on prospects of further Fed rate hikes",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNU1p0RENsNXZYWGR0eU5QR1BfUW44WjRPemVXQTZibFJBS2FEQnNzS2hmSEY5ZmluODZkV0F2ekctSGtlOUFWOF9Qd1Z6dUdVYmtXVGJmVkZIRk5Gbi15T2h1RFN4cHBEUDh6dDZmc2sxZEw1RlhzaWpGMGZXc1VTVTlUbzlfa3h4Zy1VbmtKNC04TFZ4em1IVFRmNjZ1STJwRU1yYjZkX2xkQlVqQlJmTdIBtgFBVV95cUxPSDNMU0plZVk2VEt1Ml9LM3lyU19uWnhOdS1icV9fdTI3NGY0WjQyZGh1VXV5R20teG9Ga2loVEVSVFBvcW9rbWtSNkxIOUVoajB3X3NON2xQQ20zaHhKQzVqZUN0UUQ2TDB6YzJhT1BHdlFORXA5Z1FvRk16WmxQQ29lSUtqaHdBQUJaN1hSODJkU2k2NHFDbEhITUsxRkZpZGtQNDJXcDVsakFRLTlzN2NfY19BZw?oc=5",
-      "source": "The Economic Times",
-      "trusted": true,
-      "indirect": true,
-      "publishedAt": "2026-12-16T02:02:52.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxNU1p0RENsNXZYWGR0eU5QR1BfUW44WjRPemVXQTZibFJBS2FEQnNzS2hmSEY5ZmluODZkV0F2ekctSGtlOUFWOF9Qd1Z6dUdVYmtXVGJmVkZIRk5Gbi15T2h1RFN4cHBEUDh6dDZmc2",
-      "impact": "down"
-    },
-    {
-      "title": "Fed Rate Hike Casts a Shadow on Commodities: What It Means for commodities in 2027",
-      "url": "https://news.google.com/rss/articles/CBMi6wFBVV95cUxPZ3BOa2tKczVFSjhaakktN2NRY2U4V2NhcnRhQmpCS3hwSGlVeGJFNjRqNXJibjJTZUVIQjNmbTdSSzNsbVE2ZVd5T1hRR3hrYUw3TFUxcW1jWm9FUFliVlNJRGRScUFVYno4RXktSlJISkJIX3RxcUxTYXJaOXBqYkZTRC1yeXBWbVlqaHVuWklITTBDR0I0UFpSSkdnMU5pWGM5TDZ3Sk1uVnNCNU1SQWRsNGZrcURtOXUxdWtNRTAzM1NwSHFqSU42Wm1MODlFNUw3YWtEZEVVWFFIV1pPa1phWWVodjJ3djRN0gHwAUFVX3lxTE02Qm1nYXdkUi1nSjJUT0lVWklsOXFyZmlwLW9Fa0RrWW5CX2RXblItSmpxXzdVeW1iZFVZay1fZmRCYlc4WVZrbHBiM1NCMVVOcnIyYVg1dHNQZmNyZGx2bkphczlrdlFCYW04MHlnMjBUY0xhRDBQbXZ1VVBYY2VybU1fWnpzUWg1cEZKRFhFVWIxa3B5ZndHZFp2YjlFYkhldXI5eXhMMWJTVS1YYXN2WnNuUE5HOXh6R05aWVpNX1JydTFqOHE4NmhtOTFBbnBxVGE0aE1XWTRtQXhqazNfRUJvLVpLVzIyazhWNlJjYg?oc=5",
-      "source": "The Economic Times",
-      "trusted": true,
-      "indirect": true,
-      "publishedAt": "2026-12-15T12:55:07.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi6wFBVV95cUxPZ3BOa2tKczVFSjhaakktN2NRY2U4V2NhcnRhQmpCS3hwSGlVeGJFNjRqNXJibjJTZUVIQjNmbTdSSzNsbVE2ZVd5T1hRR3hrYUw3TFUxcW1jWm9FUFliVlNJRGRScUFVYno4RXktSl",
-      "impact": "down"
-    },
-    {
       "title": "Silver Is 64% Below Its Record. Kotak Neo Sees Price Rebounding To Rs 1.84 Lakh By End-2027",
       "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPbE5ZZWdNckFxNHRVRHpxRVFMSWFBMkZMUGVRRlZORnJRbnVyNjNmekl2dHlfeVVxa2Nja0VpaU8zV1hsMTVleEQ3ai1zNmdDMmY3b0ZSbFZaTTJ5NlIwbU5PcWVOZHVUNldIcHhrYlBXQlZzY25hNUFIMTJwSUpySXprNl9ILUMxa0ZBZWh4djdKLUpIT2RwcDF0dzk1NVZHWkV1aVFHMF9aYllrRlg3TzZ0a9IBuwFBVV95cUxOdUU2WldUT3BJb2Y3a1VJd1U2Z25vUkg0bkc1N1lvRFhJVTZOVkJBeEhrSnE2ek54TUhZZmtZekNkOW1kNzZreVpOWjd1cWtwZ1dUNkx6MzFxdXV6em5wWGNhWE5OU2ZRbkVSOFJhZWwzcERqZU4zdDhtREZoUE5wazdodFNZRFVNVXoxM2NrZENJei14TWU5aW5VVnFXbkdxTFQ3Y3RFX0RORkVQeU9kRjZMUmVmb3BFQ1Qw?oc=5",
       "source": "NDTV Profit",
@@ -6893,16 +6565,6 @@
       "impact": "twoway"
     },
     {
-      "title": "Gold price, silver rate today down. Check latest bullion projections for precious metal",
-      "url": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxNaUdmbDBsSUhCTE1vTkhOLVJxd1RJRl9GZUIyUWkzMDNsTzJjOTZwNzZuZVJlUUU5d2RvZHdhYm8zX3VOQmVMM09aSi1WSEtkTGVXdUtNVmRlYVpSb21pVkI2R19qNHd0TnNjV2Q5NzJCa1hQZVJrRjNFSUszWjQ1Y29pWjNncEFuTnl4Y3U1WTZJMHJUR0prVzJuV2ZLTkVtZWN0aVBNeGZMS2tObUtWZC04YlVMeDJyUlpJbnI3RFhOS3dxWlQzOG9fOEZ1RldwUkllOGFlTEhIby1aZXdOZ0daUlpEelBxcXfSAe8BQVVfeXFMTVNOT3lkNFl0dm9XTDRwM3ltVXFqRDZ4bWpIVGowWTJhTjRWMnFQMi1DRHBaeXc2TjFGZjNNbnB4Y1lrR1VjSjRLaE9WaDhNbkhLTmRWamYxNGlvTFhEbi1DWjlpRmJXelZkbWtnWW1kVGpKWWZPd24yQzQ5ZERVaHBnNG1JTWFPaVQyeDRhVk9nWHFEcFhpQjBrdXFVT2tEeV9fZW5yaHNwUm9tMm0tWnowMmpUV1FCM295U2dodmMxTUYtT3ZQVlVycXlvaW9GVTdkc25lOGQtejJ2aFpCcTFnX281TWRzalJVbW1jYnM?oc=5",
-      "source": "The Economic Times",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-14T13:50:28.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi6gFBVV95cUxNaUdmbDBsSUhCTE1vTkhOLVJxd1RJRl9GZUIyUWkzMDNsTzJjOTZwNzZuZVJlUUU5d2RvZHdhYm8zX3VOQmVMM09aSi1WSEtkTGVXdUtNVmRlYVpSb21pVkI2R19qNHd0TnNjV2Q5Nz",
-      "impact": "up"
-    },
-    {
       "title": "Gold prices: Impact of past Fed interest rate decisions indicate how yellow metal could fare in future — Check outlook",
       "url": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxPX3kxQ2dBeTlwUzVqR1hkSU43OVJOMFFaY0FUUm1lc3RxclRYOGszNWd3cTFpc2RIWllsU2Z0cU8ycjJ1emlQdl9COV95VVJPZEFQVnRtcnJ0Q29qVEtMdWNoYlVFbFF0NE9ONEZBc2Z6THFMQjJRd2FtQ3k0Nmxrc0ktbzlyT21LRGNON0tfcUNRdHJhTlV3R2tyQVNuWTBCM3ZqQUd2Y1I5bTdFRU5vaE9Nc3JQb2xzWGJCNkJPWUNTbUZjdWNWenF4R0FTTTNWSFVLd2E5d1k3eE1mdUQ3eXJHR0tZXzFlZ1h6aUhsTEdaT2IyN3U3eERB0gH_AUFVX3lxTE5IaEpCZ3JCcElNNTRSODVRT1BzOVdtakZhck0zT0R2Zi15bXRJSnRvU0dtOU1OWlcxd2tWZ1hNNzAtNkh5VDBybmlEN2dwUUtJdS1TaFZIMExpVnVmRUxFTlpXSGVMVXlTTU9NZUdldkprczc1ck1mWWQ1VVdDSTFCd3dIZjZXT09zLVk1Qkhad3dHTFdjU21meFM0SldCSVZQVVdtOXlVZ1NQTVc0QlNNN2wzVi1QM0szOXVMZlNKWGRMb0JDNDloeHdoMERwZmswaWt1VU55endQOFVBeXlUQ2JJQ1RtaVNrVGxFOEtVX2FrUXAxek9OX25HRUZKcw?oc=5",
       "source": "Livemint",
@@ -6911,16 +6573,6 @@
       "publishedAt": "2026-12-14T04:16:52.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi-gFBVV95cUxPX3kxQ2dBeTlwUzVqR1hkSU43OVJOMFFaY0FUUm1lc3RxclRYOGszNWd3cTFpc2RIWllsU2Z0cU8ycjJ1emlQdl9COV95VVJPZEFQVnRtcnJ0Q29qVEtMdWNoYlVFbFF0NE9ONEZBc2",
       "impact": "twoway"
-    },
-    {
-      "title": "Gold price prediction: Bullion experts project what to expect in December",
-      "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLXowWHp3X2FTYjFHV1hRbHFZclVtN243VzdEWmV2OHpRSEZTZDZPZnk4S3JWNGdFZ2dia0tJYVJHSDBwNjNmMkgzSThYajVReHMxM1ZmZjEtcEFqM3J5Smt2Ym93allZYWNMcC04MEplWkljSjhkTk51cURqYTFXMHpMempuQW9McGhjOEt5U0Y5MzM2YVdkRmdzUXd3QklEUGhjQ3JCUnptU1RwMW1IZnZoRG1lLXcwME8tTkNHcHVpSHJXeE1oRkNaX0xjVktHRFRrWE5sV1PSAd4BQVVfeXFMTjRKVl9jUkc0SnNzc0JtLXE2RVJGTHN5WkQ3R2FOdmJET3RKQjlOWVQyclY1dldGNTJlUXphS0VXLVVRN241enpKMDdFbjdZMnFJZjd0TGR1b3NGZGFfWGdWck5GNEZzbTk1NnN1YXVoclBQS3BIMGE1MFVQZDUzbnJselZHemF0SnlrNmNjR1FmMTJabEt1b3JzeExlX21COERXWm1xOVlaMmhHenFRcnYxOGNkVW5Nb0VxUWRnUGtGdkpVODQxUmJkNm9QNHh4ZkVKUm1KazIzX0kzZC1n?oc=5",
-      "source": "The Economic Times",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-13T21:11:02.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi2AFBVV95cUxNLXowWHp3X2FTYjFHV1hRbHFZclVtN243VzdEWmV2OHpRSEZTZDZPZnk4S3JWNGdFZ2dia0tJYVJHSDBwNjNmMkgzSThYajVReHMxM1ZmZjEtcEFqM3J5Smt2Ym93allZYWNMcC04ME",
-      "impact": "up"
     },
     {
       "title": "Gold, silver may stay volatile ahead of US inflation data, Fed guidance",
@@ -6960,6 +6612,46 @@
       "indirect": true,
       "publishedAt": "2026-12-09T21:38:45.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMickFVX3lxTE1KSmtuZU9KVS1XOXNESWdMN2tWdkp0RXM4cmx1d1ZmV3M3djJ0UmFJc0tTdXh3RXE3NXF5eDB3TE5hTHlQZ20wdW13S0V4VzhKbWxwTDVBc1JaSWJ6aUFzWFpIRV9qUWFDTUY3TUNuME",
+      "impact": "up"
+    },
+    {
+      "title": "Gold prices hit with wave of selling as Fed raises rates signals two more hikes in 2027",
+      "url": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNmxXejF5dkc0c0k3dnR2TVpTUzJmSlFnZXp6WVVkTTdlLVQta0hhZlRGXzUwRTNfeVIzQXJXX3NGWC1SOGhTVy0yRlhoTmdQbWhOdXFv?oc=5",
+      "source": "Kitco",
+      "trusted": true,
+      "indirect": true,
+      "publishedAt": "2026-12-09T19:11:23.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiuwFBVV95cUxQM25MNExRckVWNGdGVnBuRUNFM2R6Wmo4cmJFNXFJZndqVXVELWd0ZExjckNrRkMyc2p6THh1Y0U3MUlwZFM3bmV6WXdKNmdmLVRtd2MzV0dtQkpmcTZSc0dVV2pLemNUQlZwdGdXNm",
+      "impact": "twoway"
+    },
+    {
+      "title": "Gold vs silver vs equities: What key investment ratios reveal about where investors should put their money",
+      "url": "https://news.google.com/rss/articles/CBMiiwJBVV95cUxPakd6V2NVamxSbE13bnNUN19GeERZSDRUb0RIQ1R2TEhKZjZDTF9Rc2dFVnBNQlRRSlFIMVNSbzRGd1B0ZktTVUw4YTBUNm91ZWk0THo3a0loQlo4ckN2VEYxQTJlTE9lMnZGUWFPQ3JDN0NnaWRNdUtab25XM2RsZlhvZUVSMUtRVGNpMFZUdkNXcUQ3MGJRejdOdmRJS3ZuWGROb0pWT2luVUJpZUZqR3hYMnVrTmZ0U245N2o5MkdsSVc1VHlPNE1pWG12TldPS3FPZTlzRVNBQ1VoOFhmSmJkdzMtTUpOdURIQW5FNC1NSW5nWVJNTnRuVEVhdHVUczB1azlPaUFZNU3SAZACQVVfeXFMT082QlZ3dDRTaUgxYXdDM0huWVNaaFAwQS1xYlgyZk5FRl9yMzloQzVudlZBdUNpMXlvUDg5V2ZSWWxYcUdzaW11N2wwV18zMGRCdl9IR01ES21KaHI3MkJrSk5tVmNDUnBuUlBvRzdSb3ZORmJJT2RLUFZCOGJTTHBMdVhSN3BySmhaMWFHU19PRkxubjhuRW9mTVNLa2dFM2dnNVQ1N05LUGpNcU53ZGgtbE1ic3lkVlRLNUJkdmQ2VnZGbGR2VktUMzdBcHk2MDdjLWVERExvVmlPSVZQc2g3UFpFNHNFaEtOZ3dvSzBuZFFuMmZiQXR0MlhPcWZMbXA2SFZXZmFDOGhleXZzRzM?oc=5",
+      "source": "Moneycontrol.com",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-09T07:06:57.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiiwJBVV95cUxPakd6V2NVamxSbE13bnNUN19GeERZSDRUb0RIQ1R2TEhKZjZDTF9Rc2dFVnBNQlRRSlFIMVNSbzRGd1B0ZktTVUw4YTBUNm91ZWk0THo3a0loQlo4ckN2VEYxQTJlTE9lMnZGUWFPQ3",
+      "impact": "twoway"
+    },
+    {
+      "title": "Gold, Silver Erase Early Gains As Fed Decision Looms. Will Warsh's Guidance Trigger A Fresh Selloff?",
+      "url": "https://news.google.com/rss/articles/CBMi_gFBVV95cUxNa1V2QjZRZ3kxX3hTU1Z5dkhUcmROemNxbGtTelExdHVYM0N1bG9zWmx4YUp6YXpfQlBfWlhKdXZwUjhSdUd2SzNEajAxakJJeGp5c2pyTnlEbF9DQmhKYW1JdEgwX0MzX3FvR1Z4WWlGaGl3c3BDbGpRQU1VOWlZdElFQk5SaTI0ZnZLN21TaFh1UXpoNlVKMTJSZm15SWtCZjFvTHU5bjVQV0tseGotaXcyZGNYSGNUcmtfU1N4TmsxRUFYbVBJTFpOcnF5TXVYNlNrUkhUMEVaSEVjRlAwNTViOU5lNG9aM25QVE9jX3IxNExkWlM1SW9xUGZWQdIBhgJBVV95cUxQdXFmVnRFQkxlZUh0QktIa2ZhN2c3V0dQc3lKYUpOTFF0UGtYOVJYZUU0aEh2TThfWm83UFpKTXJUZTZSenM3UkMwaVN3OGlnNUk3QlFhMVhaY0duT1JETmFHSkxyQmRDNjhRamdHVHlneHVCLUVjMFp0YW9nYTZhZjJ1V1hucmFlbTE1b2p2Mk1GSUh6a2xReS1Bd2ZyRmhVdUVWclgyQlBaWGV2NWdESUVIbWhuMVpiTHhteE5XUFczSWpTMHRtRG5IenJSX1dSdE9SWXV4empDQ0lPdGwxSVhfV2ZZTW82eTUwZGY1VDVFSEphcFlEZENLNm5OdGFjUy1BcEFR?oc=5",
+      "source": "NDTV Profit",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-09T04:12:05.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi_gFBVV95cUxNa1V2QjZRZ3kxX3hTU1Z5dkhUcmROemNxbGtTelExdHVYM0N1bG9zWmx4YUp6YXpfQlBfWlhKdXZwUjhSdUd2SzNEajAxakJJeGp5c2pyTnlEbF9DQmhKYW1JdEgwX0MzX3FvR1Z4WW",
+      "impact": "twoway"
+    },
+    {
+      "title": "Gold and silver rally as weak services hiring offsets resilient U.S. growth - Kitco PM Report",
+      "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxNd3lUUkZZdFNrYXRyZ2dTR000NVR1N1VwMVNsbTU3Y05PdXItb2JYSm5CWVVrVDhGVjVyUTJfMEtzOHdGc3BoMGd1UGpHV2JGY28tOEJjNjBtejFPQ2Z2Q0lwRXViTmpaOHRRalh2N2ZnM0R6OXNaczZRQ0tyZUs4dnQ0V1R2MkhmMnQzeUhnQ29OOHpxWEdLS2JWdDBWTE9yQVVnMjZRdGphS0szVFNESFVkbVN4V2M?oc=5",
+      "source": "Kitco",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-03T22:18:42.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitwFBVV95cUxNd3lUUkZZdFNrYXRyZ2dTR000NVR1N1VwMVNsbTU3Y05PdXItb2JYSm5CWVVrVDhGVjVyUTJfMEtzOHdGc3BoMGd1UGpHV2JGY28tOEJjNjBtejFPQ2Z2Q0lwRXViTmpaOHRRalh2N2",
       "impact": "up"
     }
   ],
