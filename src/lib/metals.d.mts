@@ -102,8 +102,12 @@ export interface MetalScreen {
  * on. Calibrated to the owner's broker; `screen.priceScan` stays CONV's basis.
  */
 export interface MetalMargin {
-  /** Price scan that reproduces the broker's standalone margin. */
-  priceScan: number;
+  /**
+   * The broker's standalone margin for one short option, as a share of the
+   * futures contract's value (future × lot). MCX charges about the same
+   * whatever the strike, so this is flat across strikes.
+   */
+  notionalShare: number;
 }
 
 export interface MetalConfig {

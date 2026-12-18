@@ -230,12 +230,17 @@ pass — ask the owner.
 
 **The margin the screen shows is NOT frozen and is not CONV's** (owner, 3 Oct 2026).
 `screen.priceScan` (±6/±4/±5%) is CONV's basis and stays. The separate
-`margin.priceScan` (±20.4/±16.1/±16.2%) sizes the margin the screen displays,
-calibrated to the owner's Sensibull margins: SILVERM 210000 PE ₹1.46L, GOLDM
-160000 CE ₹1.36L, COPPER 1500 CE ₹3.26L, each 4.8–6.3× the CONV scan. EDGE, ROM,
-tail % and the Telegram ROM column follow the shown margin. Don't feed it back
-into CONV: scored on real margins, CONV drops ~10 points and the 70 bar would
-fire about a third as often. Re-check against the broker if MCX revises margins.
+`margin.notionalShare` (12.8/9.1/9.3% of the futures contract, future × lot)
+sizes the margin the screen displays. **It is flat across strikes because MCX's
+is**: the owner's Sensibull SILVERM 210000 PE (7.8% out, 3 Oct) cost 12.8% of
+the contract and the 130000 PE (15% out, 17 Dec) 12.9%. Until 17 Dec a ±20.4%
+price scan stood in for it; that matched the near strike and showed ₹55k for the
+far one against the broker's ~₹99k, nearly doubling far strikes' ROM. GOLDM
+160000 CE ₹1.36L and COPPER 1500 CE ₹3.26L (3 Oct) set the other two. EDGE,
+ROM, /YR (and so the alerts' top 3), tail % and the Telegram ROM column follow
+the shown margin; CONV did not move (15,223 archived strikes compared). Don't
+feed it back into CONV: scored on real margins, CONV drops ~10 points. Re-check
+against the broker if MCX revises margins (`metals.test.ts` pins all four).
 
 Any change that touches shared code (a new commodity, a new factor, a builder
 change) must leave their CONV byte-identical. Prove it the way the crude change

@@ -188,11 +188,13 @@ bounded ±8-point tilt for agreeing with the regime.
   into the override to replace it.
 - **Two margins: the one CONV is scored on, and the one the screen shows.** CONV's return and tail
   sub-scores are normalised against each metal's `screen.priceScan` (±6% silver, ±4% gold, ±5%
-  copper), and that stays put: their CONV is frozen. The margin the screen *shows* uses
-  `margin.priceScan`, calibrated to the owner's Sensibull standalone margins on 3 Oct 2026. Those
-  were SILVERM 210000 PE ₹1.46L (±20.4%), GOLDM 160000 CE ₹1.36L (±16.1%) and COPPER 1500 CE
-  ₹3.26L (±16.2%), each 4.8–6.3× the CONV scan's figure. Margin/lot, EDGE, return on margin, tail %,
-  premium ÷ margin and the Telegram ROM column all use it. Crude's scan is already the broker's.
+  copper), and that stays put: their CONV is frozen. The margin the screen *shows* is the broker's:
+  a flat share of the futures contract (`margin.notionalShare`: 12.8% silver, 9.1% gold, 9.3%
+  copper), because MCX charges a short option about the same margin whatever its strike. Calibrated
+  to the owner's Sensibull standalone margins: SILVERM 210000 PE ₹1.46L and GOLDM 160000 CE ₹1.36L
+  and COPPER 1500 CE ₹3.26L (3 Oct 2026), SILVERM 130000 PE ~₹99k (17 Dec 2026). Margin/lot, EDGE,
+  return on margin, tail %, premium ÷ margin and the Telegram ROM column all use it. Crude's scan
+  is already the broker's.
 
 > The CONV weights are hand-set priors, not backtested — same caveat as the direction engine. Trust
 > the shortlist and the columns, not the second decimal.

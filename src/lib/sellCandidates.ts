@@ -257,8 +257,9 @@ export function screenSellCandidates(mcx: McxData, opts: ScreenOptions = {}): Se
     // screen's own scan (`cfg.priceScan`), and that stays exactly as it is —
     // silver, gold and copper CONV are frozen (owner's rule). The margin the
     // screen SHOWS, and every return quoted on it, is the broker's: the figure
-    // the user typed, else the broker-calibrated scan (`metal.margin`, owner's
-    // Sensibull 3 Oct 2026 — 4.8–6.3× the CONV scan), else CONV's own.
+    // the user typed, else the broker's flat share of the futures contract
+    // (`metal.margin`, owner's Sensibull 3 Oct and 17 Dec 2026), else CONV's
+    // own scan (crude, whose scan is already calibrated to the broker).
     const convMargin = spanScanMargin(F, o.strike, t, strikeIv, o.type, {
       priceScan: cfg.priceScan,
       volScan: cfg.volScan,
@@ -268,7 +269,7 @@ export function screenSellCandidates(mcx: McxData, opts: ScreenOptions = {}): Se
     const margin = override != null && override > 0
       ? override / lotUnits
       : metal.margin
-        ? spanScanMargin(F, o.strike, t, strikeIv, o.type, { priceScan: metal.margin.priceScan, volScan: cfg.volScan })
+        ? metal.margin.notionalShare * F
         : convMargin;
     const edgePct = margin > 0 ? (edge / margin) * 100 : 0;
     const romAnnual = margin > 0 && t > 0 ? (edge / margin / t) * 100 : 0;
