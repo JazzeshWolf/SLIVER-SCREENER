@@ -98,10 +98,14 @@ export const METALS = {
     // purpose (owner, 3 Oct 2026). `screen.priceScan` above stays the basis of
     // CONV, which is frozen; this scan only sizes the margin the screen DISPLAYS
     // and the returns quoted on it (EDGE, ROM, tail %, the Telegram ROM column).
-    // Owner's Sensibull, 3 Oct 2026: SELL 1 SILVERM 27 Oct 210000 PE @ 1142.5,
-    // future 227,850 → standalone margin ₹1,46,000. The ±6% scan modelled
-    // ₹30,275 (4.8× low); ±20.4% models ₹1,45,528. Pinned by metals.test.ts.
-    margin: { priceScan: 0.204 },
+    // MCX charges a short option about the same margin whatever its strike: a
+    // flat share of the futures contract (future × lot). Owner's Sensibull:
+    // 3 Oct 2026, SILVERM 27 Oct 210000 PE (7.8% out), future 227,850 →
+    // ₹1,46,000 = 12.8%; 17 Dec 2026, SILVERM 28 Dec 130000 PE (15% out),
+    // future 153,266 → ~₹99,000 = 12.9%. A ±20.4% price scan (used until
+    // 17 Dec) matched the first and showed ₹55,275 for the second, nearly
+    // doubling far strikes' ROM. Pinned by metals.test.ts.
+    margin: { notionalShare: 0.128 },
 
     engine: {
       structuralBias: 0.6,
@@ -193,9 +197,9 @@ export const METALS = {
     },
 
     // Margin as shown (see silver). Owner's Sensibull, 3 Oct 2026: SELL 1
-    // GOLDM 29 Oct 160000 CE @ 400, future ~149,000 → ₹1,36,000. The ±4% scan
-    // modelled ₹21,475 (6.3× low); ±16.1% models ₹1,36,531. CONV keeps ±4%.
-    margin: { priceScan: 0.161 },
+    // GOLDM 29 Oct 160000 CE @ 400, future ~149,000 → ₹1,36,000 = 9.1% of
+    // the contract. CONV keeps its ±4% scan.
+    margin: { notionalShare: 0.091 },
 
     engine: {
       structuralBias: 0.2,
@@ -289,9 +293,9 @@ export const METALS = {
     },
 
     // Margin as shown (see silver). Owner's Sensibull, 3 Oct 2026: SELL 1
-    // COPPER 23 Oct 1500 CE @ 2.78, future 1,398.95 → ₹3,26,000. The ±5% scan
-    // modelled ₹58,257 (5.6× low); ±16.2% models ₹3,25,122. CONV keeps ±5%.
-    margin: { priceScan: 0.162 },
+    // COPPER 23 Oct 1500 CE @ 2.78, future 1,398.95 → ₹3,26,000 = 9.3% of
+    // the contract. CONV keeps its ±5% scan.
+    margin: { notionalShare: 0.093 },
 
     engine: {
       structuralBias: 0.3,

@@ -40,7 +40,11 @@
   display margins near the owner's Sensibull figures, 4.8–6.3× the old model. CONV is untouched:
   it still scores on `screen.priceScan`. That was checked over 803 archived snapshots (35,888 scored
   strikes, zero differences), and the alert replay gives the same 170 messages; only the ROM column
-  changed. If MCX revises margins, re-check `margin.priceScan` against the broker (`metals.test.ts`).
+  changed. If MCX revises margins, re-check `margin.notionalShare` against the broker (`metals.test.ts`).
+- [x] **Display margin flat across strikes** (2026-12-17) — the ±20.4/16.1/16.2% scans became a flat
+  12.8/9.1/9.3% of the futures contract. The owner's Sensibull showed SILVERM 130000 PE (15% out) at
+  ~₹99k where the scan said ₹55k: far strikes' ROM was nearly doubled. CONV unchanged over 15,223
+  archived strikes; alert replay 857 → 865 messages, 8 strikes announced instead of 3 (net +₹1.75L).
 - [x] **Crude margin calibrated to the broker** (2026-10-01) — `priceScan` 8% → 46%, matching the
   owner's Sensibull margin of ₹27,392 for a CRUDEOILM 7500 PE. EDGE was reading ~9× too high.
 - [x] **Crude reads its supply story live** — no fixed OPEC+ prior; the MCX futures curve carries

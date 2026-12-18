@@ -184,9 +184,12 @@ describe("screenSellCandidates — ranking", () => {
     expect(Math.abs(c.pOtm - (1 - Math.abs(c.delta)))).toBeGreaterThan(0.02);
   });
 
-  it("needs less margin the further out the strike is", () => {
+  it("shows the broker's margin: the same share of the contract whatever the strike", () => {
+    // MCX charges a short option about the same margin near or far from the
+    // money (owner's Sensibull, 3 Oct and 17 Dec 2026), so a far strike's
+    // return is not flattered by a smaller margin.
     expect(byStrike(res.candidates, 240000, "CE").margin)
-      .toBeGreaterThan(byStrike(res.candidates, 260000, "CE").margin);
+      .toBeCloseTo(byStrike(res.candidates, 260000, "CE").margin, 6);
   });
 });
 
