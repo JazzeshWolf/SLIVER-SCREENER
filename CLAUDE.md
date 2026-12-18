@@ -288,6 +288,26 @@ branching on `id === "crude"`:
   state sends one ordinary message listing crude's strikes ≥ 70 (10+ days).
 - The replay has no crude history until the cron has committed some.
 
+## 📒 Sell Backtest Ledger and the per-commodity presets (research only)
+
+The ledger artifact and its recommended presets are built from the archive by
+three scripts; nothing they do touches CONV, the alerts or a workflow:
+
+```
+git fetch --depth=5000 origin main
+npm run ledger:build      # replays every snapshot through sellView → .ledger/{dataset,alerts}.json (~5 min)
+npm run ledger:research   # per-commodity search → .ledger/research.json + research/presets-<date>.md (~30 s)
+npm run ledger:page       # → .ledger/sell-ledger.html, publish it to the ledger artifact
+```
+
+`.ledger/` is gitignored (the dataset is ~25 MB); the write-up in `research/`
+is committed. Rules are scored on every qualifying entry (expected
+one-position return), validated leave-one-expiry-out plus walk-forward; fixed
+puts-only / calls-only rules are excluded because the whole archive so far is a
+falling market. As of 18 Dec 2026 a 50% take-profit alone loses on silver, gold
+and copper (November's puts); a 1.5× stop on top of it is what held up. The
+presets are filters on top of CONV, not changes to it.
+
 Replay the archive through the real engine (prints, never sends):
 `git fetch --depth=5000 origin main && npm run alerts:replay -- --since 2026-09-01 [--threshold 75] [--min-dte 0] [--quiet]`.
 Dry-run one live run: `ALERTS_DRY_RUN=1 ALERTS_STATE_DIR=/tmp/s npm run alerts`.
