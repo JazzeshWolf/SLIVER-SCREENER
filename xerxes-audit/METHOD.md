@@ -31,3 +31,13 @@ Search discipline: any rule change proposed from B is chosen on 2019-2022 only a
 on Jan 2023 to Jul 2026. Number of combinations tried is reported. No search beyond a coarse grid.
 
 What B cannot test: results-date filter (no historical calendar), real SPAN margins, true fills.
+
+## Addendum, written after the primary test and before the search
+Primary test showed: only stock calls had a positive range on unseen years; the premium kept (about half)
+was the same with or without conviction. One search only, stock calls only:
+- entry next morning at the open; one trade per name and expiry, first day the gate is met; at least 50 lots traded
+- cushion {1.2, 1.5, 1.75, 2.0} x ROM {2, 3} x conviction {none, 65} x days {5-14, 5-20} = 32 entry rules
+- exits {50%; 50% + stop at 3x; hold + stop at 3x} = 96 combinations
+- chosen on 2019-2022 by the lower end of the 90% range (whole cycles resampled), among combinations whose
+  neighbours also have a positive lower end; then read once on Jan 2023 - Jul 2026.
+Spreads and index trades are described, not searched.
