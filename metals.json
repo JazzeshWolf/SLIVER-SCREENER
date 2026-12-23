@@ -1,37 +1,53 @@
 {
  "version": 1,
- "tracked": {},
+ "tracked": {
+  "copper|2027-01-21|1300|CE": {
+   "metal": "copper",
+   "emoji": "🟠",
+   "symbol": "COPPER",
+   "expiry": "2027-01-21",
+   "strike": 1300,
+   "type": "CE",
+   "conviction": 70,
+   "ltp": 1.9,
+   "unit": "₹/kg",
+   "lot": "2500 kg",
+   "credit": 4750,
+   "margin": 267375,
+   "pop": 0.9776565898289149
+  }
+ },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-23T11:41:18.102Z",
-   "fingerprint": "a680e047c88416ca",
+   "lastLiveAt": "2026-12-23T11:50:39.653Z",
+   "fingerprint": "cac144d0e01cd79b",
    "regime": "no_conviction"
   },
   "gold": {
-   "lastLiveAt": "2026-12-23T11:41:21.534Z",
-   "fingerprint": "7f76f5705fc8c050",
+   "lastLiveAt": "2026-12-23T11:50:43.032Z",
+   "fingerprint": "234a4fea197e8142",
    "regime": "no_conviction"
   },
   "copper": {
-   "lastLiveAt": "2026-12-23T11:41:34.500Z",
-   "fingerprint": "43b3367c490cd1f5",
+   "lastLiveAt": "2026-12-23T11:50:46.915Z",
+   "fingerprint": "dfba7fdf3007aa3f",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-12-23T11:41:46.635Z",
-   "fingerprint": "0cc5bc5fc5de3d01",
+   "lastLiveAt": "2026-12-23T11:50:50.734Z",
+   "fingerprint": "e3d89ea08c457429",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-23",
   "runs": {
-   "silver": 51,
-   "gold": 51,
-   "copper": 51,
-   "crude": 51
+   "silver": 52,
+   "gold": 52,
+   "copper": 52,
+   "crude": 52
   },
-  "NEW": 0,
+  "NEW": 1,
   "MOVED": 0,
   "DROPPED": 1,
   "LEFT": 0,
@@ -58,10 +74,30 @@
      "why": null,
      "expiring": false
     }
+   },
+   "copper|2027-01-21|1300|CE": {
+    "from": 70,
+    "row": {
+     "metal": "copper",
+     "emoji": "🟠",
+     "symbol": "COPPER",
+     "expiry": "2027-01-21",
+     "strike": 1300,
+     "type": "CE",
+     "conviction": 70,
+     "ltp": 1.9,
+     "unit": "₹/kg",
+     "lot": "2500 kg",
+     "credit": 4750,
+     "margin": 267375,
+     "pop": 0.9776565898289149
+    },
+    "entered": true,
+    "exit": null
    }
   }
  },
- "lastRunAt": "2026-12-23T11:41:50.885Z",
+ "lastRunAt": "2026-12-23T11:50:54.865Z",
  "heartbeatDate": "2026-12-22",
  "announced": {
   "silver|2026-12-28|130000|PE": "2026-12-28",
@@ -89,6 +125,7 @@
   "crude|2027-01-15|6700|PE": "2027-01-15",
   "crude|2027-01-15|9000|CE": "2027-01-15",
   "crude|2027-01-15|6650|PE": "2027-01-15",
-  "crude|2027-01-15|6800|PE": "2027-01-15"
+  "crude|2027-01-15|6800|PE": "2027-01-15",
+  "copper|2027-01-21|1300|CE": "2027-01-21"
  }
 }
