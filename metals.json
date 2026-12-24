@@ -8,52 +8,71 @@
    "expiry": "2027-01-21",
    "strike": 1300,
    "type": "CE",
-   "conviction": 73,
-   "ltp": 1.99,
+   "conviction": 76,
+   "ltp": 2.05,
    "unit": "₹/kg",
    "lot": "2500 kg",
-   "credit": 4975,
-   "margin": 269235,
-   "pop": 0.9736056244621843
+   "credit": 5125,
+   "margin": 269468,
+   "pop": 0.9730640156272017
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-24T03:30:47.145Z",
-   "fingerprint": "f2c6f6f239f96130",
+   "lastLiveAt": "2026-12-24T03:40:36.750Z",
+   "fingerprint": "30dbeadc7d2fb388",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-24T03:30:51.191Z",
-   "fingerprint": "f279b94b9f9a231f",
+   "lastLiveAt": "2026-12-24T03:40:40.021Z",
+   "fingerprint": "07f16169d6fce9ee",
    "regime": "chop"
   },
   "copper": {
-   "lastLiveAt": "2026-12-24T03:30:55.284Z",
-   "fingerprint": "27fefe6fa5c7693d",
+   "lastLiveAt": "2026-12-24T03:40:43.079Z",
+   "fingerprint": "1cf816c5e9676705",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-12-24T03:30:58.635Z",
-   "fingerprint": "4208be29e27ca265",
+   "lastLiveAt": "2026-12-24T03:40:46.325Z",
+   "fingerprint": "a17ccdb42ce3d398",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-24",
   "runs": {
-   "silver": 1,
-   "gold": 1,
-   "copper": 1,
-   "crude": 1
+   "silver": 2,
+   "gold": 2,
+   "copper": 2,
+   "crude": 2
   },
   "NEW": 0,
-  "MOVED": 0,
+  "MOVED": 1,
   "DROPPED": 0,
   "LEFT": 0,
-  "trades": {}
+  "trades": {
+   "copper|2027-01-21|1300|CE": {
+    "from": 73,
+    "row": {
+     "metal": "copper",
+     "emoji": "🟠",
+     "symbol": "COPPER",
+     "expiry": "2027-01-21",
+     "strike": 1300,
+     "type": "CE",
+     "conviction": 76,
+     "ltp": 2.05,
+     "unit": "₹/kg",
+     "lot": "2500 kg",
+     "credit": 5125,
+     "margin": 269468,
+     "pop": 0.9730640156272017
+    }
+   }
+  }
  },
- "lastRunAt": "2026-12-24T03:31:02.317Z",
+ "lastRunAt": "2026-12-24T03:40:50.211Z",
  "heartbeatDate": "2026-12-23",
  "announced": {
   "silver|2026-12-28|130000|PE": "2026-12-28",
