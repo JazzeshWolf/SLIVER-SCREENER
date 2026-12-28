@@ -14,57 +14,42 @@
    "lot": "2500 kg",
    "credit": 9325,
    "margin": 266678,
-   "pop": 0.9456937414287921
-  },
-  "crude|2027-01-15|8700|CE": {
-   "metal": "crude",
-   "emoji": "🛢️",
-   "symbol": "CRUDEOILM",
-   "expiry": "2027-01-15",
-   "strike": 8700,
-   "type": "CE",
-   "conviction": 61,
-   "ltp": 32.35,
-   "unit": "₹/bbl",
-   "lot": "10 bbl",
-   "credit": 324,
-   "margin": 24155,
-   "pop": 0.9385406217280782
+   "pop": 0.9454166877372373
   }
  },
  "metals": {
   "silver": {
-   "lastLiveAt": "2026-12-28T07:40:39.857Z",
-   "fingerprint": "428c6c98af1fecf1",
+   "lastLiveAt": "2026-12-28T07:50:38.934Z",
+   "fingerprint": "ac4cdda95663db77",
    "regime": "chop"
   },
   "gold": {
-   "lastLiveAt": "2026-12-28T07:40:43.159Z",
-   "fingerprint": "72a5173c8d6c115c",
+   "lastLiveAt": "2026-12-28T07:50:42.194Z",
+   "fingerprint": "36dde90109ad2ea9",
    "regime": "chop"
   },
   "copper": {
-   "lastLiveAt": "2026-12-28T07:40:46.228Z",
-   "fingerprint": "1adc95f98e9a67ab",
+   "lastLiveAt": "2026-12-28T07:50:45.235Z",
+   "fingerprint": "d39f20fa48feb1d5",
    "regime": "no_conviction"
   },
   "crude": {
-   "lastLiveAt": "2026-12-28T07:40:49.395Z",
-   "fingerprint": "ba94bc4334ec9df0",
+   "lastLiveAt": "2026-12-28T07:50:48.245Z",
+   "fingerprint": "a121e83ad64b4054",
    "regime": "no_conviction"
   }
  },
  "day": {
   "date": "2026-12-28",
   "runs": {
-   "silver": 26,
-   "gold": 26,
-   "copper": 26,
-   "crude": 26
+   "silver": 27,
+   "gold": 27,
+   "copper": 27,
+   "crude": 27
   },
   "NEW": 4,
   "MOVED": 7,
-  "DROPPED": 3,
+  "DROPPED": 4,
   "LEFT": 1,
   "trades": {
    "copper|2027-01-21|1250|CE": {
@@ -190,20 +175,24 @@
      "expiry": "2027-01-15",
      "strike": 8700,
      "type": "CE",
-     "conviction": 61,
-     "ltp": 33.65,
+     "conviction": 59,
+     "ltp": 35.8,
      "unit": "₹/bbl",
      "lot": "10 bbl",
-     "credit": 337,
-     "margin": 23987,
-     "pop": 0.9410730884794374
+     "credit": 358,
+     "margin": 24886,
+     "pop": 0.9287067031575421
     },
     "entered": true,
-    "exit": null
+    "exit": {
+     "kind": "DROPPED",
+     "why": null,
+     "expiring": false
+    }
    }
   }
  },
- "lastRunAt": "2026-12-28T07:40:54.228Z",
+ "lastRunAt": "2026-12-28T07:50:53.048Z",
  "heartbeatDate": "2026-12-25",
  "announced": {
   "silver|2026-12-28|130000|PE": "2026-12-28",
