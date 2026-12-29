@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-29T06:51:09.995Z",
+  "asOf": "2026-12-29T07:01:22.613Z",
   "stale": false,
   "partial": false,
   "estimated": false,
   "live": {
     "metalUsd": 80.02,
-    "xauUsd": 3618.49,
+    "xauUsd": 3616.07,
     "usdInr": 93.5,
     "dxy": 125.37,
     "usdBroad": true,
@@ -1256,7 +1256,7 @@
       },
       {
         "t": "2026-12-29",
-        "v": 3618.48999
+        "v": 3616.070068
       }
     ],
     "dxyHistory": [
@@ -3449,7 +3449,7 @@
         "v": 93.5
       }
     ],
-    "asOf": "2026-12-29T06:51:09.995Z",
+    "asOf": "2026-12-29T07:01:22.613Z",
     "partial": false
   },
   "mcx": {
@@ -3461,9 +3461,7 @@
     "optionExpiry": "2027-01-15",
     "optionDte": 17,
     "optionExpiries": [
-      "2027-01-15",
-      "2027-02-17",
-      "2027-03-17"
+      "2027-01-15"
     ],
     "oi": 16417,
     "oiChg": -651
@@ -4428,8 +4426,8 @@
     "source": "mcx"
   },
   "feed": {
-    "upstox": "ok",
-    "chainOk": true,
+    "upstox": "degraded",
+    "chainOk": false,
     "lastLiveAt": "2026-12-29T06:51:09.995Z"
   },
   "expiries": [
@@ -5104,126 +5102,6 @@
           "oiChg": 0
         }
       ]
-    },
-    {
-      "expiry": "2027-02-19",
-      "optionExpiry": "2027-02-17",
-      "dte": 52,
-      "optionDte": 50,
-      "fut": 7525,
-      "prevClose": 7456,
-      "oi": 5253,
-      "oiChg": -100,
-      "atmStrike": 7500,
-      "atmIv": 0.4847,
-      "ivEstimated": false,
-      "ivRank": 93.9,
-      "ivPercentile": 84.7,
-      "ivRankEstimated": true,
-      "expectedMove1sd": 1350,
-      "gex": {
-        "netPct": -49,
-        "regime": "volatile",
-        "pinStrike": 6750,
-        "maxPain": 7500,
-        "callWall": 7500,
-        "putWall": 6750,
-        "coverage": 11
-      },
-      "basis": {
-        "fairValue": 7482,
-        "basis": 43
-      },
-      "chain": [
-        {
-          "strike": 7900,
-          "type": "CE",
-          "ltp": 312.9,
-          "iv": 0.42069188845157623,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 8000,
-          "type": "CE",
-          "ltp": 394,
-          "iv": 0.5276545705199241,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 6900,
-          "type": "PE",
-          "ltp": 265.4,
-          "iv": 0.4898496914207936,
-          "oi": 35,
-          "oiChg": 0
-        },
-        {
-          "strike": 7000,
-          "type": "PE",
-          "ltp": 220,
-          "iv": 0.40529938584566105,
-          "oi": 45,
-          "oiChg": 1
-        },
-        {
-          "strike": 7300,
-          "type": "PE",
-          "ltp": 510.9,
-          "iv": 0.5663114765882493,
-          "oi": 22,
-          "oiChg": 0
-        },
-        {
-          "strike": 7500,
-          "type": "PE",
-          "ltp": 582.85,
-          "iv": 0.5390603199005126,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 6750,
-          "type": "PE",
-          "ltp": 164,
-          "iv": 0.4282062329649925,
-          "oi": 215,
-          "oiChg": 59
-        },
-        {
-          "strike": 7550,
-          "type": "CE",
-          "ltp": 572.1,
-          "iv": 0.5275315115451813,
-          "oi": 1,
-          "oiChg": 0
-        },
-        {
-          "strike": 7500,
-          "type": "CE",
-          "ltp": 488.05,
-          "iv": 0.43029540488123885,
-          "oi": 80,
-          "oiChg": 39
-        },
-        {
-          "strike": 7000,
-          "type": "CE",
-          "ltp": 792,
-          "iv": 0.45427030259370804,
-          "oi": 2,
-          "oiChg": 0
-        },
-        {
-          "strike": 7850,
-          "type": "PE",
-          "ltp": 800,
-          "iv": 0.5524168370962144,
-          "oi": 1,
-          "oiChg": 0
-        }
-      ]
     }
   ],
   "oiBaseline": {
@@ -5403,40 +5281,6 @@
         },
         "8750": {
           "CE": 872
-        }
-      }
-    },
-    "2027-02-17": {
-      "date": "2026-12-29",
-      "byStrike": {
-        "6750": {
-          "PE": 156
-        },
-        "6900": {
-          "PE": 35
-        },
-        "7000": {
-          "PE": 44,
-          "CE": 2
-        },
-        "7300": {
-          "PE": 22
-        },
-        "7500": {
-          "PE": 2,
-          "CE": 41
-        },
-        "7550": {
-          "CE": 1
-        },
-        "7850": {
-          "PE": 1
-        },
-        "7900": {
-          "CE": 1
-        },
-        "8000": {
-          "CE": 2
         }
       }
     }
@@ -5763,86 +5607,6 @@
   },
   "news": [
     {
-      "title": "Crude oil prices fall as prospects of US-Iran talks offset supply risks",
-      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxObXVHLVVsWFdDMERvVG5pZjZrNGdQNEVSQ2R2VDNtcDFxQlRnY3pldjhOdFBSVEJnankxdlNRVUJNZ3RBY0ZpeS1rdHNWWHpYaXdaaHNRbC1oWTNrV3c4M2Rsdm1RbFhQaU1GOU1MVzdBS1pJalVhSTJMTFpSQW0yRUtCeWV6Vk40dWk4S29BN2dDSnpxVzJKZWJOT0JNVzY1QWJ2OVYtTHlaQWhaRmhaX1Z1cExBcTlycjRMbWRrM3dLbmRXNV9hbVF1TmN2TE1OY0NuadIB2gFBVV95cUxQQWRYLTlXNlE3Qmx4YjFUdTBpbVA0SEpJajlkVERSbTUyTVFsVy1qdEgxaklzdzVqY3Zfa1J1My1yNkhqYjRVbmY3T2M2eTFRSXdCNU91Y1RFZ2wta19rYWVTMDdFWmNHUkdQbWRBOXF2UXN0VGtQOFV4QkdRSHQ1MFp6Q2RNMkN6aEpuemhSRUxxMzFCZ3FnMEFic0E5aHhWcmJsNGlwZHBxc0M4S0hZdlNyRG9ZZ3dOYjdTNEVjc0ZxMTJPcGFFa2Y4dEF4ZWdRTDZ2OWFYb3JTQQ?oc=5",
-      "source": "Business Standard",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T05:45:58.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxObXVHLVVsWFdDMERvVG5pZjZrNGdQNEVSQ2R2VDNtcDFxQlRnY3pldjhOdFBSVEJnankxdlNRVUJNZ3RBY0ZpeS1rdHNWWHpYaXdaaHNRbC1oWTNrV3c4M2Rsdm1RbFhQaU1GOU1MVz",
-      "impact": "twoway"
-    },
-    {
-      "title": "Crude oil's roller-coaster ride in 2026: How geopolitical shocks rattled India's rupee, bonds and inflation outlook",
-      "url": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQUThJc1ktRmctcjB1czJ3by1wT0dPWkxkRm1fdXZ0TW0yM1RIaUJMVFFER2k3N1ZOeGxxMmktT1VhTjRqLXVoU29zTUI2SW41Ql9nNTd4c2ZrQ19YTHRkNFI5dDMyZ1dKQzUxRUhELTh1OEM0TWpBS3BLNURLa2NqUlp4QWxEbk1nMWtnWFllbU9FNUhmUFNZWmYwcUE1UkNiQVctM0RDVGxpLWtsTktQeUtOUGZybGlMcWUwNUh2bUhjRG9Fc1ZMZFNnSFJia2xYdHBhbUtGcURYaDk0dndEZEotY3o3RjBKMzNmalh3WS1VbEZIX1Y4YXBvLTk1ZTBNMmlKc3pwUQ?oc=5",
-      "source": "Moneycontrol.com",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T04:42:06.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMihwJBVV95cUxQUThJc1ktRmctcjB1czJ3by1wT0dPWkxkRm1fdXZ0TW0yM1RIaUJMVFFER2k3N1ZOeGxxMmktT1VhTjRqLXVoU29zTUI2SW41Ql9nNTd4c2ZrQ19YTHRkNFI5dDMyZ1dKQzUxRUhELT",
-      "impact": "up"
-    },
-    {
-      "title": "Oil Price Today (December 29): Brent above $91 as attacks rise amid no breakthrough on talks. What are exp",
-      "url": "https://news.google.com/rss/articles/CBMimwJBVV95cUxOS1Brdk4zcmFTSmhZanUzYjBaT25LQng1NjBRb05pemFFVkplSE1OR0V5aGtocDF0OEs3NmZpemNmNjcxOUdqTzk5YVdYSDZZS3hrZF9yR1lUQXJBejV1U1JoLURuSlo1WlB1WV9oc3hGZ2dmVUQ4bWh4SHAzRTZ4dy1ESkRKQ2VJWk5vRjFaZ3pYX1BoR2dMUURIUU9uLTNCNmxYOWNUdXp5YUNHWHEwRGkwNF9tc015X3QzR290emJldnBQdlEwMGhEdktDTkZRcDgxMllKcmdIWkQ3SG52TzlfRjZRQ0cxRUl4NkZhdVlzRk40elFxejU2dWI3Vm5YbU9pWFI3UXF4WmhFdDNmRHhBM2M1VnlyVlFj0gGgAkFVX3lxTE9yeHRDZzdrcnMyUnZUZUhQb2pHU2d2NDQwamY5eFlWeWVQYmJudHoyQUlMc19xYnZqdXBJaU1rbk5qZ0UwUTUtekY1emw1bkZTc1NPX0tEeTExQUwwd3NyLXc5ejNKd09FUUlxUjVPU2kyYllfR0xrcXp0RmpLdXI3VTlFTGNiV2dBUmpLZzd4dDI5dnAyVjFieEFrQzNmNTZRU0ZOMGR0VHZJc09TOFdXZ0ZYbHhTNm8yOTAya1hnLThUZEhZQ0hFbG1VS3RWZkxCb1FaX1lvZmpNWGRJcW5abV9yWUVqMnR1SDFYSmhZTjhFdTczcEFTWmNucDRqOXdMVEllX3VIQ2NfbW5IYTV4SUoxdlFYZ3ZHNlh6NWdhNg?oc=5",
-      "source": "The Economic Times",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T02:19:01.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMimwJBVV95cUxOS1Brdk4zcmFTSmhZanUzYjBaT25LQng1NjBRb05pemFFVkplSE1OR0V5aGtocDF0OEs3NmZpemNmNjcxOUdqTzk5YVdYSDZZS3hrZF9yR1lUQXJBejV1U1JoLURuSlo1WlB1WV9oc3",
-      "impact": "twoway"
-    },
-    {
-      "title": "Oil prices edge higher as Hormuz shipping attacks stoke supply concern",
-      "url": "https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYms1SEp5dHBteU9JN3VRQUdCWUZhYVRBNkEtNElBcUZNMVI0TUR2amtISWJsaWdvZEY0Zm10UlZNSDZwU3VrNDZhd2p0ZEkwZVAwNFpzU0JYSVFNbnIwc2tmd0RSN2FiRXZHS195YlBub1NCdDhrT09DVjdlNnJObmlzY0x4VC1NZTNwblNLVWZaMHptMnI2WDVXbWRoblR6dVVCc2VyVElkTEFRbUVJdDNjdWRrMFV6M0tycklMQ0VzMEo1eDZ5Z3YyU0tGVmlQN1JseWJEd1prSDd00gHiAUFVX3lxTFBKT1ZwYW9NV2pPdkxIdjRUWlNPNUZtdllXUDRtb0pqeFlxU1hzR3U3MmpRbS1Ra0p3OXdfNFVqVDA4d3hNMFZFRDlWQnF6eDNTeUFyNmJKcHFSYW1Ld3N0V3R3bWVoT0dGaXkxLTUtcE1lNzYtcm94VE9yVTh5RzVIaXZwQXA5YWVXT0xPOTMxdldpTENlVmJROHU3bjBud1RYdFNpNUlYMmI1dkMwWGw2WnoxNEhqM1pRckNMMFllOGhMbzg4YmpSeG1WNnFZYW9HUTYyU2E0RERod3o5TlBYWEE?oc=5",
-      "source": "Business Standard",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T02:05:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi3AFBVV95cUxPYms1SEp5dHBteU9JN3VRQUdCWUZhYVRBNkEtNElBcUZNMVI0TUR2amtISWJsaWdvZEY0Zm10UlZNSDZwU3VrNDZhd2p0ZEkwZVAwNFpzU0JYSVFNbnIwc2tmd0RSN2FiRXZHS195Yl",
-      "impact": "twoway"
-    },
-    {
-      "title": "Oil Prices Today: Brent Holds Near $90 As Middle East Supply Risks Keep Traders On Edge",
-      "url": "https://news.google.com/rss/articles/CBMiigJBVV95cUxPbnpIWG1BTURieHhNQjI0NndwLTB4N1F5X25IYy10UEVIVHBPTHgybXVNVlZmaE1obEQ4YURsdjQ3eHlwdHRXaXlLeEFQRi1DSGd0YkczOF9oLVBpRnkzaEFZRkprcmRZcHJraXYySWR0RkhwY2g4dGRfMFZUOW1lRlNtX2ljQmc5TVZkM09FWllGQ0xlY280YlJGNDJ0dnlMYktsTEh0VEEzWEZUdlAwWDI2MThscGRrdnU2MnEybUpSOTd6Vm4wWmdZNVQ4dDVZejA2Ukh0bWFIUUMwWnZOSUVWcG1HNU5RRXdmZjM2UkVtbkZjenVKY3dHMW9PWUdfSWUwS3U1Z0VkQdIBkgJBVV95cUxNano2U2paOHE4T3VfZHhvZ0lSUnlKV1ZyTmRSQ01CNERDWGhFODFVNGVrVDB5ZzNqNGluVlR4S1lCcWRpQmoya0l3V0VBNFhTXzRjTk5LajNnenF3ZHl3QWVlMU9BOWZlYnM4UHA2dWp2SjVJQldjakg1Nk90TEVRdGdROHM1bkMxOXJTUWswM2RiUy14RHZCLU1UTEltSmZadnltaXBOZjhhZmxyUXRnNW5BNVhJdEZEb2hIMW9oTkhzOGJnNHJRbFo2bTM0RWxXTXhsa2ttTE9CQm0wT1prVnRHZ3Exa2lLRGRrNDNReWc5ZlByME1xT0tteWtXVS1vUl9sUnpJeWJXaWh2VHMyRkFB?oc=5",
-      "source": "NDTV Profit",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T00:17:21.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiigJBVV95cUxPbnpIWG1BTURieHhNQjI0NndwLTB4N1F5X25IYy10UEVIVHBPTHgybXVNVlZmaE1obEQ4YURsdjQ3eHlwdHRXaXlLeEFQRi1DSGd0YkczOF9oLVBpRnkzaEFZRkprcmRZcHJraXYySW",
-      "impact": "twoway"
-    },
-    {
-      "title": "Will household expenses rise in 2027? 5 factors to watch, including crude oil prices, food inflation and RBI policy",
-      "url": "https://news.google.com/rss/articles/CBMijAJBVV95cUxNdHYxbFhOYVpZbEFWN1pMandpWjNkVzZaM1V5a0FMNlJRd3JNZjRtUC1Qc0Z1WUxPZDltSWNSTXJweGg4T2xiSFlpRmdXOHBxRVdTeU1VS2FQcmtHemwzV2g5NlRESGNHd01RLTJMLW5rMjFGNGJEN0o4T0xta3M5Sy1JalZxUlZXQVhreDBhNmtfU1Bvcm40RUNvRkxNRV9IQ1VhOVU3eW1CZ3BwWEpBMzZLaGdMN24zOTEyWnZJR1RNYk93YkVaZjNLdHFkVjFEU0Z1MEswbDMwblVzLUhCd28xMWVPMVdIXzZWdG14S1A5S3QyWmhlV1dYc0ZELVJ1R2x0Y09QUkdCaVhm0gGSAkFVX3lxTE1DT1RQTzAtUmMwVGRwalQ4M3RnSUJJYTZUS1U5V1JaRWFvVnhuR180eFFTRGZ2OFhQYzVEQWNJQ2JPdTE3N0dSc3NUZWdfVWVkaXExaDNMZk9EeFdLWEt5czhsUTJFejhxM1pJX1lKQmp5WkNtRFpKc2xKV2FHTTlJMW56LUx3Zm05aG9ENEZqVlJscDU0TDRKOVVKWFVKOWJiLWlpZEhjV0g4OHE1VGo4cy1TcnR2bHpNR1B0QkU5eWR4OUM5RldJUFNSMlRDVUp1ZElqREUzTW5WWUY3MHNnd3dsOGdFTjdWV3U1eHRxWmc5dzhkbGtPUVRmR01wQloyRnhrSTJKZmIxc0gtczBXUmc?oc=5",
-      "source": "Livemint",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-28T14:43:14.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMijAJBVV95cUxNdHYxbFhOYVpZbEFWN1pMandpWjNkVzZaM1V5a0FMNlJRd3JNZjRtUC1Qc0Z1WUxPZDltSWNSTXJweGg4T2xiSFlpRmdXOHBxRVdTeU1VS2FQcmtHemwzV2g5NlRESGNHd01RLTJMLW",
-      "impact": "up"
-    },
-    {
-      "title": "Oil prices edge lower, shaking off U.S. strike on Cuba",
-      "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxPSmNncWkxa1lhRHNmQW4zbDlFRnZ1YTdibTVPZ0FFMU93LXhYTGw1UmxfQVoyQ2pIcEoxWXh5RnIweVBKejVFV3R3TEpQdVd5TnlaZ29QS0xpMXFZeWY0T18yME9kRFVSUGJvSEpUZDU0Tk1qelBhZ3Flc3dFVUwtT01iZDRQV25lMnc3cFB3R3pyVkQtWkZnSXRObEVMZG_SAaQBQVVfeXFMTlZocXdWalRZLTVGbHdGdnpucUVOczAzOWItczJRUFh5WkRPR0I4Z1RqaGRkV0xmSnVWTnkxaGllUGs5UVlMQ0Q1dXg2azdiN1hXaWo0endNM3Vkb2RzOFpZM1R2UFpZekxOdEplYThVV2dBeXBLbEFVQkhKT3V0d1BBM09XekJoa2RXZ1JYYkRlX2JhMS1SdEJJTEZiT0UwN1M1elM?oc=5",
-      "source": "CNBC",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-28T11:17:50.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMinwFBVV95cUxPSmNncWkxa1lhRHNmQW4zbDlFRnZ1YTdibTVPZ0FFMU93LXhYTGw1UmxfQVoyQ2pIcEoxWXh5RnIweVBKejVFV3R3TEpQdVd5TnlaZ29QS0xpMXFZeWY0T18yME9kRFVSUGJvSEpUZD",
-      "impact": "twoway"
-    },
-    {
-      "title": "Crude Oil Futures",
-      "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE91QktnQjlMV0dtQUE3Ry14c3FrcS13WGVBLTFHdkgzYUN3Q2dnYkdCbGZySTY1WDlpOXRZLXFzOWtsQW4xRkNMekdxTUt6NlB3YXhlVjR5Uk4wUUp1VENmZFFUYXNaZ0NkSlBuMzJuR3pfanBCb2c?oc=5",
-      "source": "CME Group",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-25T01:22:52.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMidkFVX3lxTE91QktnQjlMV0dtQUE3Ry14c3FrcS13WGVBLTFHdkgzYUN3Q2dnYkdCbGZySTY1WDlpOXRZLXFzOWtsQW4xRkNMekdxTUt6NlB3YXhlVjR5Uk4wUUp1VENmZFFUYXNaZ0NkSlBuMzJuR3",
-      "impact": "twoway"
-    },
-    {
       "title": "Canadian dollar hits 11-day high as Middle East attacks boost oil prices",
       "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPbGxZN0xkNHdKVGNjNlQ0cWE1MThsYXB2OUxrWm8tckZTVVRMUUZjRFF4Q2w1NmtxUlF0MGFMZFJwLXJpcmhZNTVhTk9oYkNpbmdPNEh4MDV5d0NCMnU2TVY0UDR1QkF2YllQaF8zNkt0WE9TWnNMbzlSX0JwMUU1WTBTTFZxNHRsbXV5YmtocS1PWTBvbmdKZGs0Q2FmY01xZENaN013VG1CRzViY2dmd25wYW83SEU?oc=5",
       "source": "Reuters",
@@ -5853,63 +5617,143 @@
       "impact": "twoway"
     },
     {
-      "title": "WTI Crude Oil futures hit August lows despite Saudi cuts.",
-      "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPSlJzRlQ4SFdEUUFVeUJUUVZYZlRUUzFwQUlpSlNJSEN3RUdMUUZJRENYeWk0c0ZGeVZ1aUFkWV9BUmZrSWtoRk12UFhDSDVuVWFEVWNYbzNXUXpRQWlJREpSTE9FelNhTFduc0lFN3JNT2pRdE5LV0t1dlFBME5UeDBuckZmTW1va0lnMnRENUZNa3pBSW5zQXctblZzVWdWaERCeUpqZHlmcEI4QjBlUw?oc=5",
-      "source": "CME Group",
-      "trusted": true,
+      "title": "Crude Oil Prices Decline on US-Iran Peace Hopes and Dollar Strength",
+      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxNV2NBTnYteTV3VWw5Z0l6SEFxUlNDRnI3Tm9kYUN3b2pGa0ptREhqR2lSaUdTOFdUbjNod2tVWDZ3djJNWFU0cjQyUlpwZ1Jlc2hpLWhsSVdLdV9STWgyQktiRllJOVQzNjMtSGFhdUItSFFfeFVEbnF0NnBTcGNKZC0wV0FnSmozUFY3OGFBblZRd2MzSV8zejJsVmtEYTVFS3Z1cW91dFl4bnFpVkRqR01FM2Mxa3lWU0xTRzhmbXFCNXN1?oc=5",
+      "source": "TradingView",
+      "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-12-15T08:00:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMisAFBVV95cUxPSlJzRlQ4SFdEUUFVeUJUUVZYZlRUUzFwQUlpSlNJSEN3RUdMUUZJRENYeWk0c0ZGeVZ1aUFkWV9BUmZrSWtoRk12UFhDSDVuVWFEVWNYbzNXUXpRQWlJREpSTE9FelNhTFduc0lFN3",
+      "publishedAt": "2026-12-28T20:17:57.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxNV2NBTnYteTV3VWw5Z0l6SEFxUlNDRnI3Tm9kYUN3b2pGa0ptREhqR2lSaUdTOFdUbjNod2tVWDZ3djJNWFU0cjQyUlpwZ1Jlc2hpLWhsSVdLdV9STWgyQktiRllJOVQzNjMtSGFhdU",
       "impact": "twoway"
     },
     {
-      "title": "Oil falls on US House vote to curb Iran war, Netanyahu departure",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm5yZDBaejRRSWlsT3ZqSWNiMDhPTGlQMTRKSGxwTHBTZDUzNXJpX2ZiUFRDY3M1UWI1eGYtdDRKS3l2S0Vsc1hiZ0xvaHA?oc=5",
-      "source": "Reuters",
-      "trusted": true,
-      "indirect": true,
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxPYzdESk9pZUNLZ0JCMVBVLTNXQ2VyOTBCdFFyUEdZRkZseV95S2U2UFhtTjhKelp5aDF1ejVjeXFEXzlhMTB2VEVnbkZweGQ5bDcxbWZYdm53UWQ1eGZPT1F4YjJQSmJiNHlnOWYtUm",
+      "title": "WTI Crude Oil Forecast 28/12: Bearish Pressure Persists",
+      "url": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdXc2YTd0ZGJJcVBjb2FqYnhPY050bXNhNGY2VmY5b2k2SEVnRXgyVXR6OERQaVhDU0ZBNFd6R2w4ZWFMS3BIejJUQU1pQjVwWjZyZHBJLXEyTXpYOFB6UkdnRnBaYktERGJ4VmxuWmh2UXpDcFZuNm1pOTgwLTFFSmlGZVB6X3dxZDdF?oc=5",
+      "source": "Mena FN",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-28T07:16:47.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiiwFBVV95cUxPdXc2YTd0ZGJJcVBjb2FqYnhPY050bXNhNGY2VmY5b2k2SEVnRXgyVXR6OERQaVhDU0ZBNFd6R2w4ZWFMS3BIejJUQU1pQjVwWjZyZHBJLXEyTXpYOFB6UkdnRnBaYktERGJ4VmxuWm",
+      "impact": "down"
+    },
+    {
+      "title": "OPEC Sees Oil Demand Rebounding to 108.2 Million Barrels a Day in 2027, but Refining Is the Tight Spot",
+      "url": "https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZ0xZVXllRktsRUhNeUJRaGh5Tm55aXZjQzh1M3NzMUE2aFZycWl0T0RJcUxJQTZzR2ZPQkJzQ3lvRVhKQzNnSjN2UXZsZ0RPSTZtSXI4V2VhN2NBQUZ3R0t3QURpTWZwdHM3TTZxaGMxdExxUmdBYnk0WkNUdkZIMkZjNEhVY0M1NUNsb1lTUnZBSFFZNGZYNkN4VWhXU0Z0U0g1aGRhcjlMV29nMTZQTk5YWG5hYkE2ZDJWeWJTQjg2cXJQWUE3TW9FUjdDeGZCNktVWQ?oc=5",
+      "source": "Energy News Beat",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-28T01:05:32.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi1AFBVV95cUxOZ0xZVXllRktsRUhNeUJRaGh5Tm55aXZjQzh1M3NzMUE2aFZycWl0T0RJcUxJQTZzR2ZPQkJzQ3lvRVhKQzNnSjN2UXZsZ0RPSTZtSXI4V2VhN2NBQUZ3R0t3QURpTWZwdHM3TTZxaG",
       "impact": "twoway"
     },
     {
-      "title": "Crude oil price today: Brent futures fall amid Iran war developments, Netanyahu’s departure",
-      "url": "https://news.google.com/rss/articles/CBMi-AFBVV95cUxQTmh4LTliYl9rR3NoM1d0Nm1ndENFTjFhUlRZeWNtZ0ZKVGx0VVdmdU9fSWV5dUFHMGMwTmVVNUdZekVtWWNNTEgwbF9INHdhWThFZXMybVhDc1lCNWZfTGJwdlVPcTVuMmVmWXY0ZEhnRFI5ZnU2V2xidDJwaEVEdGNSZkVMa1RXTTJCNDZxQnRNQVIyMGp4QXU3S0d4S19RZHZ0eGJTUGd6NURqVUZNVWpHU19Ca0RiQmdjaFJwOWg2X1NTOUhBcjVxSGVhOUlWUTktRUVQTjZ2UzkwSU1qMFpBa2pzNFpRczI1Q0hhVzMxYjRuR2djatIB_wFBVV95cUxQNHkwSFotVlY1SDB1OWxyRTlHQmJUZnFsdHFGdDl1Q0lTa2JWbnc1ZkV4bk13cXVpUzRSTUl2ZzdGdGZqUi12RU02Z0xlaFJuY1JaNEoycXJ2VExJeW5qNV9rcWgyT1VTWkVnbUJvdE56RlZnQnJwSWYxLWw3Q1Q0eEFIOHNnU0UxSjJxTEFxWHdjWDhINVh3WXk5Yk5JTjc3bkNDWm1GYlZ0NkUtd082TWJIVkJSSHVsTmtiTUVjZ2NLcUpkVUppNmpxMmhiNWQtR0dlVlA2OVoydzBWUmxQUWdRTTNDZEswVGMyNFVwZkc1WDJnQ0dmWmJnSUhoYWM?oc=5",
-      "source": "BusinessLine",
-      "trusted": true,
+      "title": "What will happen to global oil prices in 2028? Forecasts from leading banks and energy agencies",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxONmZ1dE1Td0pqZFhRV1BsOTFGdmZJZkNfUHlac09QdGdkb1ktendjRl8xVkJ1QldHV3VVNmNiV2hwb0VCQzVzemFLRGVhT0gtaEwtLUhLaFlHUFFrME55elEzbG4xWkhyX2E5elVWamVpQmxxVjZXX3haZ0ZaQWhDWEhna1ljd0FwLWowWWx4Z1FobXZKNTlLVFYwdTYzalhWYzAtNGVndXo4ZDBUTXQ1T2FUbU42QQ?oc=5",
+      "source": "Latest news from Azerbaijan",
+      "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-12-11T08:00:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi-AFBVV95cUxQTmh4LTliYl9rR3NoM1d0Nm1ndENFTjFhUlRZeWNtZ0ZKVGx0VVdmdU9fSWV5dUFHMGMwTmVVNUdZekVtWWNNTEgwbF9INHdhWThFZXMybVhDc1lCNWZfTGJwdlVPcTVuMmVmWXY0ZE",
+      "publishedAt": "2026-12-27T07:26:10.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxONmZ1dE1Td0pqZFhRV1BsOTFGdmZJZkNfUHlac09QdGdkb1ktendjRl8xVkJ1QldHV3VVNmNiV2hwb0VCQzVzemFLRGVhT0gtaEwtLUhLaFlHUFFrME55elEzbG4xWkhyX2E5elVWam",
+      "impact": "twoway"
+    },
+    {
+      "title": "Crude Oil Faces a Bearish 2027 as Supply Outpaces Demand",
+      "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxOd0JQSk80NDBaOXlkTnNiMUNhUVhrRHNzN3lFUU5ya2g3bHEwM2NPZHRQZ2UwMFZ2VFFqekxoRDcxbzVfSGhuZFEzVnpTTjhCdjgzT0Q3T1pVX29ZSWFoa0hiMHF0ajdoLWpzbmZqTFkxUHlvWjBrODdpTFlsOVJrMy03aEhPT2R0aWlpWlRLZFFiejhDa0tQbTRlMmpPOXVmTTlTOUpESVFTbm8?oc=5",
+      "source": "FXEmpire",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-26T01:29:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiqwFBVV95cUxOd0JQSk80NDBaOXlkTnNiMUNhUVhrRHNzN3lFUU5ya2g3bHEwM2NPZHRQZ2UwMFZ2VFFqekxoRDcxbzVfSGhuZFEzVnpTTjhCdjgzT0Q3T1pVX29ZSWFoa0hiMHF0ajdoLWpzbmZqTF",
+      "impact": "down"
+    },
+    {
+      "title": "US crude oil inventories rise against market expectations",
+      "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wNXVlamhLeXJhcW0wdXNlb0tRM0JoUklBSE83c25rWW1KZkFCRExTNmJXSkZFWFVITlUwN1NpemhfczlkLVFiRmFCaWdkVHd1MTBUMUtrOVk2cGc?oc=5",
+      "source": "AzerNews",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-24T18:16:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE4wNXVlamhLeXJhcW0wdXNlb0tRM0JoUklBSE83c25rWW1KZkFCRExTNmJXSkZFWFVITlUwN1NpemhfczlkLVFiRmFCaWdkVHd1MTBUMUtrOVk2cGc?oc=5\" target=\"_blank\">US c",
+      "impact": "twoway"
+    },
+    {
+      "title": "WTI Crude Stocks Rise 800,000 Barrels as Imports Jump",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQS2xRbWlDTHIwY3RZNVlqOTlTMmZxRkJCS1lWTWdCbHlOZVdzZ1piZXFIRld3akdBb29laUpheGdnZHJZbGlGY3lJOXdWcE1TMS1DN29BTVBHQmRHOEpPaDRCZ3J3a3RyYzE2LUNJRmpzcnhGdDZoTGxWNXlPZkliMHhJNXJxMWZORUE5VzZEYjJxemUyanN4cG1RR08yRmJrd2VMaFVR?oc=5",
+      "source": "FXEmpire",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-24T13:46:20.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxQS2xRbWlDTHIwY3RZNVlqOTlTMmZxRkJCS1lWTWdCbHlOZVdzZ1piZXFIRld3akdBb29laUpheGdnZHJZbGlGY3lJOXdWcE1TMS1DN29BTVBHQmRHOEpPaDRCZ3J3a3RyYzE2LUNJRm",
       "impact": "up"
     },
     {
-      "title": "US Crude Oil Rebounds as Both Oil Benchmarks Record Session Gains",
-      "url": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOemtGcnlZTXNvQzJySHJLYUdPOThsRS04YjNrRzV2UDREMGdMZUNXY3FqcHgyTU9tUlZiN29OVG1Kck1GNXZkU0s5YmkwNmF4Nk83RV9jMVNncTUtbkxVeV9kQi1UNE5udVU1MUZ2NUdraWUtcUFxUHhucnViQ3pRZUU1eE5DaGJ4M2xMMnhXOWRvai1KNVB6VktEU2t6ZV9aTXVZZER6SU0?oc=5",
-      "source": "Kalkine",
+      "title": "Oil News: WTI and Brent Slip as War Premium Eases Despite Fresh Tanker Attack",
+      "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOMjB2WWlHQUJLUFBKLUpYT0tFSDhudGI5ZFQ5YWV5S1htVzlTQUdBM2VISWpwMzRURVlfUGlhMmUyalNSNzZNaFlaQjF3enlYNFVQOHZ3RUlndnd3TmlKUm1jdldOUEVmeTNJSHBkdko1ZUh3RDFjaHBEMXNrdmNud3lCaGk1THdja1JOWkx0N1VmS1NQLVl0QUsyU0J5MW1GclJiRDNodXhwWWtJbXhpV2ZCOUdHVWN5QlJHNkt3dmxHc0ZFNmc?oc=5",
+      "source": "FXEmpire",
       "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-12-29T06:32:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiqAFBVV95cUxOemtGcnlZTXNvQzJySHJLYUdPOThsRS04YjNrRzV2UDREMGdMZUNXY3FqcHgyTU9tUlZiN29OVG1Kck1GNXZkU0s5YmkwNmF4Nk83RV9jMVNncTUtbkxVeV9kQi1UNE5udVU1MUZ2NU",
+      "publishedAt": "2026-12-24T11:09:14.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMixgFBVV95cUxOMjB2WWlHQUJLUFBKLUpYT0tFSDhudGI5ZFQ5YWV5S1htVzlTQUdBM2VISWpwMzRURVlfUGlhMmUyalNSNzZNaFlaQjF3enlYNFVQOHZ3RUlndnd3TmlKUm1jdldOUEVmeTNJSHBkdk",
+      "impact": "up"
+    },
+    {
+      "title": "US oil inventories:",
+      "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE50YVdnc1ZSd204MDFfWk9Rb2hjRUxnVnNrNmowRTgxaEVHaFYzaWJhcWZrTFRUWFJEUV9rNTU5aGUzRVktWExaRGdzTXUzdTFzU2hPVWRhek8zbVR0UGVsRlF4OGg?oc=5",
+      "source": "globaloilshock.com",
+      "trusted": false,
+      "indirect": true,
+      "publishedAt": "2026-12-24T08:00:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE50YVdnc1ZSd204MDFfWk9Rb2hjRUxnVnNrNmowRTgxaEVHaFYzaWJhcWZrTFRUWFJEUV9rNTU5aGUzRVktWExaRGdzTXUzdTFzU2hPVWRhek8zbVR0UGVsRlF4OGg?oc=5\" target=\"",
       "impact": "twoway"
     },
     {
-      "title": "Oil Prices Rise as Fresh Tanker Attacks Rock the Strait of Hormuz",
-      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPM19iT2Q5akVsd0JTaHZYYVB4dEFSejJiQnNUcEdPZE9mMlBra1lIWlVsOTR6T3NCNHhsUzJESklFVEkyX2hJaU9MajFRM3BiVDVQYWJLMV9LeEtHSW1XQUk0X0M2RWM1NFNoeFRiaEp0cWxyUzI5RGZ1LWNYY2phSUxhSWt6SnpKT00tNE9YUFBlN0Q2QWFWbGxobXNrVjR6T2FpSHZYcHNjS2x6V05DQnMzVVA2QTA1T1ROc1l30gHDAUFVX3lxTFA1WUhkZ1k5b0g4WjlhVGgxX2hqYi1iMEJKc0RvcWxqRDEybmtxb3RjaGVHN3ByaGIxSU9sQTBXWDI2UXFITXBFZy1FSDVkR2FMbUpULURaanFzZGc4Y2tqRUFrcHVTc1RHOExJOGNWR0FTVFBNSzhJREhDeVFjNV9NcjJqNENfNHBjR1pLYmd0Nk1KbERqLTFYSmZ1b1RmWVJNaTBsNDFyc1BHY09aa1dYaHNha2lyVjNob2lyUzJYN2RDZw?oc=5",
-      "source": "Crude Oil Prices Today | OilPrice.com",
+      "title": "US crude oil inventories up 0.2% in week ending Dec. 18",
+      "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxOY0V0WkdzdTM1UVdmcC04eFlvSFFoelF4T2RHVFM1UkFaS1ZndlhEQ0FLdVFCVjVjY3ZCMklJOUthLVJkeEJna0V6WUtlamREWlVINHN0M2hWUjJsSGpQNVcxdV8zeG9oai1YT0tDMm1fUHhkampNNHRZS1lMWnMwQVlvbVZMbUNBWVlURU5pX2JMNm9ZN1JWdTRn0gGiAUFVX3lxTE1CRHUtOXV3ejVwc1NkU0hVd3FtZTNRb0czQ3padkV1LWw0OXVUTjRIRWVXWjRoaXB5QWpHeHZKQUprODUzVzU0UkVGcDBwN2xOQnRvdlZoaUNKRXVMT09CQllLVUZfMDUxUFh0QnNqMk9rQ1JYUEpVZTB4M3IwdVpLSEZrbGM2RTdyM3BxMFFBbVRKWWJrd1FsblVlQVNxUHJNQQ?oc=5",
+      "source": "Anadolu Ajansı",
       "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-12-29T06:30:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxPM19iT2Q5akVsd0JTaHZYYVB4dEFSejJiQnNUcEdPZE9mMlBra1lIWlVsOTR6T3NCNHhsUzJESklFVEkyX2hJaU9MajFRM3BiVDVQYWJLMV9LeEtHSW1XQUk0X0M2RWM1NFNoeFRiaE",
+      "publishedAt": "2026-12-24T07:35:49.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMimgFBVV95cUxOY0V0WkdzdTM1UVdmcC04eFlvSFFoelF4T2RHVFM1UkFaS1ZndlhEQ0FLdVFCVjVjY3ZCMklJOUthLVJkeEJna0V6WUtlamREWlVINHN0M2hWUjJsSGpQNVcxdV8zeG9oai1YT0tDMm",
       "impact": "twoway"
     },
     {
-      "title": "Oil Prices Up - 28-12-26",
-      "url": "https://news.google.com/rss/articles/CBMiUkFVX3lxTE44ZUJEREJicjdQcGs4Uld3eVhpcnRPVXNWMEl5VXZSZkZFNmlkdHVzYWMwNmpnYkxjTk9uaWczQVlGdzEyZEh0bjhUeDdMb010anfSAVdBVV95cUxPZGxLT25hdW9nQUo3Vk53U0d6WFE3S2pJZFhtdGZCV3A3dDhicnhQQTZWLXNzdUJ1OUphSHNmM09paUt3RkRJQTZWSVZ3M1g1MFlPQnNZUlE?oc=5",
-      "source": "Armenpress",
+      "title": "Oil Prices Slide Nearly 3% as Trump RulesOut Immediate Military Action Against Iran",
+      "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPTkRnV1J5N3hQbEN0a0FvZG5xS3RYcExyclU1Tk9xNW8yYnJpUVliYmVBbndUS09XYUlwNGhhRFZQUGdLZ2lnaU1KeU9mbzB5WHZuWVRDZTI0Rm4xMW9aSmNpM0daSmxHYlRoQ1hFRU5ZYU1HdjVXR0dsZDhaWXZzTU5KelBNVVNrOFBaOGpVZF9uTXM5ZXFiRnkyZzZWOEp0?oc=5",
+      "source": "Sada Elbalad English",
       "trusted": false,
       "indirect": false,
-      "publishedAt": "2026-12-29T04:56:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE44ZUJEREJicjdQcGs4Uld3eVhpcnRPVXNWMEl5VXZSZkZFNmlkdHVzYWMwNmpnYkxjTk9uaWczQVlGdzEyZEh0bjhUeDdMb010anfSAVdBVV95cUxPZGxLT25hdW9nQUo3Vk53U0d6WF",
+      "publishedAt": "2026-12-24T01:16:18.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMioAFBVV95cUxPTkRnV1J5N3hQbEN0a0FvZG5xS3RYcExyclU1Tk9xNW8yYnJpUVliYmVBbndUS09XYUlwNGhhRFZQUGdLZ2lnaU1KeU9mbzB5WHZuWVRDZTI0Rm4xMW9aSmNpM0daSmxHYlRoQ1hFRU",
+      "impact": "twoway"
+    },
+    {
+      "title": "Oil Price Forecast: Could Brent Crude Oil Fall Another 15% in 2027?",
+      "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNeU5UNHhKX1k1QUxJWEozZ0t4azRpc2tyR01aQ2Nma2tteWJ3M3BWQ2JFbUFCc294NmhDNnh5Smw0T3V6dUZ2NXRfV1VTa0pkYXJtX00wZWNiT3RjbHFWUV9RdjJhWVNxRXZLRW9PdWs5STNYRmJ3YmVQaURaZWZLMXFyX2hMVlU3V3BlUnZOUk96NXQ5Wlpz?oc=5",
+      "source": "Coinpaper",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-23T18:47:36.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMilwFBVV95cUxNeU5UNHhKX1k1QUxJWEozZ0t4azRpc2tyR01aQ2Nma2tteWJ3M3BWQ2JFbUFCc294NmhDNnh5Smw0T3V6dUZ2NXRfV1VTa0pkYXJtX00wZWNiT3RjbHFWUV9RdjJhWVNxRXZLRW9PdW",
+      "impact": "twoway"
+    },
+    {
+      "title": "Is the global crude oil pricing logic shifting? Goldman Sachs questions the 2027 \"major supply surplus\" forecast, warning of a potential rebound in oil prices.",
+      "url": "https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ1RCcXJEWVBKZ0FPcWFFZTFhaXdTbXhIV0pfUkctbDVIRXhsbm5Id0hFVVVqVlphS2IzNUt5dk1ROVNPRFZ3ZTlCRmlEbGtjUHJzM3NBWEwxUjFpdkdFNk52ekh0SGRHMk9mSUVkTF9vQm9xaUt4RDlNYXRUR0Rqenl1NDMyck5yTF9oRTJTUjIzUVFXR2Y0MDR4dlprYi1SWmctWmZvdw?oc=5",
+      "source": "Moomoo",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-22T01:33:29.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMipwFBVV95cUxOZ1RCcXJEWVBKZ0FPcWFFZTFhaXdTbXhIV0pfUkctbDVIRXhsbm5Id0hFVVVqVlphS2IzNUt5dk1ROVNPRFZ3ZTlCRmlEbGtjUHJzM3NBWEwxUjFpdkdFNk52ekh0SGRHMk9mSUVkTF",
+      "impact": "twoway"
+    },
+    {
+      "title": "Is the global crude oil pricing logic changing? Goldman Sachs questions the 2027 \"oversupply glut\" forecast and warns of an oil price rebound.",
+      "url": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQODZ2djVpZ2Nqb3BfZDVBYmpQSHJ1SDYyU0JRekRjeW5fb0hlNGxEQTJHcWttM2FzUkt0VDFBN1lzX0RYbW9rS3V3WG9qVFRvckUyNzY5ZkQ2OFcxUjMxS095U2thZDNZNWJkcWswTDViLWp2YkRpX096UTNTN25CakFPd0RMWWdCOHMybDNKdDBRQ1AyUG10NHF4OGhEc1gwVF9heWJR?oc=5",
+      "source": "富途牛牛",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-22T01:33:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMipgFBVV95cUxQODZ2djVpZ2Nqb3BfZDVBYmpQSHJ1SDYyU0JRekRjeW5fb0hlNGxEQTJHcWttM2FzUkt0VDFBN1lzX0RYbW9rS3V3WG9qVFRvckUyNzY5ZkQ2OFcxUjMxS095U2thZDNZNWJkcWswTD",
       "impact": "twoway"
     }
   ],
