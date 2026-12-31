@@ -1,11 +1,11 @@
 {
-  "asOf": "2026-12-31T03:51:24.828Z",
+  "asOf": "2026-12-31T04:01:04.403Z",
   "stale": false,
   "partial": false,
   "estimated": false,
   "live": {
     "metalUsd": 4.53,
-    "xauUsd": 3567.51,
+    "xauUsd": 3567.9,
     "usdInr": 93.68,
     "dxy": 125.37,
     "usdBroad": true,
@@ -1424,7 +1424,7 @@
       },
       {
         "t": "2026-12-31",
-        "v": 3567.51001
+        "v": 3567.899902
       }
     ],
     "dxyHistory": [
@@ -3613,12 +3613,12 @@
         "v": 93.68
       }
     ],
-    "asOf": "2026-12-31T03:51:24.828Z",
+    "asOf": "2026-12-31T04:01:04.403Z",
     "partial": false
   },
   "mcx": {
     "symbol": "COPPER",
-    "fut": 1220,
+    "fut": 1228,
     "prevClose": 1144.05,
     "expiry": "2027-01-29",
     "dte": 29,
@@ -3629,12 +3629,12 @@
       "2027-02-19",
       "2027-03-23"
     ],
-    "oi": 7351,
-    "oiChg": -104
+    "oi": 7349,
+    "oiChg": -106
   },
   "options": {
-    "atmStrike": 1220,
-    "atmIv": 0.5093,
+    "atmStrike": 1230,
+    "atmIv": 0.4191,
     "ivEstimated": false,
     "ivRank": 100,
     "ivPercentile": 100,
@@ -4058,131 +4058,139 @@
       },
       {
         "t": "2026-12-31",
-        "v": 0.5093
+        "v": 0.4191
       }
     ],
     "rv20": 0.1611,
-    "expectedMove1sd": 149,
+    "expectedMove1sd": 123,
     "chain": [
       {
         "strike": 1220,
         "type": "CE",
-        "ltp": 59.43,
-        "iv": 0.5093044810295105,
-        "oi": 15,
-        "oiChg": 3
+        "ltp": 36.9,
+        "iv": 0.2807413561344147,
+        "oi": 21,
+        "oiChg": 9
       },
       {
         "strike": 1210,
         "type": "CE",
-        "ltp": 51.95,
-        "iv": 0.40190170669555664,
-        "oi": 33,
-        "oiChg": 5
+        "ltp": 44,
+        "iv": 0.2948624479770659,
+        "oi": 32,
+        "oiChg": 4
+      },
+      {
+        "strike": 1220,
+        "type": "PE",
+        "ltp": 35,
+        "iv": 0.3332759177684784,
+        "oi": 1,
+        "oiChg": null
       },
       {
         "strike": 1200,
         "type": "CE",
-        "ltp": 54.51,
-        "iv": 0.3773995623588562,
-        "oi": 901,
-        "oiChg": -84
+        "ltp": 50,
+        "iv": 0.29557756066322327,
+        "oi": 821,
+        "oiChg": -164
       },
       {
         "strike": 1200,
         "type": "PE",
-        "ltp": 32.89,
-        "iv": 0.36706260848045347,
-        "oi": 313,
-        "oiChg": 170
+        "ltp": 22.5,
+        "iv": 0.30013521218299866,
+        "oi": 287,
+        "oiChg": 144
       },
       {
         "strike": 1150,
         "type": "PE",
-        "ltp": 15.42,
-        "iv": 0.3672723748683929,
-        "oi": 505,
-        "oiChg": 70
+        "ltp": 9.36,
+        "iv": 0.31387133502960207,
+        "oi": 461,
+        "oiChg": 26
       },
       {
         "strike": 1160,
         "type": "PE",
-        "ltp": 19.04,
-        "iv": 0.3758370411396027,
-        "oi": 51,
-        "oiChg": 10
-      },
-      {
-        "strike": 1150,
-        "type": "CE",
-        "ltp": 85.72,
-        "iv": 0.36559781932830804,
-        "oi": 444,
-        "oiChg": -11
-      },
-      {
-        "strike": 1160,
-        "type": "CE",
-        "ltp": 88.78,
-        "iv": 0.4690531716346741,
-        "oi": 97,
-        "oiChg": -25
-      },
-      {
-        "strike": 1140,
-        "type": "CE",
-        "ltp": 92.76,
-        "iv": 0.3595527334213257,
-        "oi": 40,
+        "ltp": 11.31,
+        "iv": 0.311180127620697,
+        "oi": 43,
         "oiChg": 2
       },
       {
+        "strike": 1150,
+        "type": "CE",
+        "ltp": 86.18,
+        "iv": 0.29827234363555905,
+        "oi": 422,
+        "oiChg": -33
+      },
+      {
+        "strike": 1160,
+        "type": "CE",
+        "ltp": 74.6,
+        "iv": 0.25168036842346186,
+        "oi": 93,
+        "oiChg": -29
+      },
+      {
+        "strike": 1140,
+        "type": "CE",
+        "ltp": 95,
+        "iv": 0.3064293956756592,
+        "oi": 39,
+        "oiChg": 1
+      },
+      {
         "strike": 1140,
         "type": "PE",
-        "ltp": 13.71,
-        "iv": 0.37639125347137453,
-        "oi": 75,
-        "oiChg": -11
+        "ltp": 7.97,
+        "iv": 0.32052188301086426,
+        "oi": 74,
+        "oiChg": -12
       },
       {
         "strike": 1100,
         "type": "PE",
-        "ltp": 6.73,
-        "iv": 0.38220511960983283,
-        "oi": 778,
-        "oiChg": -65
+        "ltp": 4.27,
+        "iv": 0.3500107464790344,
+        "oi": 744,
+        "oiChg": -99
       },
       {
         "strike": 1110,
         "type": "PE",
-        "ltp": 5,
-        "iv": 0.3278637065887451,
-        "oi": 15,
-        "oiChg": -4
+        "ltp": 5.5,
+        "iv": 0.352191840171814,
+        "oi": 14,
+        "oiChg": -5
       },
       {
         "strike": 1080,
         "type": "PE",
-        "ltp": 3.91,
-        "iv": 0.37114232635498046,
-        "oi": 31,
-        "oiChg": 0
+        "ltp": 3.75,
+        "iv": 0.3810108814239501,
+        "oi": 27,
+        "oiChg": -4
       },
       {
         "strike": 1090,
         "type": "PE",
         "ltp": 6.43,
-        "iv": 0.4005143880844116,
+        "iv": 0.4155841960906982,
         "oi": 9,
         "oiChg": 0
       },
       {
         "strike": 1120,
         "type": "PE",
-        "ltp": 9.54,
-        "iv": 0.37651997375488283,
-        "oi": 33,
-        "oiChg": -1
+        "ltp": 8.26,
+        "iv": 0.37441515874862674,
+        "oi": 36,
+        "oiChg": 2
       },
       {
         "strike": 1130,
@@ -4195,10 +4203,10 @@
       {
         "strike": 1130,
         "type": "PE",
-        "ltp": 11.9,
-        "iv": 0.38179035425186153,
-        "oi": 24,
-        "oiChg": 4
+        "ltp": 6.5,
+        "iv": 0.3227911739349365,
+        "oi": 23,
+        "oiChg": 3
       },
       {
         "strike": 1120,
@@ -4211,112 +4219,120 @@
       {
         "strike": 1100,
         "type": "CE",
-        "ltp": 125.15,
-        "iv": 0.3445162973403931,
-        "oi": 111,
-        "oiChg": -18
+        "ltp": 127.4,
+        "iv": null,
+        "oi": 110,
+        "oiChg": -19
       },
       {
         "strike": 1170,
         "type": "PE",
-        "ltp": 25,
-        "iv": 0.40290048074722284,
-        "oi": 10,
-        "oiChg": 1
+        "ltp": 15.09,
+        "iv": 0.3247911057472229,
+        "oi": 12,
+        "oiChg": 3
       },
       {
         "strike": 1180,
         "type": "PE",
-        "ltp": 24.9,
-        "iv": 0.367838505744934,
-        "oi": 3,
-        "oiChg": 2
+        "ltp": 17.59,
+        "iv": 0.3199831647872925,
+        "oi": 6,
+        "oiChg": 5
       },
       {
         "strike": 1170,
         "type": "CE",
-        "ltp": 73.5,
-        "iv": 0.3839452271461486,
-        "oi": 37,
-        "oiChg": -1
+        "ltp": 66,
+        "iv": 0.24446726512908934,
+        "oi": 38,
+        "oiChg": 0
       },
       {
         "strike": 1180,
         "type": "CE",
-        "ltp": 66.26,
-        "iv": 0.37639363718032837,
-        "oi": 54,
-        "oiChg": -8
+        "ltp": 61,
+        "iv": 0.2730384006500244,
+        "oi": 47,
+        "oiChg": -15
       },
       {
         "strike": 1190,
         "type": "CE",
-        "ltp": 64.26,
-        "iv": 0.4135485086441039,
+        "ltp": 53.98,
+        "iv": 0.27247346162796016,
         "oi": 32,
         "oiChg": 4
       },
       {
         "strike": 1190,
         "type": "PE",
-        "ltp": 28.17,
-        "iv": 0.36253236961364754,
-        "oi": 6,
-        "oiChg": 3
+        "ltp": 20.65,
+        "iv": 0.317299108505249,
+        "oi": 7,
+        "oiChg": 4
       },
       {
         "strike": 1350,
         "type": "CE",
-        "ltp": 9.49,
-        "iv": 0.40442128705978386,
-        "oi": 63,
+        "ltp": 5.89,
+        "iv": 0.3335726895332336,
+        "oi": 146,
         "oiChg": null
       },
       {
         "strike": 1400,
         "type": "CE",
-        "ltp": 5.33,
-        "iv": 0.423479040145874,
-        "oi": 237,
-        "oiChg": 111
+        "ltp": 3.87,
+        "iv": 0.3780264778137207,
+        "oi": 424,
+        "oiChg": 298
+      },
+      {
+        "strike": 1450,
+        "type": "CE",
+        "ltp": 2.39,
+        "iv": 0.4093865528106688,
+        "oi": 20,
+        "oiChg": null
       },
       {
         "strike": 1280,
         "type": "CE",
-        "ltp": 27.49,
-        "iv": 0.43595775651931756,
-        "oi": 5,
+        "ltp": 16.9,
+        "iv": 0.31196317601203916,
+        "oi": 7,
         "oiChg": null
       },
       {
         "strike": 1290,
         "type": "CE",
-        "ltp": 20.14,
-        "iv": 0.39259332323074336,
-        "oi": 8,
+        "ltp": 18.74,
+        "iv": 0.3567185034751893,
+        "oi": 7,
         "oiChg": null
       },
       {
         "strike": 1270,
         "type": "CE",
-        "ltp": 26.36,
-        "iv": 0.3965049896240234,
-        "oi": 9,
-        "oiChg": 7
+        "ltp": 19.35,
+        "iv": 0.307368577003479,
+        "oi": 10,
+        "oiChg": 8
       },
       {
         "strike": 1300,
         "type": "CE",
-        "ltp": 16.9,
-        "iv": 0.3846770257949828,
-        "oi": 650,
-        "oiChg": 16
+        "ltp": 12.31,
+        "iv": 0.31495592260360716,
+        "oi": 817,
+        "oiChg": 183
       },
       {
         "strike": 1310,
         "type": "CE",
-        "ltp": 16,
-        "iv": 0.3989768958091736,
+        "ltp": 11.7,
+        "iv": 0.33117229461669917,
         "oi": 4,
         "oiChg": 2
       },
@@ -4324,63 +4340,63 @@
         "strike": 1350,
         "type": "PE",
         "ltp": 133.86,
-        "iv": 0.3204885110855102,
+        "iv": 0.418814121723175,
         "oi": 2,
         "oiChg": null
       },
       {
         "strike": 1400,
         "type": "PE",
-        "ltp": 178.4,
-        "iv": null,
-        "oi": 41,
-        "oiChg": 1
+        "ltp": 175.75,
+        "iv": 0.3752470731735229,
+        "oi": 43,
+        "oiChg": 3
       },
       {
         "strike": 1300,
         "type": "PE",
-        "ltp": 96.29,
-        "iv": 0.38298697614669797,
-        "oi": 312,
-        "oiChg": 0
+        "ltp": 86.07,
+        "iv": 0.33411855888366704,
+        "oi": 307,
+        "oiChg": -5
       },
       {
         "strike": 1050,
         "type": "PE",
-        "ltp": 2.97,
-        "iv": 0.40929597187042227,
-        "oi": 190,
-        "oiChg": -7
+        "ltp": 1.87,
+        "iv": 0.38393807601928703,
+        "oi": 212,
+        "oiChg": 15
       },
       {
         "strike": 1050,
         "type": "CE",
         "ltp": 184.87,
-        "iv": 0.6334981012344361,
+        "iv": 0.5179168214797975,
         "oi": 13,
         "oiChg": 1
       },
       {
         "strike": 1260,
         "type": "PE",
-        "ltp": 66,
-        "iv": 0.36714007902145385,
-        "oi": 2,
+        "ltp": 57.81,
+        "iv": 0.3356119525432587,
+        "oi": 5,
         "oiChg": null
       },
       {
         "strike": 1260,
         "type": "CE",
-        "ltp": 27.2,
-        "iv": 0.37391696357727056,
-        "oi": 28,
-        "oiChg": 26
+        "ltp": 21.81,
+        "iv": 0.29984559154510493,
+        "oi": 24,
+        "oiChg": 22
       },
       {
         "strike": 1240,
         "type": "PE",
         "ltp": 80,
-        "iv": 0.5956305007934571,
+        "iv": 0.6284637079238891,
         "oi": 2,
         "oiChg": null
       },
@@ -4388,64 +4404,64 @@
         "strike": 1230,
         "type": "CE",
         "ltp": 48.08,
-        "iv": 0.45159131169319155,
+        "iv": 0.41912162017822263,
         "oi": 1,
         "oiChg": null
       },
       {
         "strike": 1250,
         "type": "PE",
-        "ltp": 60.75,
-        "iv": 0.3773924112319946,
-        "oi": 164,
-        "oiChg": 46
+        "ltp": 47.51,
+        "iv": 0.3000887298583984,
+        "oi": 156,
+        "oiChg": 38
       },
       {
         "strike": 1250,
         "type": "CE",
-        "ltp": 31,
-        "iv": 0.37563085031509397,
-        "oi": 568,
-        "oiChg": 0
+        "ltp": 25.19,
+        "iv": 0.2972914474010466,
+        "oi": 657,
+        "oiChg": 89
       },
       {
         "strike": 1240,
         "type": "CE",
-        "ltp": 45.01,
-        "iv": 0.4626386108398437,
-        "oi": 6,
-        "oiChg": 5
+        "ltp": 28,
+        "iv": 0.28625606679916377,
+        "oi": 4,
+        "oiChg": 3
       },
       {
         "strike": 1000,
         "type": "CE",
         "ltp": 234.02,
-        "iv": 0.755815742492676,
+        "iv": 0.6158395853042602,
         "oi": 2,
         "oiChg": null
       },
       {
         "strike": 1000,
         "type": "PE",
-        "ltp": 1.3,
-        "iv": 0.44002198028564454,
-        "oi": 169,
-        "oiChg": -7
+        "ltp": 0.98,
+        "iv": 0.43087807273864753,
+        "oi": 163,
+        "oiChg": -13
       }
     ]
   },
   "basis": {
     "fairValue": 1150,
-    "basis": 70
+    "basis": 78
   },
   "gex": {
-    "netPct": 23,
+    "netPct": 34,
     "regime": "pinning",
     "pinStrike": 1200,
-    "maxPain": 1190,
+    "maxPain": 1200,
     "callWall": 1200,
     "putWall": 1100,
-    "coverage": 43
+    "coverage": 45
   },
   "curve": {
     "front": 5.52,
@@ -4466,7 +4482,7 @@
   "feed": {
     "upstox": "ok",
     "chainOk": true,
-    "lastLiveAt": "2026-12-31T03:51:24.827Z"
+    "lastLiveAt": "2026-12-31T04:01:04.403Z"
   },
   "expiries": [
     {
@@ -4474,150 +4490,158 @@
       "optionExpiry": "2027-01-21",
       "dte": 29,
       "optionDte": 21,
-      "fut": 1220,
+      "fut": 1228,
       "prevClose": 1144.05,
-      "oi": 7351,
-      "oiChg": -104,
-      "atmStrike": 1220,
-      "atmIv": 0.5093,
+      "oi": 7349,
+      "oiChg": -106,
+      "atmStrike": 1230,
+      "atmIv": 0.4191,
       "ivEstimated": false,
       "ivRank": 100,
       "ivPercentile": 100,
       "ivRankEstimated": false,
-      "expectedMove1sd": 149,
+      "expectedMove1sd": 123,
       "gex": {
-        "netPct": 23,
+        "netPct": 34,
         "regime": "pinning",
         "pinStrike": 1200,
-        "maxPain": 1190,
+        "maxPain": 1200,
         "callWall": 1200,
         "putWall": 1100,
-        "coverage": 43
+        "coverage": 45
       },
       "basis": {
         "fairValue": 1150,
-        "basis": 70
+        "basis": 78
       },
       "chain": [
         {
           "strike": 1220,
           "type": "CE",
-          "ltp": 59.43,
-          "iv": 0.5093044810295105,
-          "oi": 15,
-          "oiChg": 3
+          "ltp": 36.9,
+          "iv": 0.2807413561344147,
+          "oi": 21,
+          "oiChg": 9
         },
         {
           "strike": 1210,
           "type": "CE",
-          "ltp": 51.95,
-          "iv": 0.40190170669555664,
-          "oi": 33,
-          "oiChg": 5
+          "ltp": 44,
+          "iv": 0.2948624479770659,
+          "oi": 32,
+          "oiChg": 4
+        },
+        {
+          "strike": 1220,
+          "type": "PE",
+          "ltp": 35,
+          "iv": 0.3332759177684784,
+          "oi": 1,
+          "oiChg": null
         },
         {
           "strike": 1200,
           "type": "CE",
-          "ltp": 54.51,
-          "iv": 0.3773995623588562,
-          "oi": 901,
-          "oiChg": -84
+          "ltp": 50,
+          "iv": 0.29557756066322327,
+          "oi": 821,
+          "oiChg": -164
         },
         {
           "strike": 1200,
           "type": "PE",
-          "ltp": 32.89,
-          "iv": 0.36706260848045347,
-          "oi": 313,
-          "oiChg": 170
+          "ltp": 22.5,
+          "iv": 0.30013521218299866,
+          "oi": 287,
+          "oiChg": 144
         },
         {
           "strike": 1150,
           "type": "PE",
-          "ltp": 15.42,
-          "iv": 0.3672723748683929,
-          "oi": 505,
-          "oiChg": 70
+          "ltp": 9.36,
+          "iv": 0.31387133502960207,
+          "oi": 461,
+          "oiChg": 26
         },
         {
           "strike": 1160,
           "type": "PE",
-          "ltp": 19.04,
-          "iv": 0.3758370411396027,
-          "oi": 51,
-          "oiChg": 10
-        },
-        {
-          "strike": 1150,
-          "type": "CE",
-          "ltp": 85.72,
-          "iv": 0.36559781932830804,
-          "oi": 444,
-          "oiChg": -11
-        },
-        {
-          "strike": 1160,
-          "type": "CE",
-          "ltp": 88.78,
-          "iv": 0.4690531716346741,
-          "oi": 97,
-          "oiChg": -25
-        },
-        {
-          "strike": 1140,
-          "type": "CE",
-          "ltp": 92.76,
-          "iv": 0.3595527334213257,
-          "oi": 40,
+          "ltp": 11.31,
+          "iv": 0.311180127620697,
+          "oi": 43,
           "oiChg": 2
         },
         {
+          "strike": 1150,
+          "type": "CE",
+          "ltp": 86.18,
+          "iv": 0.29827234363555905,
+          "oi": 422,
+          "oiChg": -33
+        },
+        {
+          "strike": 1160,
+          "type": "CE",
+          "ltp": 74.6,
+          "iv": 0.25168036842346186,
+          "oi": 93,
+          "oiChg": -29
+        },
+        {
+          "strike": 1140,
+          "type": "CE",
+          "ltp": 95,
+          "iv": 0.3064293956756592,
+          "oi": 39,
+          "oiChg": 1
+        },
+        {
           "strike": 1140,
           "type": "PE",
-          "ltp": 13.71,
-          "iv": 0.37639125347137453,
-          "oi": 75,
-          "oiChg": -11
+          "ltp": 7.97,
+          "iv": 0.32052188301086426,
+          "oi": 74,
+          "oiChg": -12
         },
         {
           "strike": 1100,
           "type": "PE",
-          "ltp": 6.73,
-          "iv": 0.38220511960983283,
-          "oi": 778,
-          "oiChg": -65
+          "ltp": 4.27,
+          "iv": 0.3500107464790344,
+          "oi": 744,
+          "oiChg": -99
         },
         {
           "strike": 1110,
           "type": "PE",
-          "ltp": 5,
-          "iv": 0.3278637065887451,
-          "oi": 15,
-          "oiChg": -4
+          "ltp": 5.5,
+          "iv": 0.352191840171814,
+          "oi": 14,
+          "oiChg": -5
         },
         {
           "strike": 1080,
           "type": "PE",
-          "ltp": 3.91,
-          "iv": 0.37114232635498046,
-          "oi": 31,
-          "oiChg": 0
+          "ltp": 3.75,
+          "iv": 0.3810108814239501,
+          "oi": 27,
+          "oiChg": -4
         },
         {
           "strike": 1090,
           "type": "PE",
           "ltp": 6.43,
-          "iv": 0.4005143880844116,
+          "iv": 0.4155841960906982,
           "oi": 9,
           "oiChg": 0
         },
         {
           "strike": 1120,
           "type": "PE",
-          "ltp": 9.54,
-          "iv": 0.37651997375488283,
-          "oi": 33,
-          "oiChg": -1
+          "ltp": 8.26,
+          "iv": 0.37441515874862674,
+          "oi": 36,
+          "oiChg": 2
         },
         {
           "strike": 1130,
@@ -4630,10 +4654,10 @@
         {
           "strike": 1130,
           "type": "PE",
-          "ltp": 11.9,
-          "iv": 0.38179035425186153,
-          "oi": 24,
-          "oiChg": 4
+          "ltp": 6.5,
+          "iv": 0.3227911739349365,
+          "oi": 23,
+          "oiChg": 3
         },
         {
           "strike": 1120,
@@ -4646,112 +4670,120 @@
         {
           "strike": 1100,
           "type": "CE",
-          "ltp": 125.15,
-          "iv": 0.3445162973403931,
-          "oi": 111,
-          "oiChg": -18
+          "ltp": 127.4,
+          "iv": null,
+          "oi": 110,
+          "oiChg": -19
         },
         {
           "strike": 1170,
           "type": "PE",
-          "ltp": 25,
-          "iv": 0.40290048074722284,
-          "oi": 10,
-          "oiChg": 1
+          "ltp": 15.09,
+          "iv": 0.3247911057472229,
+          "oi": 12,
+          "oiChg": 3
         },
         {
           "strike": 1180,
           "type": "PE",
-          "ltp": 24.9,
-          "iv": 0.367838505744934,
-          "oi": 3,
-          "oiChg": 2
+          "ltp": 17.59,
+          "iv": 0.3199831647872925,
+          "oi": 6,
+          "oiChg": 5
         },
         {
           "strike": 1170,
           "type": "CE",
-          "ltp": 73.5,
-          "iv": 0.3839452271461486,
-          "oi": 37,
-          "oiChg": -1
+          "ltp": 66,
+          "iv": 0.24446726512908934,
+          "oi": 38,
+          "oiChg": 0
         },
         {
           "strike": 1180,
           "type": "CE",
-          "ltp": 66.26,
-          "iv": 0.37639363718032837,
-          "oi": 54,
-          "oiChg": -8
+          "ltp": 61,
+          "iv": 0.2730384006500244,
+          "oi": 47,
+          "oiChg": -15
         },
         {
           "strike": 1190,
           "type": "CE",
-          "ltp": 64.26,
-          "iv": 0.4135485086441039,
+          "ltp": 53.98,
+          "iv": 0.27247346162796016,
           "oi": 32,
           "oiChg": 4
         },
         {
           "strike": 1190,
           "type": "PE",
-          "ltp": 28.17,
-          "iv": 0.36253236961364754,
-          "oi": 6,
-          "oiChg": 3
+          "ltp": 20.65,
+          "iv": 0.317299108505249,
+          "oi": 7,
+          "oiChg": 4
         },
         {
           "strike": 1350,
           "type": "CE",
-          "ltp": 9.49,
-          "iv": 0.40442128705978386,
-          "oi": 63,
+          "ltp": 5.89,
+          "iv": 0.3335726895332336,
+          "oi": 146,
           "oiChg": null
         },
         {
           "strike": 1400,
           "type": "CE",
-          "ltp": 5.33,
-          "iv": 0.423479040145874,
-          "oi": 237,
-          "oiChg": 111
+          "ltp": 3.87,
+          "iv": 0.3780264778137207,
+          "oi": 424,
+          "oiChg": 298
+        },
+        {
+          "strike": 1450,
+          "type": "CE",
+          "ltp": 2.39,
+          "iv": 0.4093865528106688,
+          "oi": 20,
+          "oiChg": null
         },
         {
           "strike": 1280,
           "type": "CE",
-          "ltp": 27.49,
-          "iv": 0.43595775651931756,
-          "oi": 5,
+          "ltp": 16.9,
+          "iv": 0.31196317601203916,
+          "oi": 7,
           "oiChg": null
         },
         {
           "strike": 1290,
           "type": "CE",
-          "ltp": 20.14,
-          "iv": 0.39259332323074336,
-          "oi": 8,
+          "ltp": 18.74,
+          "iv": 0.3567185034751893,
+          "oi": 7,
           "oiChg": null
         },
         {
           "strike": 1270,
           "type": "CE",
-          "ltp": 26.36,
-          "iv": 0.3965049896240234,
-          "oi": 9,
-          "oiChg": 7
+          "ltp": 19.35,
+          "iv": 0.307368577003479,
+          "oi": 10,
+          "oiChg": 8
         },
         {
           "strike": 1300,
           "type": "CE",
-          "ltp": 16.9,
-          "iv": 0.3846770257949828,
-          "oi": 650,
-          "oiChg": 16
+          "ltp": 12.31,
+          "iv": 0.31495592260360716,
+          "oi": 817,
+          "oiChg": 183
         },
         {
           "strike": 1310,
           "type": "CE",
-          "ltp": 16,
-          "iv": 0.3989768958091736,
+          "ltp": 11.7,
+          "iv": 0.33117229461669917,
           "oi": 4,
           "oiChg": 2
         },
@@ -4759,63 +4791,63 @@
           "strike": 1350,
           "type": "PE",
           "ltp": 133.86,
-          "iv": 0.3204885110855102,
+          "iv": 0.418814121723175,
           "oi": 2,
           "oiChg": null
         },
         {
           "strike": 1400,
           "type": "PE",
-          "ltp": 178.4,
-          "iv": null,
-          "oi": 41,
-          "oiChg": 1
+          "ltp": 175.75,
+          "iv": 0.3752470731735229,
+          "oi": 43,
+          "oiChg": 3
         },
         {
           "strike": 1300,
           "type": "PE",
-          "ltp": 96.29,
-          "iv": 0.38298697614669797,
-          "oi": 312,
-          "oiChg": 0
+          "ltp": 86.07,
+          "iv": 0.33411855888366704,
+          "oi": 307,
+          "oiChg": -5
         },
         {
           "strike": 1050,
           "type": "PE",
-          "ltp": 2.97,
-          "iv": 0.40929597187042227,
-          "oi": 190,
-          "oiChg": -7
+          "ltp": 1.87,
+          "iv": 0.38393807601928703,
+          "oi": 212,
+          "oiChg": 15
         },
         {
           "strike": 1050,
           "type": "CE",
           "ltp": 184.87,
-          "iv": 0.6334981012344361,
+          "iv": 0.5179168214797975,
           "oi": 13,
           "oiChg": 1
         },
         {
           "strike": 1260,
           "type": "PE",
-          "ltp": 66,
-          "iv": 0.36714007902145385,
-          "oi": 2,
+          "ltp": 57.81,
+          "iv": 0.3356119525432587,
+          "oi": 5,
           "oiChg": null
         },
         {
           "strike": 1260,
           "type": "CE",
-          "ltp": 27.2,
-          "iv": 0.37391696357727056,
-          "oi": 28,
-          "oiChg": 26
+          "ltp": 21.81,
+          "iv": 0.29984559154510493,
+          "oi": 24,
+          "oiChg": 22
         },
         {
           "strike": 1240,
           "type": "PE",
           "ltp": 80,
-          "iv": 0.5956305007934571,
+          "iv": 0.6284637079238891,
           "oi": 2,
           "oiChg": null
         },
@@ -4823,49 +4855,49 @@
           "strike": 1230,
           "type": "CE",
           "ltp": 48.08,
-          "iv": 0.45159131169319155,
+          "iv": 0.41912162017822263,
           "oi": 1,
           "oiChg": null
         },
         {
           "strike": 1250,
           "type": "PE",
-          "ltp": 60.75,
-          "iv": 0.3773924112319946,
-          "oi": 164,
-          "oiChg": 46
+          "ltp": 47.51,
+          "iv": 0.3000887298583984,
+          "oi": 156,
+          "oiChg": 38
         },
         {
           "strike": 1250,
           "type": "CE",
-          "ltp": 31,
-          "iv": 0.37563085031509397,
-          "oi": 568,
-          "oiChg": 0
+          "ltp": 25.19,
+          "iv": 0.2972914474010466,
+          "oi": 657,
+          "oiChg": 89
         },
         {
           "strike": 1240,
           "type": "CE",
-          "ltp": 45.01,
-          "iv": 0.4626386108398437,
-          "oi": 6,
-          "oiChg": 5
+          "ltp": 28,
+          "iv": 0.28625606679916377,
+          "oi": 4,
+          "oiChg": 3
         },
         {
           "strike": 1000,
           "type": "CE",
           "ltp": 234.02,
-          "iv": 0.755815742492676,
+          "iv": 0.6158395853042602,
           "oi": 2,
           "oiChg": null
         },
         {
           "strike": 1000,
           "type": "PE",
-          "ltp": 1.3,
-          "iv": 0.44002198028564454,
-          "oi": 169,
-          "oiChg": -7
+          "ltp": 0.98,
+          "iv": 0.43087807273864753,
+          "oi": 163,
+          "oiChg": -13
         }
       ]
     }
@@ -5305,16 +5337,6 @@
       "impact": "up"
     },
     {
-      "title": "Copper to Cap Turbulent Year With First Annual Drop Since 2022",
-      "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTEl5VkFaYnhrNjZPRkxOckxlQU9qUVVjTTlPcmo3dmJfbTJlSUFvNGZVNC0tVWlRTUJXSVpyLTN1aWxDMkNsTzEydmRXODVFNEhqb0dsa29VLVAzeVB4dzJEZ2lGQXBiV3dwLTc4NnBibjdEdjNZaHdHT1JMZkRuVjMxazNqM1R0X0hhWGZiYnFKWVFxTEhDdUIxYVJhd3lIbGxVVFVYMVNSU1lXMEhsaWJyTQ?oc=5",
-      "source": "Bloomberg.com",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-31T00:58:00.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiswFBVV95cUxQTEl5VkFaYnhrNjZPRkxOckxlQU9qUVVjTTlPcmo3dmJfbTJlSUFvNGZVNC0tVWlRTUJXSVpyLTN1aWxDMkNsTzEydmRXODVFNEhqb0dsa29VLVAzeVB4dzJEZ2lGQXBiV3dwLTc4Nn",
-      "impact": "twoway"
-    },
-    {
       "title": "Gold price will reach $4,500/oz, copper will hit $14,500/t as structural demand for bullion and electricity increases in 2027 – Deutsche Bank",
       "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEtyeVZiMUFPdmE2Y0tveHhZNzdETDkxXzRya3pJejhTWDJibUtTX3ExVXI5S1lydUUwZnFIdDVtLTdGMk1ydU1TWEpWUTdKWFBGYjlVUG5MSmV0N0dtSkxUaXVtY0JyaWZ2ZFFwaWpPNDRHVlN3TjZwNXNHdDBDcVZvQWVvNWNydFNQSnM1Sjh6Y095Wmx6Nlo5aFoyOHZMM1JjQ1FCYlprYmFpUkJqdWJHc2s4dw?oc=5",
       "source": "Kitco",
@@ -5325,6 +5347,16 @@
       "impact": "up"
     },
     {
+      "title": "Codelco’s Latest Output Drop Puts Reduced Copper Target in Doubt",
+      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOSG1EVXkzMWFJYVVLbWdpbF94bnN3WXFpWTlxQXI0b2oyc1RNOUthd25TMEVSaEdtemh2QzYwUC1paGlkSy14YTBpb3RhMzZGcTlBMGRkN0h4OHZCTGt0T0ZtNnpOSDh3elBwaVdBZ0JxUV9Ja0F6REpjOXFMOVNib0plT2trbFJfcXpxRXZCRV9vaVdoYnVMQjhNWDRaVTV0WF9RRkZWZ0xCMTdNMUJQWmEzTnZXZw?oc=5",
+      "source": "Bloomberg.com",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-30T15:04:01.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxOSG1EVXkzMWFJYVVLbWdpbF94bnN3WXFpWTlxQXI0b2oyc1RNOUthd25TMEVSaEdtemh2QzYwUC1paGlkSy14YTBpb3RhMzZGcTlBMGRkN0h4OHZCTGt0T0ZtNnpOSDh3elBwaVdBZ0",
+      "impact": "twoway"
+    },
+    {
       "title": "Gold vs Silver vs Copper price prediction 2027: Which metal's rate may outperform others on MCX? Experts forecast",
       "url": "https://news.google.com/rss/articles/CBMihAJBVV95cUxQdkplUzVXQV9xSHNzSHNWa3JoQzNLOXRmMm0zS1lMT3lMckdYOFFqM0I5bUk5emNOaVRDYVNscmRucUFqR1hBNHktSXQxWUNxNVZhQWtucl84VmJJNGJ0bEVJQ0RsUmJ0M0Q0WkhTVmN2VDFtYXNhTWZBUGhjcDRZaGRocGQwcEEzLTFjUWhmZ1VyYWZIcE5NVllEZXU2T1hDbDJBQ1h2TlEzeTNBRjh3NWE3OE1iZnFxeVFZRjg4NXlXRDc1T3NlclIyaTNjdG1ZWFF0Zmd2NHRBUmhZVlBKWElkNFJpdUhqMnF4ZF9ORVREWUZJaDhCWmRHQ2lDTkROS0plLdIBigJBVV95cUxNSWU2a2VkN3hIWm96RnlvZjhBRXhHLXp5QkxTY3ZNYTJ6R2Q0VDAwNVpza0c3OGh0RTZsb3kwWGZUT014eS1DeFFwcEJlNi1HUmEyYVRJN3l1SGdpVmgyVlVhTmJEX2FJUjNPd1EzUi10U1pDTWw1ZGF6OW16Z1hXcEZ1UmU3MEJaYnYwWGFjeHZRSm1mTEhDdWxXeXJZb0xqVjB1QW1DWWJsc1BZcEhNNGo1VnFEcnh1cmZURFhhMHg0NEptWGpvQlNJSU5MU3lOeEZQNG5EWDhveWRsMHFhVzRKQnBYVTd3eVVjQU1zSHBXN0tya3dYcmJTWHhSMlVrbjI1N016c3NwQQ?oc=5",
       "source": "Livemint",
@@ -5332,16 +5364,6 @@
       "indirect": false,
       "publishedAt": "2026-12-30T06:33:13.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMihAJBVV95cUxQdkplUzVXQV9xSHNzSHNWa3JoQzNLOXRmMm0zS1lMT3lMckdYOFFqM0I5bUk5emNOaVRDYVNscmRucUFqR1hBNHktSXQxWUNxNVZhQWtucl84VmJJNGJ0bEVJQ0RsUmJ0M0Q0WkhTVm",
-      "impact": "twoway"
-    },
-    {
-      "title": "India’s copper rush to drive smelter expansion plans",
-      "url": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVGpTTkx2YWJySFhBWjVZOGQydWJVMk9kVEFNXzVackJwRFFjNk5pQVBCUmNhcGFKY2pISm5sZjR0cXZScFNpWUpxdXJ6bU5MdmdxTlh5UUZESU14Nm1CNFlyVmM1QjZfQWRuTDlLTkZfV2JGd2hVT01UQ0pUMjFRU0VaTy1zbmhjcUd2YnBYaG9sNEdTVDZrYWd2UUtENWpodDhWakJzLWVsQy1FTzhpN3RIdzVGRVpGclB4cy1od0ZMM1NJWGpOUGdkajJPcHBDQzFidFRVb2VGYW_SAeABQVVfeXFMUHBQZmlrWHg4NzN2UmliT0gyb0NzRDVsOG1zSUZocmw5WmQ2MTg2U3BoRGJoVFRPa2ZRZnctQjJDMVh4UGUtMG82S0syQjVuV3pRSHBtcEE1VUh2UDRXdkJla2pKQ29vNkxsTUFydm5Yb1NKbVdlbHhFOG5PMkQxZy1BTTQ2WUlDMUI0VFFERncyR3pWWHJRVnBzOUQxaDhiRjllU3Z4c3l3bTk4VjloRzNJUXBrV01ZcmlnVl9LdVhTTF9CSHRLQ2VRdUlEN29aNEt3b09YWlkzcFRIZXZZVkc?oc=5",
-      "source": "The Economic Times",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-30T04:46:29.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi2wFBVV95cUxQVGpTTkx2YWJySFhBWjVZOGQydWJVMk9kVEFNXzVackJwRFFjNk5pQVBCUmNhcGFKY2pISm5sZjR0cXZScFNpWUpxdXJ6bU5MdmdxTlh5UUZESU14Nm1CNFlyVmM1QjZfQWRuTDlLTk",
       "impact": "twoway"
     },
     {
@@ -5355,16 +5377,6 @@
       "impact": "twoway"
     },
     {
-      "title": "Copper Declines On Profit Booking Despite Supply Concerns From Extended Chilean Mine Shutdown",
-      "url": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOUWg1NkEtR3F1ZVFTc0xVWlJGb0pXLWNLY2ZlbjdPYm9LWXA5SkpwVjVoMUcwTjcxSzdOR0VCenFqMGhrc3VyVWMzYVVPX0g3WkpBZEc4SklEdzhOOVlza0Y5YnNDVEhTSTZRWWtyNHFZcng1YVdhblZPaGE1d0stak4wbDA1NHBwZjd4QVYtZkdOLXQwOGE3WlktcFlGSXo5TWQzd2ZTMjhlM2RrYzVINEhCMWZpVUg4M1I4clZoaGM2UlFfUkc4Z3BzX2RKc3BLVTVqaXBvWEpfTkVzYjlLME9R?oc=5",
-      "source": "Investing.com India",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T04:42:59.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMi4gFBVV95cUxOUWg1NkEtR3F1ZVFTc0xVWlJGb0pXLWNLY2ZlbjdPYm9LWXA5SkpwVjVoMUcwTjcxSzdOR0VCenFqMGhrc3VyVWMzYVVPX0g3WkpBZEc4SklEdzhOOVlza0Y5YnNDVEhTSTZRWWtyNH",
-      "impact": "down"
-    },
-    {
       "title": "Gold, silver, copper, aluminium, precious metals hit multi-year lows. What’s in store for 2027?",
       "url": "https://news.google.com/rss/articles/CBMi-wFBVV95cUxOd1cxRVoxN2RvMjlYSm5hQ3hhOWxmVm1DUFpjZjkxOHhSS2RsZGkxTEJ6V2hOWlVIczBHejN6eVU5Vk90dkJySHpaakxLY1g1TngxYk50VTlQNWdIOVJFbFB2aktZYUEwN0FHZ3lKZ1p0VWs4aUV2VDd6Q0RWNWNoRUdLbHRoRTk3Y2VSNmcySGlrMzZ5aUtubG0tVDJya2Z3c05nR2wwNUtHOW44eGlva0g1ZE9rNkJYUUg1NDVfU2k2RVJkUmFQY2ZQMFZoMTQzZDhPWERsQ1FneFN1TS04bzVtanBDeFoxZF9UM0laZ3VNUWVmOVVMQk55VdIBgAJBVV95cUxNSXBQU3RGSUpacmZ4bXRySDI4dnUySjU0dnRUdUdwRVM0OVFSQVdNS3UwaEI0LW1ITWl2SkNoRi1fbURtMDJNdW1vNG5UR1Rmc1dhUjZrN1QtQkxsUEV1Y1ZnZm9pUXN6VXo3bUJXSFgzNEstbThqd1AxR01XdmxOWWd2NjNRd29hbkkwQmFaWVNYemtOMzNvRTJad1B0WTNHQXBqXzlaWG1meVNiR0ZNSGZveUU5cTVQUENlOU5PR1ZjS3FMbHRWQ3ZUTE16M0prOGFvOWxwb05saWN2QTY5T18teUFBdHY2MDJKWWpLZm9pcm5aYjlNNnlSZVFzR0tV?oc=5",
       "source": "The Economic Times",
@@ -5375,56 +5387,6 @@
       "impact": "twoway"
     },
     {
-      "title": "Copper Price Likely To Rise As A Fresh Outage Trims Supply",
-      "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxOYnpaZEZmOXJaZ3ZhTmMxejhkUjRGcmxlOC0telNSbVBOUUJmTkphdmhCa25hQnNpOFFLOFI2Uk1CcHNrSWNhQWtPSmdVdGQ3NUhSZkFuMTdFeW1vZFhuckRuWjYzZTBpeVhjTURwNFNKMEp5aF8wM1VQVDZfOXJOQzRMX3VyOUtzSG1OTlVFZDRrUUQ0bGJvX1JZdzI0YS1JUFBRTktxOFNGcl9oSkZMdWtn?oc=5",
-      "source": "Forbes",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-29T01:30:07.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMisgFBVV95cUxOYnpaZEZmOXJaZ3ZhTmMxejhkUjRGcmxlOC0telNSbVBOUUJmTkphdmhCa25hQnNpOFFLOFI2Uk1CcHNrSWNhQWtPSmdVdGQ3NUhSZkFuMTdFeW1vZFhuckRuWjYzZTBpeVhjTURwNF",
-      "impact": "twoway"
-    },
-    {
-      "title": "Toxic Water in Chile Lays Bare Copper Mining’s Ecological Threat",
-      "url": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPZjNlQUVhMkxmSmVDYnJvMzVkVjdUck9id09Nc1dTbGtQdTFnNGN3NFVTV1FwdUdiUThubERPVDFOdk5GcVk1dWxDbmF3cTVhVzN4RnpUdlk3aU9ZbkhKMTk0dnJhTFF3ZGhoZUJRdW5DTEljQ295QjdweDAtV25VS2c1QUN3SGtUYW0tUlkwMklKUUctMGs5NUVPQ0VrY3VVTFNGNzhKYnJvMGtTMGZXWUdZdUk0QQ?oc=5",
-      "source": "Bloomberg.com",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-28T21:01:02.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitgFBVV95cUxPZjNlQUVhMkxmSmVDYnJvMzVkVjdUck9id09Nc1dTbGtQdTFnNGN3NFVTV1FwdUdiUThubERPVDFOdk5GcVk1dWxDbmF3cTVhVzN4RnpUdlk3aU9ZbkhKMTk0dnJhTFF3ZGhoZUJRdW",
-      "impact": "twoway"
-    },
-    {
-      "title": "US Miner Virtus Gets $475 Million Loan for Congo Copper Projects",
-      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQTGZUaFJWODJmWk04eGtQMUNNSXVqbWJpcW44Y0oxa0o0cWd4djJrMFRta0hENVl1bzNuZjBLZE9IUGJjakNZUnhCS2h3NnRqV0FWTTZma2RXdVA2bXgxTGVQNUtiUUpuTFNrOGl4RkMxZDd6LTBkU0o3WWVhZldXeEdzb0pxQjQ3Q0FDZ1BnX04wc0hNUmZhcGRPVGFaLUp1RHVmN21GeUFNeVBvbDhTenBqV1I?oc=5",
-      "source": "Bloomberg.com",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-28T17:22:12.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxQTGZUaFJWODJmWk04eGtQMUNNSXVqbWJpcW44Y0oxa0o0cWd4djJrMFRta0hENVl1bzNuZjBLZE9IUGJjakNZUnhCS2h3NnRqV0FWTTZma2RXdVA2bXgxTGVQNUtiUUpuTFNrOGl4Rk",
-      "impact": "twoway"
-    },
-    {
-      "title": "US-based Virtus secures $475 million financing for Congo copper, cobalt mines",
-      "url": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQY24xdjMxeDBvaDBFMmV3WGw5NkM0QklmM3JvbUZ4Z0FmXzR1UHNxTHJCNWUwUVlON0kxcHlkbHcxODdSelBhem5sYXRVLTZ0M19BT0RWY09jWjdfSHk5Qkw5RF93RzRCdzJLcXhaWU9nQUF2YjRBOUsyU2J5T3B2ZWhWLU04aklaOU1wbXZld1lOR0t1SUNpczVWOWRTdlJlYjB4cHU2SGFpaVVMQ015aTV6M3RpMVdobnJ3Uw?oc=5",
-      "source": "Reuters",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-28T16:48:25.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMivAFBVV95cUxQY24xdjMxeDBvaDBFMmV3WGw5NkM0QklmM3JvbUZ4Z0FmXzR1UHNxTHJCNWUwUVlON0kxcHlkbHcxODdSelBhem5sYXRVLTZ0M19BT0RWY09jWjdfSHk5Qkw5RF93RzRCdzJLcXhaWU",
-      "impact": "twoway"
-    },
-    {
-      "title": "Copper Gains As Anglo American Extends Suspension At Major Chilean Mine By Kedia Advisory",
-      "url": "https://news.google.com/rss/articles/CBMixAFBVV95cUxOVlFaV2VCQ3VKLVFLRGpxaFpKcnZRdkhWN1JuWWpBNElSRTRDLTdMQXBNT2NjcEtCTVFLaUoxRXYwZENoaUlqWEVaamhxSktFbXY5R040NGEwUXNTSkNRb0Y2NkJheEU3UTNpc1VHS0dLbl9PbFlIZnZ0V2laclNHOXNNT2VvaEN3XzR1Mi1BaTgySGd5cG9UbFJaMmQzQ3gwV2tyNlZVX1VlR3hnbEs4MXdpYkM5WFBGYmRIT3BucWFSR0J0?oc=5",
-      "source": "Investing.com India",
-      "trusted": true,
-      "indirect": false,
-      "publishedAt": "2026-12-28T05:12:11.000Z",
-      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMixAFBVV95cUxOVlFaV2VCQ3VKLVFLRGpxaFpKcnZRdkhWN1JuWWpBNElSRTRDLTdMQXBNT2NjcEtCTVFLaUoxRXYwZENoaUlqWEVaamhxSktFbXY5R040NGEwUXNTSkNRb0Y2NkJheEU3UTNpc1VHS0",
-      "impact": "twoway"
-    },
-    {
       "title": "Gold vs copper in 2027: How should investors navigate commodities as US interest rates threaten precious metal prices?",
       "url": "https://news.google.com/rss/articles/CBMikgJBVV95cUxQOFdoM194dXhkOU5pNjlQcFhkanVrdW1DaGx4Z2xYT3F3ZGJhLTl0eEJ5UzZURV8tVjZuT2M5NVM3TkJIV0lDTThIbk1xbG03LUVVYk9KdFhBVVQteFNJWVhOaUlwcktPVURveDZUX2lRWWx1NFl5MTBfVUlVNldGV285dC1iNkgxbzB5Nmp1aXN4TTFtdm82SkplRUcwWGVUXzJNMzRjTHhkcGJNUGpmYVZLZE1tdW4tWV9YcHlZVU9sX0dNczdEZEZqWGpxZVIwY1JHWEZ1TVNObzVQVl9MV1FFU2VFUXgtMEdsR0FnWjI1RTM1RmpJZzdOalkza0s3dTVYSGJqSUJLOFpYQWdINVFR0gGXAkFVX3lxTE1EcWVuNzhqNWROb2tPMVl6Y0JtaVZjNzZvVWp6TURmOXBYY3BJazhYNFlUbW1LWmNveVgzVk1RVktYZzBFM1VsWkFqOGo3OWVneks5cFRIQzVxdGZVR3RFbXdLdk03ZTZTWF9xdnRpRng0SVU0cGdTTm1EOWtQdFFfQ0Nvd050dWxwVFJOSVFTc1hjUU0yTGxDMFlKYUo4anpTaVc5eXRHLVdsMGJaNDZvTTJuWFBPaERtNW9lRWE0Y1NVeW9jbTN2dlZHdHJ5S0ZCR29sWHNUUy1ZLWE5UkxIZ3NFWmZRV3V4MWNDM09icksxNmlIOHRYN1p1MS1rMlhzeGUzbnFRWGtOMl93UFV5UEdUejI0QQ?oc=5",
       "source": "Livemint",
@@ -5432,6 +5394,76 @@
       "indirect": false,
       "publishedAt": "2026-12-27T15:57:34.000Z",
       "snippet": "<a href=\"https://news.google.com/rss/articles/CBMikgJBVV95cUxQOFdoM194dXhkOU5pNjlQcFhkanVrdW1DaGx4Z2xYT3F3ZGJhLTl0eEJ5UzZURV8tVjZuT2M5NVM3TkJIV0lDTThIbk1xbG03LUVVYk9KdFhBVVQteFNJWVhOaUlwcktPVURveDZUX2",
+      "impact": "twoway"
+    },
+    {
+      "title": "Anglo American extends Los Bronces copper mine suspension for at least 15 days",
+      "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNRlBqY0VWeVB2R05mbUxNX1IzQTRITHlKenZwOEo5eGlYUGxlU1h5bFIwYTB1SWtva0FYdzFwQkw3cHV1Wm1HVEkzY0ZmdGhlUVA0bjN3N1VBcjE2MDlWenMwWUJ1a2QxY1J5Y25DWWlRYmNFRkViTkIwVTFULWRaNmlfSkpPUXFlRU1wclpxVHJNNDZjbHVBSlZfQVFxa0FQQkxiSTJ6dlhQVDJCQTg2TU5ZVG0tNjE4ZDFzbDNR?oc=5",
+      "source": "Reuters",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-24T08:00:57.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMivgFBVV95cUxNRlBqY0VWeVB2R05mbUxNX1IzQTRITHlKenZwOEo5eGlYUGxlU1h5bFIwYTB1SWtva0FYdzFwQkw3cHV1Wm1HVEkzY0ZmdGhlUVA0bjN3N1VBcjE2MDlWenMwWUJ1a2QxY1J5Y25DWW",
+      "impact": "twoway"
+    },
+    {
+      "title": "COMMENTARY: Critical minerals are still China's trump card with Trump",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTS1ENWRpWm1fUHlfQkZNaHV5UHZZWkxEdnJHY1pieTJOZko4dWRkQVJFVVNZZTlYX0wwSUpVRk1ZSlV4b3lIWHV3TTY1aFMyUkxaQl9vSEVkRkRGZFZqSkl1X3l2WUl1T2tfZUJNb2JhSFRNR21xNXhZZlY5TFo2dHlFaE5aemE1WlhRQkxDclNTXzhPNVExS0JRNk9VWmVwclU1OXc5NTVtbjRTX2hQOGNzN1lyQmlVQy05ckt3VUlhMlE?oc=5",
+      "source": "Reuters",
+      "trusted": true,
+      "indirect": true,
+      "publishedAt": "2026-12-21T08:00:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxNTS1ENWRpWm1fUHlfQkZNaHV5UHZZWkxEdnJHY1pieTJOZko4dWRkQVJFVVNZZTlYX0wwSUpVRk1ZSlV4b3lIWHV3TTY1aFMyUkxaQl9vSEVkRkRGZFZqSkl1X3l2WUl1T2tfZUJNb2",
+      "impact": "twoway"
+    },
+    {
+      "title": "Copper price slump – TACO the key reason?",
+      "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQMHd1bWg3UlB5dFpwbTd2VDdPS01VdkVMc2l1NW10dVlpb0lkNWhzcWJrMFVGMFZlbVA0OE81RzdFLW1XS1V0dUdRblNpRi1UcFA2SFJHVnFlMTRBanVYYU5GbDFCTUFQeTlMY1R5dVJqcUxwMllUSDJreWI4SEdPTlJ4WmhESHlhUm93N19JNDNzdU0taF9wdkRQU2xRbXJDMWhnSVo4NDJhNlFfek42MzhqTEY?oc=5",
+      "source": "Moneycontrol.com",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-18T21:45:23.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMitAFBVV95cUxQMHd1bWg3UlB5dFpwbTd2VDdPS01VdkVMc2l1NW10dVlpb0lkNWhzcWJrMFVGMFZlbVA0OE81RzdFLW1XS1V0dUdRblNpRi1UcFA2SFJHVnFlMTRBanVYYU5GbDFCTUFQeTlMY1R5dV",
+      "impact": "down"
+    },
+    {
+      "title": "Copper price forecast for 2027: Can the metals market's fading AI trade rally?",
+      "url": "https://news.google.com/rss/articles/CBMiakFVX3lxTE54amNMa0poY1ZabTBKcnkxQVlFOUJkdzhPdFdRMHNZVlp5bUE1SjhpSGZONzYyUjN1QkxGcWJzYWdSWXh5X2dwS2owYWVyV2ZlNmFRQUpud1JZQjN5MURxS241aVRrbXY3X1HSAW9BVV95cUxPc21vOGVDMXdDSDNoVnlhSGpIZk1jRWZOajAwV0tiZUlsS05yZVpCZHNoREVQSnc5bDZOclJOTWJqU1VqZXZyeG40dEhrcjUzdThUVFhuM3dIaDJBY1hhZGp2d253Zk5EVlJtQ0t1Yk0?oc=5",
+      "source": "CNBC",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-18T08:00:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTE54amNMa0poY1ZabTBKcnkxQVlFOUJkdzhPdFdRMHNZVlp5bUE1SjhpSGZONzYyUjN1QkxGcWJzYWdSWXh5X2dwS2owYWVyV2ZlNmFRQUpud1JZQjN5MURxS241aVRrbXY3X1HSAW9BVV",
+      "impact": "up"
+    },
+    {
+      "title": "India weighs copper producers' requests for import tariffs, source and documents say",
+      "url": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOSUM1UWh3bWtoenNOXy1WdFY5eGZkOG05MHpSdGdKRG1LbjdpUnFXMTh4S1Y5Rm5HcDRNNnAzTzAyQTJhc1kzNGxxbE9NcHpoYlpNWmozMmw4dXpuUEo1RDdwV2lnQ0tpUmprWXNKandDcmRld0Z0NUZ3amppSm83MmFUbmhfMkF0SFh5N0ZkTndWZU51N0d0aTRZaURnVDMwLVVZWVVjTS1WczhjVnJUYjFVekJVZzh5WWcyQTJnMA?oc=5",
+      "source": "Reuters",
+      "trusted": true,
+      "indirect": false,
+      "publishedAt": "2026-12-15T08:00:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMivwFBVV95cUxOSUM1UWh3bWtoenNOXy1WdFY5eGZkOG05MHpSdGdKRG1LbjdpUnFXMTh4S1Y5Rm5HcDRNNnAzTzAyQTJhc1kzNGxxbE9NcHpoYlpNWmozMmw4dXpuUEo1RDdwV2lnQ0tpUmprWXNKan",
+      "impact": "up"
+    },
+    {
+      "title": "Copper jumps 16% after US imposes tariffs",
+      "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE12Q282alBJeHNnYndkaDYtd1h6VFNaY2FQT3hkRFZoZU1peGtHOHNWdnp3eUxyTWxHQUU4?oc=5",
+      "source": "Howl.Link",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-31T03:29:00.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiO0FVX3lxTE12Q282alBJeHNnYndkaDYtd1h6VFNaY2FQT3hkRFZoZU1peGtHOHNWdnp3eUxyTWxHQUU4?oc=5\" target=\"_blank\">Copper jumps 16% after US imposes tariffs</a>  ",
+      "impact": "up"
+    },
+    {
+      "title": "Chile’s State-Owned Miner Struggles to Hit Annual Target as Copper Price Volatility May Widen",
+      "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxQazR4UXhYSlNsTy1sMFR4RUlLMFgwb2x6VmczMHhLQTBEWmI3alZmUWNQV3pnQ0dNa0V1ZlpVaV94RFZDTkJHbUNFOWlrN3ZwWnFJNjk5WGtrZ2l4YkJIYUxFcTlRWmxlR2RLVmx5aXBsRVhwX25QX214bzZyd0JRM1VUekZSTDhDcEZRQ0JzaHNZMHEyV0c2ZjZPZ1dWNnhfM0pfS1RPQWtRUjdJTEtQa3JqWGdqS0hKWm9zM3NFcEtRbFU?oc=5",
+      "source": "NAI500",
+      "trusted": false,
+      "indirect": false,
+      "publishedAt": "2026-12-31T03:00:51.000Z",
+      "snippet": "<a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxQazR4UXhYSlNsTy1sMFR4RUlLMFgwb2x6VmczMHhLQTBEWmI3alZmUWNQV3pnQ0dNa0V1ZlpVaV94RFZDTkJHbUNFOWlrN3ZwWnFJNjk5WGtrZ2l4YkJIYUxFcTlRWmxlR2RLVmx5aX",
       "impact": "twoway"
     }
   ],
