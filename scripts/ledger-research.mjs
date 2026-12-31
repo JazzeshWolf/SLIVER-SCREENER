@@ -229,7 +229,9 @@ function researchMetal(id) {
         wf.push({ month: m, n: inM.length, avg: r.avg, rate: inM.length ? (r.avg / r.days) * 30.44 : 0, rule: ruleId(best.o) });
       }
       const oos = rate(pool), wfr = rate(wfPool);
-      const fr = perFold.map((f) => f.rate);
+      // Standard error over folds with enough entries to mean something: a
+    // just-listed expiry with 3 entries would otherwise dominate it.
+    const fr = perFold.filter((f) => f.n >= 20).map((f) => f.rate);
       const fitAll = pickBest(members.map((o) => ({ o, r: rateOf(o) })));
       const pickCount = picks.length ? Math.max(...Object.values(picks.reduce((acc, q) => ((acc[q] = (acc[q] ?? 0) + 1), acc), {}))) : 0;
       famOut.push({
