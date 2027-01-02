@@ -81,6 +81,7 @@ fixing the token.
 | `ALERT_MIN_CONV_METALS` | repo **variable** (not a secret) | n/a | unset → the code default (60) |
 | `ALERT_MIN_DTE_METALS` | repo **variable** | n/a | unset → the code default (10 days); `0` turns the minimum off |
 | `ALERT_TOP_N_METALS` | repo **variable** | n/a | unset → the code default (top 3 per commodity by /YR); `all` → every strike at the bar |
+| `ALERT_MODE` | repo **variable** | n/a | unset → `trade` (one position at a time from `research/presets.json`); `watch` → the CONV-60 watch list |
 | cron-job.org job `SLIVER data session` | the owner's cron-job.org account (see Scheduling) | never; cron-job.org disables a job after repeated failures | Actions shows only `schedule` runs again (3–4 a day, none in the morning) |
 | Fine-grained PAT `cron-job.org · SLIVER-SCREENER data` (this repo only, Actions: read & write) | **only** in the `Authorization` header of the cron-job.org job, never a repo secret | **2027-11-02 18:30 UTC** (00:00 IST, 3 Nov 2027; GitHub returns it as `github-authentication-token-expiration` on every dispatch) | cron-job.org history shows HTTP 401 "Bad credentials"; same symptom as above. Make a new token, paste it into the job, update this date |
 
@@ -88,7 +89,48 @@ Settings → Secrets and variables → Actions: secrets on the **Secrets** tab,
 `ALERT_MIN_CONV_METALS`, `ALERT_MIN_DTE_METALS` and `ALERT_TOP_N_METALS` on the **Variables** tab. Never paste the bot token into
 a chat, an issue or a log line.
 
-## Telegram conviction alerts (`scripts/alerts.mjs`, `alerts-state` branch)
+## Telegram alerts (`scripts/alerts.mjs`, `alerts-state` branch)
+
+### 🎯 Trade mode — the default since 2 Jan 2027 (owner's call)
+
+The alerts send the Sell Backtest Ledger's **"All recommended"** preset as **one
+position at a time** (`scripts/trade-alerts.mjs`). Each fresh run: an open
+position is re-marked from its own chain and closed at its **target** (50%
+take-profit), its **stop** (the rule's multiple of the sale price) or **expiry**
+(intrinsic vs the last future seen); with nothing open (and nothing closed this
+same run), the strike with the **best promised return per year across every
+commodity's qualifying strikes** is sold. Cards: 🎯 SELL (sell at, stop,
+target, ₹ a lot, margin, ROM, POP, CONV, days, cushion, *why*: the rule and its
+backtest figures, the next best picks, gate and direction, and a reminder to
+place a **real** stop-loss order), ✅ TARGET / 🛑 STOP / ⌛ EXPIRED, and a
+trade heartbeat (open position, today, record since the switch).
+
+- **The rules are `research/presets.json`**, written by `npm run ledger:research`
+  and committed. The alerts use the backtest's own `passes()`
+  (`scripts/ledger/sim.mjs`), so they send what was tested. A refit changes the
+  alerts only once its `presets.json` is committed — that is a rule change:
+  show the owner the replay and ask first.
+- **Replay** (trade mode is the default): `npm run alerts:replay -- [--quiet]`.
+  11 Aug → 1 Jan: 35 sales, 34 closed (24 targets, 10 stops), +65.9% of margin
+  per lot in total (~14% a month on that path; the out-of-sample estimate is
+  2–6% a month), worst trade −15.6% (a copper gap), 172 messages on 100 days
+  incl. heartbeats. Silver 23 trades, gold 6, copper 5, crude 0.
+- **Pick across commodities by /YR, not a fixed priority**: replayed from eight
+  start dates, 13.8–17.3% a month vs 10.6–17.9% with gold-first priority (which
+  traded only gold), worst month −10% vs −21%. Picking the highest CONV instead
+  of the best /YR made 1.4–7.4% a month: the tested pick is /YR.
+- **The bot assumes the alerted sale was made at the alerted price** and follows
+  it until it exits; it cannot see fills or skipped trades. Its stop is checked
+  only when a snapshot lands (~10 min) and can be gapped through (copper's
+  1390 PE in Oct: stop at 12.56, filled at 26.88).
+- Switching over from a watch-mode state sends one "Trade alerts on" notice with
+  the first SELL; the old `tracked` list is simply no longer followed.
+- **Rollback: repo variable `ALERT_MODE=watch`** restores the CONV-60 watch list
+  described below, untouched. Send test alert → *mock* / *active* follow the mode
+  (*active* in trade mode: the open position re-priced, or what the next fresh
+  run would sell; it never writes the state).
+
+### Watch mode (`ALERT_MODE=watch`): the CONV-60 list
 
 The last step of `data.yml` messages the owner's Telegram bot — the one the NSE
 screener already uses, same chat — when a strike on the Sell tab crosses the
@@ -301,7 +343,9 @@ npm run ledger:page       # → .ledger/sell-ledger.html, publish it to the ledg
 ```
 
 `.ledger/` is gitignored (the dataset is ~25 MB); the write-up in `research/`
-is committed. Rules are scored on every qualifying entry (expected
+is committed, and so is `research/presets.json`, **which the Telegram trade
+alerts read** — committing a new one changes the alerts (ask the owner first).
+Rules are scored on every qualifying entry (expected
 one-position return), validated leave-one-expiry-out plus walk-forward; fixed
 puts-only / calls-only rules are excluded because the whole archive so far is a
 falling market. As of 18 Dec 2026 a 50% take-profit alone loses on silver, gold

@@ -1,5 +1,11 @@
 // ---------------------------------------------------------------------------
-// Telegram conviction alerts for the MCX metals screener (and crude oil).
+// Telegram alerts for the MCX metals screener (and crude oil).
+//
+// TWO MODES (repo variable ALERT_MODE): "trade", the default since 2027-01-02,
+// sends one position at a time from the Sell Backtest Ledger's recommended
+// presets with stop and target (scripts/trade-alerts.mjs, rules in
+// research/presets.json); "watch" is the CONV-60 watch list described below.
+// Freshness, state handling, delivery and the heartbeat timing are shared.
 //
 // Ported from the NSE screener's engine (JazzeshWolf/xerxes scripts/alerts.mjs)
 // and sending to the SAME bot and chat, so every message is headed "⚖️ MCX" to
@@ -49,6 +55,19 @@ import { readFileSync, writeFileSync, existsSync, mkdirSync } from "node:fs";
 import { resolve } from "node:path";
 import { createHash } from "node:crypto";
 import { METALS, METAL_IDS } from "../src/lib/metals.mjs";
+import {
+  candidatesFromView, emptyTrade, formatTradeMessages, loadPresets, mockTradeEvents, stepTrade, tradeEodLines,
+} from "./trade-alerts.mjs";
+
+/**
+ * What the alerts send (repo variable ALERT_MODE):
+ *   "trade" (default since 2027-01-02, owner's call) — one position at a time
+ *           from the Sell Backtest Ledger's recommended presets, with stop and
+ *           target (scripts/trade-alerts.mjs).
+ *   "watch" — the CONV-60 watch list below (NEW / MOVED / DROPPED / LEFT),
+ *           kept as a fallback.
+ */
+export const DEFAULT_MODE = "trade";
 
 /** Alert bar (owner's choice, 2026-10-03: 70 → 60). Replaying 11 Aug–3 Oct at
  *  10+ days left: 213 messages instead of 171, 192 NEW instead of 112; in the
@@ -658,7 +677,7 @@ const readJson = (p) => (existsSync(p) ? JSON.parse(readFileSync(p, "utf8")) : n
  */
 export async function run({
   dataDir, stateDir, now, threshold, minDte = 0, topN = DEFAULT_TOP_N, moveMin = DEFAULT_MOVE_MIN,
-  send, log = console.log, onEvents = () => {},
+  send, log = console.log, onEvents = () => {}, mode = "watch", presets = null,
 }) {
   const { sellView } = await import("../src/lib/sellView.ts");
   const statePath = resolve(stateDir, "metals.json");
@@ -670,6 +689,7 @@ export async function run({
   const rows = new Map();
   const contexts = {};
   const fresh = new Set();
+  const freshTrade = new Map(); // trade mode: metal → { cands, snap, symbol }
   const metals = { ...(prev?.metals ?? {}) };
   for (const id of METAL_IDS) {
     const snap = readJson(resolve(dataDir, `${id}.json`));
@@ -682,6 +702,7 @@ export async function run({
     const view = sellView(live, mcx, prev?.metals?.[id]?.regime, now);
     const c = collectMetal(id, snap, view);
     for (const [k, r] of c.rows) rows.set(k, r);
+    if (mode === "trade") freshTrade.set(id, { cands: candidatesFromView(id, view), snap, symbol: snap.mcx?.symbol ?? METALS[id].feedSymbol });
     contexts[id] = c.context;
     fresh.add(id);
     metals[id] = { lastLiveAt: f.lastLiveAt, fingerprint: f.fingerprint, regime: view.regime.regime };
@@ -691,6 +712,7 @@ export async function run({
   }
 
   let state = prev ? { ...prev } : null;
+  if (mode === "trade") return runTrade({ prev, state, fresh, freshTrade, metals, presets: presets ?? loadPresets(), now, session, today, when, send, log, onEvents, statePath, stateDir });
   if (fresh.size) {
     // A state written before announcements were remembered starts from what
     // it is tracking, so switching this on never re-announces those.
@@ -736,6 +758,72 @@ export async function run({
   writeFileSync(statePath, JSON.stringify(state, null, 1) + "\n");
 }
 
+/** The trade-mode half of run(): one position at a time (scripts/trade-alerts.mjs). */
+async function runTrade({ prev, state, fresh, freshTrade, metals, presets, now, session, today, when, send, log, onEvents, statePath, stateDir }) {
+  if (fresh.size) {
+    const intro = !prev?.trade; // first trade-mode run: say the watch list is retired
+    const trade = prev?.trade ?? emptyTrade(today);
+    const { trade: nextTrade, events } = stepTrade(trade, { fresh: freshTrade, presets, today, now: now.getTime() });
+    onEvents(events);
+    const msgs = formatTradeMessages(events, { when, intro });
+    for (const m of msgs) await send(m);
+    state = { version: 1, ...(prev ?? {}), metals, trade: nextTrade };
+    state = bumpDay(state, fresh, [], session, now.toISOString());
+    const open = nextTrade.open;
+    log(`${events.map((e) => e.kind).join(", ") || "no change"} · ${open ? `holding ${open.metal} ${open.expiry} ${open.strike}${open.type} (mark ${open.mark})` : "flat"} · ${msgs.length} message(s).`);
+  } else if (!prev) {
+    log("No fresh snapshot and no state yet — trade alerts start with the first fresh in-session run.");
+    return;
+  }
+  if (eodDue(now, session) && state.heartbeatDate !== session) {
+    const d = state.day?.date === session ? state.day : emptyDay(session);
+    const dead = METAL_IDS.filter((id) => !(d.runs?.[id] > 0));
+    const runs = METAL_IDS.map((id) => `${METALS[id].emoji} ${d.runs?.[id] ?? 0}`).join("  ");
+    const text = [
+      `${dead.length ? "⚠️" : "✓"} <b>${BRAND} trade alerts · end of day ${dm(session)}</b>`,
+      `Runs checked: ${runs}`,
+      ...tradeEodLines(state.trade ?? emptyTrade(today), session),
+      dead.length ? `\n${dead.map((id) => METALS[id].label).join(", ")} got no fresh data today — check the Actions tab (Refresh MCX data) and the Upstox token.` : "",
+    ].join("\n").trimEnd();
+    await send(text);
+    state = { ...state, heartbeatDate: session };
+    log("Heartbeat sent.");
+  } else if (!fresh.size) {
+    log("Nothing fresh — nothing to do.");
+    return;
+  }
+  mkdirSync(stateDir, { recursive: true });
+  writeFileSync(statePath, JSON.stringify(state, null, 1) + "\n");
+}
+
+/**
+ * `--active` in trade mode: the open position re-priced on the latest
+ * snapshots, or — when flat — what the next fresh run would sell. Reads the
+ * state, never writes it; ignores freshness.
+ */
+export async function activeTradeMessages({ dataDir, stateDir, now, presets = loadPresets() }) {
+  const { sellView } = await import("../src/lib/sellView.ts");
+  const state = readJson(resolve(stateDir, "metals.json"));
+  const trade = state?.trade ?? emptyTrade(istDate(now));
+  const fresh = new Map();
+  let asOf = null;
+  for (const id of METAL_IDS) {
+    const snap = readJson(resolve(dataDir, `${id}.json`));
+    if (!snap?.live) continue;
+    const { live, ...mcx } = snap;
+    const view = sellView(live, mcx, state?.metals?.[id]?.regime, now);
+    fresh.set(id, { cands: candidatesFromView(id, view), snap, symbol: snap.mcx?.symbol ?? METALS[id].feedSymbol });
+    const at = snap.feed?.lastLiveAt;
+    if (at && (!asOf || at > asOf)) asOf = at;
+  }
+  const { events } = stepTrade({ ...trade, open: trade.open ? { ...trade.open } : null }, { fresh, presets, today: istDate(now), now: now.getTime() });
+  const priced = asOf ? `${dm(istDate(new Date(asOf)))} ${istTime(new Date(asOf))} IST` : "no live data";
+  const banner = `🧪 <b>TEST · trade alerts</b> (real data, prices as of ${priced}; nothing is recorded)`;
+  const lines = tradeEodLines(trade, istDate(now)).slice(1);
+  const body = formatTradeMessages(events)[0];
+  return [[banner, ...lines, body ? `\n<i>${trade.open ? "What this run would report:" : "What the next fresh run would send:"}</i>\n\n${body}` : "\n<i>No change on these prices.</i>"].join("\n")];
+}
+
 // --- I/O --------------------------------------------------------------------
 
 export async function sendTelegram(text) {
@@ -779,6 +867,13 @@ export async function main(argv = process.argv) {
   const rawTop = (process.env.ALERT_TOP_N_METALS ?? "").trim().toLowerCase();
   const envTop = Number(rawTop);
   const topN = rawTop === "all" ? Infinity : rawTop !== "" && Number.isInteger(envTop) && envTop > 0 ? envTop : DEFAULT_TOP_N;
+  const mode = (process.env.ALERT_MODE ?? "").trim().toLowerCase() === "watch" ? "watch" : DEFAULT_MODE;
+  if (argv.includes("--active") && mode === "trade") {
+    const msgs = await activeTradeMessages({ dataDir: process.env.ALERTS_DATA_DIR ?? "public/data", stateDir: process.env.ALERTS_STATE_DIR ?? "_alerts", now: new Date() });
+    for (const m of msgs) await sendTelegram(m);
+    console.log("Active trade test sent.");
+    return;
+  }
   if (argv.includes("--active")) {
     const msgs = await activeMessages({
       dataDir: process.env.ALERTS_DATA_DIR ?? "public/data",
@@ -790,6 +885,12 @@ export async function main(argv = process.argv) {
     });
     for (const m of msgs) await sendTelegram(m);
     console.log(`Active-contracts test sent (${msgs.length} message${msgs.length === 1 ? "" : "s"}).`);
+    return;
+  }
+  if (argv.includes("--mock") && mode === "trade") {
+    const [m] = formatTradeMessages(mockTradeEvents(), { when: istTime(new Date()) });
+    await sendTelegram("🧪 <b>MOCK ALERT (test only, not real)</b>\n\n" + m);
+    console.log("Mock trade alert sent.");
     return;
   }
   if (argv.includes("--mock")) {
@@ -810,5 +911,6 @@ export async function main(argv = process.argv) {
     minDte,
     topN,
     send: sendTelegram,
+    mode,
   });
 }

@@ -494,9 +494,26 @@ combined.seq = Object.fromEntries(EXIT_KEYS.map(({ key, exit }) => [key, combine
 
 const out = { asOfT, asOfDay, builtAt: new Date().toISOString(), grid: AXES, defaults: DEFAULT, families: FAMILIES, minTrades: MIN_TRADES, minExpiries: MIN_EXP, metals: results, combined };
 writeFileSync(join(OUT, "research.json"), JSON.stringify(out));
+// The rules the Telegram trade alerts read (scripts/trade-alerts.mjs). It is
+// committed, and changes only when this research is rerun AND the result is
+// committed, so a refit never changes the alerts without the owner seeing it.
+const PRESETS = resolve(arg("presets", "research/presets.json"));
+const presets = {
+  asOfDay, builtAt: out.builtAt, pick: "yr", across: "best",
+  note: "One position at a time. Each run with no open position sells the qualifying strike with the best promised return per year across every commodity with an edge; each commodity's own rule decides what qualifies and how it exits.",
+  rules: Object.fromEntries(Object.entries(results).filter(([, m]) => m.rec?.edge).map(([id, m]) => {
+    const r = m.rec;
+    return [id, {
+      ...r.rule, sentence: r.sentence, confidence: r.confidence,
+      oosPerMonth: +r.oos.perMonth.toFixed(2), oosSE: +r.oosSE.toFixed(2), wfPerMonth: +r.wfPerMonth.toFixed(2),
+      worstTrade: +r.est.worstTrade.toFixed(1), positive: `${r.positiveExpiries}/${r.finishedExpiries}`,
+    }];
+  })),
+};
+writeFileSync(PRESETS, JSON.stringify(presets, null, 1) + "\n");
 mkdirSync(dirname(MD), { recursive: true });
 writeFileSync(MD, markdown(out));
-console.error(`wrote ${join(OUT, "research.json")} and ${MD}`);
+console.error(`wrote ${join(OUT, "research.json")}, ${MD} and ${PRESETS}`);
 }
 
 

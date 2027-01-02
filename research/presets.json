@@ -1,0 +1,84 @@
+{
+ "asOfDay": "2027-01-01",
+ "builtAt": "2027-01-02T11:17:26.268Z",
+ "pick": "yr",
+ "across": "best",
+ "note": "One position at a time. Each run with no open position sells the qualifying strike with the best promised return per year across every commodity with an edge; each commodity's own rule decides what qualifies and how it exits.",
+ "rules": {
+  "silver": {
+   "convMin": 0,
+   "dteMin": 10,
+   "dteMax": 999,
+   "cushMin": null,
+   "gate": "any",
+   "side": "both",
+   "exit": {
+    "tp": 0.5,
+    "stop": 1.5
+   },
+   "sentence": "any CONV, 10+ days to expiry, puts or calls; take profit at 50%, stop at 1.5× the premium",
+   "confidence": "low",
+   "oosPerMonth": 5.64,
+   "oosSE": 2.52,
+   "wfPerMonth": 2.3,
+   "worstTrade": -18.8,
+   "positive": "5/5"
+  },
+  "gold": {
+   "convMin": 0,
+   "dteMin": 10,
+   "dteMax": 999,
+   "cushMin": null,
+   "gate": "any",
+   "side": "both",
+   "exit": {
+    "tp": 0.5,
+    "stop": 1.5
+   },
+   "sentence": "any CONV, 10+ days to expiry, puts or calls; take profit at 50%, stop at 1.5× the premium",
+   "confidence": "low",
+   "oosPerMonth": 6.42,
+   "oosSE": 2.33,
+   "wfPerMonth": 3.53,
+   "worstTrade": -11.1,
+   "positive": "5/5"
+  },
+  "copper": {
+   "convMin": 0,
+   "dteMin": 10,
+   "dteMax": 999,
+   "cushMin": null,
+   "gate": "any",
+   "side": "both",
+   "exit": {
+    "tp": 0.5,
+    "stop": 2
+   },
+   "sentence": "any CONV, 10+ days to expiry, puts or calls; take profit at 50%, stop at 2× the premium",
+   "confidence": "low",
+   "oosPerMonth": 2.3,
+   "oosSE": 12.64,
+   "wfPerMonth": 1.21,
+   "worstTrade": -49.7,
+   "positive": "4/5"
+  },
+  "crude": {
+   "convMin": 0,
+   "dteMin": 10,
+   "dteMax": 999,
+   "cushMin": null,
+   "gate": "any",
+   "side": "both",
+   "exit": {
+    "tp": 0.5
+   },
+   "sentence": "any CONV, 10+ days to expiry, puts or calls; take profit at 50%",
+   "confidence": "low",
+   "oosPerMonth": 3.19,
+   "oosSE": 2.38,
+   "wfPerMonth": 4.03,
+   "worstTrade": -19.8,
+   "positive": "3/3"
+  }
+ }
+}

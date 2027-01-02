@@ -133,11 +133,14 @@ export function passes(rule, c) {
   return true;
 }
 
-const better = (a, b) => (b == null || a.yr > b.yr || (a.yr === b.yr && a.conv > b.conv));
+/** Which qualifying strike to sell: best promised return per year (default) or highest CONV. */
+export const better = (a, b, pick = "yr") => b == null || (pick === "conv"
+  ? a.conv > b.conv || (a.conv === b.conv && a.yr > b.yr)
+  : a.yr > b.yr || (a.yr === b.yr && a.conv > b.conv));
 
 /** One position at a time. `opts.exclude`: expiries whose strikes may not be sold. */
 export function simulate(P, rule, opts = {}) {
-  const { exclude = null, memo = null, from = -Infinity } = opts;
+  const { exclude = null, memo = null, from = -Infinity, pick: pickBy = "yr" } = opts;
   const exit = rule.exit ?? { tp: 0.5 };
   const sold = new Set();
   const trades = [];
@@ -148,7 +151,7 @@ export function simulate(P, rule, opts = {}) {
     for (const c of s.cands) {
       if (exclude && exclude.has(c.exp)) continue;
       if (sold.has(c.key) || !passes(rule, c) || !(c.margin > 0) || !(c.prem > 0)) continue;
-      if (better(c, pick)) pick = c;
+      if (better(c, pick, pickBy)) pick = c;
     }
     if (!pick) continue;
     const x = exitOf(P, pick, exit, memo);
