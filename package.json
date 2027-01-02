@@ -12,7 +12,10 @@
     "test:watch": "vitest",
     "build:data": "node scripts/build-data.mjs",
     "alerts": "vite-node scripts/alerts-run.mjs",
-    "alerts:replay": "vite-node scripts/alerts-replay.mjs"
+    "alerts:replay": "vite-node scripts/alerts-replay.mjs",
+    "ledger:build": "vite-node scripts/ledger-build.mjs",
+    "ledger:research": "node scripts/ledger-research.mjs",
+    "ledger:page": "node scripts/ledger-page.mjs"
   },
   "dependencies": {
     "preact": "^10.24.3"

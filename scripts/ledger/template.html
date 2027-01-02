@@ -1,0 +1,870 @@
+<title>Sell Backtest Ledger</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: one column. Header, the filter deck, summary figures, three views of the same trades (by conviction, by days left, both at once), commodity split, then the full trade book. */
+:root {
+  --bg: #f4f5f7;
+  --surface: #ffffff;
+  --ink: #121820;
+  --ink-2: #4a5463;
+  --ink-3: #737e8e;
+  --rule: #dde1e7;
+  --accent: #2d5ea8;
+  --gain: #17804a;
+  --loss: #c23b27;
+  --gain-bg: #e3f2e9;
+  --loss-bg: #fbe8e4;
+  --open-bg: #e6edf8;
+  --warn-bg: #fbf1d9;
+  --warn: #8a5d00;
+  --silver: #8592a4;
+  --gold: #b48c12;
+  --copper: #b35d2c;
+  --crude: #3b4048;
+  --font-display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-body: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --font-data: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0a0e14; --surface: #111821; --ink: #e6edf3; --ink-2: #a9b4c2; --ink-3: #7c8898;
+    --rule: #232d3a; --accent: #6ea3ff; --gain: #45c283; --loss: #f06e5a;
+    --gain-bg: #10281b; --loss-bg: #2f1713; --open-bg: #142338; --warn-bg: #2d2410; --warn: #e2b54a;
+    --silver: #b4bfcc; --gold: #d8b23c; --copper: #da8455; --crude: #9aa3ad;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0a0e14; --surface: #111821; --ink: #e6edf3; --ink-2: #a9b4c2; --ink-3: #7c8898;
+  --rule: #232d3a; --accent: #6ea3ff; --gain: #45c283; --loss: #f06e5a;
+  --gain-bg: #10281b; --loss-bg: #2f1713; --open-bg: #142338; --warn-bg: #2d2410; --warn: #e2b54a;
+  --silver: #b4bfcc; --gold: #d8b23c; --copper: #da8455; --crude: #9aa3ad;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 14px; line-height: 1.45; }
+.page { max-width: 1360px; margin: 0 auto; padding-inline: 16px; padding-block: 28px 56px; display: grid; gap: 26px; }
+@media (min-width: 720px) { .page { padding-inline: 28px; } }
+
+header { display: grid; gap: 10px; border-bottom: 2px solid var(--ink); padding-bottom: 18px; }
+.eyebrow { font-family: var(--font-data); font-size: 11.5px; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); display: flex; flex-wrap: wrap; gap: 6px 14px; }
+h1 { margin: 0; font-family: var(--font-display); font-stretch: 78%; font-weight: 760; font-size: clamp(30px, 5vw, 46px); line-height: 1.02; letter-spacing: -.01em; text-wrap: balance; }
+h2 { margin: 0; font-family: var(--font-display); font-stretch: 85%; font-size: 21px; font-weight: 700; }
+.lede { margin: 0; color: var(--ink-2); max-width: 78ch; font-size: 15px; }
+.lede b { color: var(--ink); font-weight: 600; }
+
+/* filter deck */
+.deck { display: grid; gap: 14px; background: var(--surface); border: 1px solid var(--rule); padding: 14px 16px; }
+.filters { display: flex; flex-wrap: wrap; gap: 14px 22px; align-items: flex-end; }
+.fgroup { display: grid; gap: 6px; min-width: 0; }
+.flabel { font-family: var(--font-data); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.seg { display: flex; flex-wrap: wrap; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); overflow: hidden; }
+.seg button { font: 500 13px/1 var(--font-body); color: var(--ink-2); background: transparent; border: 0; border-right: 1px solid var(--rule); padding: 8px 10px; cursor: pointer; font-variant-numeric: tabular-nums; }
+.seg button:last-child { border-right: 0; }
+.seg button:hover { color: var(--ink); background: var(--bg); }
+.seg button[aria-pressed="true"] { background: var(--ink); color: var(--bg); }
+.range { display: flex; align-items: center; gap: 6px; font-size: 13px; color: var(--ink-3); }
+.range input { width: 64px; font: 500 13px/1 var(--font-data); padding: 7px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); }
+button.link { font: 500 13px/1 var(--font-body); color: var(--accent); background: none; border: 1px solid var(--rule); border-radius: 6px; padding: 8px 10px; cursor: pointer; }
+button:focus-visible, input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: 1px; }
+.hint { color: var(--ink-3); font-size: 12.5px; margin: 0; }
+
+/* summary */
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1px; background: var(--rule); border: 1px solid var(--rule); }
+.kpi { background: var(--surface); padding: 14px 16px 16px; display: grid; gap: 4px; align-content: start; min-width: 0; }
+.kpi .k { font-family: var(--font-data); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); }
+.kpi .v { font-family: var(--font-display); font-stretch: 85%; font-weight: 700; font-size: 27px; line-height: 1.1; font-variant-numeric: tabular-nums; }
+.kpi .s { color: var(--ink-2); font-size: 12.5px; }
+.pos { color: var(--gain); } .neg { color: var(--loss); }
+
+/* charts */
+.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); gap: 20px; }
+figure { margin: 0; background: var(--surface); border: 1px solid var(--rule); padding: 16px 16px 12px; min-width: 0; }
+figcaption { display: grid; gap: 2px; margin-bottom: 8px; }
+figcaption b { font-family: var(--font-display); font-stretch: 85%; font-size: 16px; font-weight: 680; }
+figcaption span { color: var(--ink-3); font-size: 12.5px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 12px; color: var(--ink-2); margin-top: 4px; }
+.legend i { display: inline-block; vertical-align: -1px; margin-right: 6px; }
+.legend .sw { width: 10px; height: 10px; border-radius: 2px; background: var(--gain); }
+.legend .sw.l { background: var(--loss); }
+.legend .tk { width: 14px; height: 0; border-top: 2px solid var(--ink); vertical-align: 3px; }
+svg text { font-family: var(--font-data); }
+.tip { position: fixed; pointer-events: none; background: var(--ink); color: var(--bg); padding: 8px 10px; border-radius: 6px; font-size: 12px; line-height: 1.45; font-variant-numeric: tabular-nums; white-space: nowrap; z-index: 9; }
+.wrapx { overflow-x: auto; }
+.heat { border-collapse: separate; border-spacing: 3px; font-size: 12px; min-width: 520px; width: 100%; }
+.heat th { font: 500 11px/1.2 var(--font-data); color: var(--ink-3); text-align: center; padding: 4px; }
+.heat th.rowh { text-align: right; padding-right: 8px; white-space: nowrap; }
+.heat td { text-align: center; padding: 7px 4px; border-radius: 4px; font-variant-numeric: tabular-nums; cursor: default; }
+.heat td b { display: block; font-family: var(--font-data); font-size: 12.5px; font-weight: 500; color: var(--ink); }
+.heat td span { font-size: 10.5px; color: var(--ink-2); }
+.heat td.empty { color: var(--ink-3); background: transparent; border: 1px dashed var(--rule); }
+.mtable { border-collapse: collapse; width: 100%; font-size: 13px; min-width: 520px; }
+.mtable th, .mtable td { padding: 7px 8px; border-bottom: 1px solid var(--rule); text-align: right; font-variant-numeric: tabular-nums; }
+.mtable th { font: 500 11px/1.2 var(--font-data); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); }
+.mtable td:first-child, .mtable th:first-child { text-align: left; }
+
+/* trade book */
+.bookhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 16px; }
+.bookhead span { color: var(--ink-3); font-size: 12.5px; }
+.tablewrap { overflow: auto; border: 1px solid var(--rule); background: var(--surface); max-height: 80vh; }
+table.book { border-collapse: separate; border-spacing: 0; width: 100%; font-size: 13px; }
+.book th, .book td { padding: 8px 10px; text-align: right; white-space: nowrap; border-bottom: 1px solid var(--rule); vertical-align: top; }
+.book th { position: sticky; top: 0; background: var(--surface); z-index: 2; font-weight: 500; border-bottom: 1px solid var(--ink-3); }
+.book th button { font: 500 11px/1.2 var(--font-data); letter-spacing: .05em; text-transform: uppercase; color: var(--ink-3); background: none; border: 0; padding: 2px 0; cursor: pointer; text-align: inherit; white-space: normal; max-width: 8.5em; }
+.book th button:hover, .book th button[data-on] { color: var(--ink); }
+.book th.l, .book td.l { text-align: left; }
+.book td.sticky, .book th.sticky { position: sticky; left: 0; background: var(--surface); z-index: 1; }
+.book th.sticky { z-index: 3; }
+.book td { font-variant-numeric: tabular-nums; }
+.num { font-family: var(--font-data); font-size: 12.5px; }
+.sub { display: block; color: var(--ink-3); font-size: 11.5px; font-family: var(--font-data); }
+.strong { font-weight: 600; }
+.book tbody tr:hover td { background: var(--bg); }
+.pill { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.pill.win { background: var(--gain-bg); color: var(--gain); }
+.pill.itm { background: var(--loss-bg); color: var(--loss); }
+.pill.open { background: var(--open-bg); color: var(--accent); }
+.chip { display: inline-block; margin-left: 6px; padding: 1px 6px; border-radius: 4px; font-size: 10.5px; font-family: var(--font-data); background: var(--warn-bg); color: var(--warn); vertical-align: 1px; }
+.empty { padding: 36px 16px; text-align: center; color: var(--ink-3); }
+
+.lab { display: grid; gap: 16px; background: var(--surface); border: 1px solid var(--rule); padding: 18px 16px; scroll-margin-top: 12px; }
+.lab .tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.verdict { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 600; }
+.verdict.good { background: var(--gain-bg); color: var(--gain); }
+.verdict.mid { background: var(--warn-bg); color: var(--warn); }
+.verdict.bad { background: var(--loss-bg); color: var(--loss); }
+.rule { display: flex; flex-wrap: wrap; gap: 6px; }
+.rule span { font: 500 12px/1 var(--font-data); padding: 6px 8px; border: 1px solid var(--rule); border-radius: 4px; color: var(--ink-2); }
+.rule span b { color: var(--ink); font-weight: 600; }
+.labnote { margin: 0; color: var(--ink-2); max-width: 90ch; }
+.findings { margin: 0; padding-left: 18px; display: grid; gap: 6px; max-width: 95ch; color: var(--ink-2); }
+.findings b { color: var(--ink); }
+.setbadge { font-family: var(--font-data); font-size: 11px; padding: 2px 8px; border-radius: 4px; background: var(--open-bg); color: var(--accent); }
+footer { display: grid; gap: 8px; color: var(--ink-2); font-size: 13px; border-top: 1px solid var(--rule); padding-top: 16px; }
+footer h3 { margin: 0; font-family: var(--font-data); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--ink-3); font-weight: 500; }
+footer ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; max-width: 92ch; }
+@media (max-width: 480px) { .seg button { padding: 8px 8px; } .kpi .v { font-size: 22px; } .kpi { padding: 12px; } }
+@media (prefers-reduced-motion: no-preference) { .seg button, .book th button { transition: background .12s, color .12s; } }
+/* passing-now panel */
+.now { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 12px; }
+.ncard { background: var(--surface); border: 1px solid var(--rule); border-top: 3px solid var(--rule); padding: 14px 16px; display: grid; gap: 8px; align-content: start; min-width: 0; }
+.ncard.ok { border-top-color: var(--gain); }
+.ncard.no { border-top-color: var(--loss); }
+.ncard.off { border-top-color: var(--ink-3); }
+.ncard h3 { margin: 0; display: flex; justify-content: space-between; align-items: center; gap: 8px; font-family: var(--font-display); font-stretch: 85%; font-size: 17px; font-weight: 700; }
+.badge { font: 600 12px/1 var(--font-body); padding: 4px 9px; border-radius: 999px; white-space: nowrap; }
+.badge.ok { background: var(--gain-bg); color: var(--gain); }
+.badge.no { background: var(--loss-bg); color: var(--loss); }
+.badge.off { background: var(--bg); color: var(--ink-3); border: 1px solid var(--rule); }
+.ncard .big { font: 600 15px/1.3 var(--font-data); }
+.ncard .grid2 { display: grid; grid-template-columns: auto 1fr; gap: 3px 12px; font-size: 12.5px; color: var(--ink-2); }
+.ncard .grid2 b { color: var(--ink); font-weight: 600; font-family: var(--font-data); font-size: 12px; }
+.fails { margin: 0; padding-left: 16px; color: var(--loss); font-size: 12.5px; }
+.nowhead { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 6px 16px; }
+.nowhead span { color: var(--ink-3); font-size: 12.5px; }
+.range input:disabled, .seg button:disabled { opacity: .55; cursor: not-allowed; }
+.locked { font: 500 11.5px/1.3 var(--font-data); color: var(--warn); background: var(--warn-bg); padding: 6px 10px; border-radius: 4px; }
+.lots { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; font-size: 13px; color: var(--ink-3); }
+.lots input { width: 86px; font: 500 13px/1 var(--font-data); padding: 7px 8px; border: 1px solid var(--rule); border-radius: 6px; background: var(--surface); color: var(--ink); }
+.minis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
+.minis figure { padding: 12px 12px 8px; }
+details.fx { border: 1px solid var(--rule); background: var(--surface); }
+details.fx > summary { cursor: pointer; padding: 10px 14px; font-weight: 600; }
+details.fx > div { padding: 0 14px 14px; display: grid; gap: 14px; }
+.sentence { font-size: 16px; line-height: 1.45; margin: 0; max-width: 90ch; }
+.sentence b { font-weight: 650; }
+.kpis.tight .kpi .v { font-size: 22px; }
+</style>
+
+<div class="page">
+  <header>
+    <div class="eyebrow"><span>MCX options · short premium</span><span id="range"></span><span id="asof"></span></div>
+    <h1>Sell Backtest Ledger</h1>
+    <p class="lede" id="lede"></p>
+  </header>
+
+  <section aria-labelledby="now-h" style="display:grid;gap:10px">
+    <div class="nowhead"><h2 id="now-h">Which commodity is passing now</h2><span id="now-asof"></span></div>
+    <div class="now" id="now"></div>
+  </section>
+
+  <section class="deck" aria-label="Filters">
+    <div class="filters">
+      <div class="fgroup"><span class="flabel">Presets</span><div class="seg" id="f-preset" role="group" aria-label="Presets"></div></div>
+      <div class="fgroup"><span class="flabel">Size</span><div class="lots"><input id="lots" type="number" min="1" step="1" inputmode="numeric" aria-label="Lots"> lots <span>or capital ₹</span><input id="capital" type="number" min="0" step="10000" inputmode="numeric" aria-label="Capital in rupees" placeholder="—"></div></div>
+    </div>
+    <div class="filters">
+      <div class="fgroup"><span class="flabel" id="lb-set">Trades</span><div class="seg" id="f-set" role="group" aria-labelledby="lb-set"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-mode">Count</span><div class="seg" id="f-mode" role="group" aria-labelledby="lb-mode"></div></div>
+      <div class="fgroup" id="g-bar"><span class="flabel" id="lb-bar">Sold when CONV first reached</span><div class="seg" id="f-bar" role="group" aria-labelledby="lb-bar"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-metal">Commodity</span><div class="seg" id="f-metal" role="group" aria-labelledby="lb-metal"></div></div>
+    </div>
+    <div class="filters">
+      <div class="fgroup"><span class="flabel" id="lb-tp">Take profit</span><div class="seg" id="f-tp" role="group" aria-labelledby="lb-tp"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-stop">Stop-loss</span><div class="seg" id="f-stop" role="group" aria-labelledby="lb-stop"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-ts">Time stop</span><div class="seg" id="f-ts" role="group" aria-labelledby="lb-ts"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-status">Today</span><div class="seg" id="f-status" role="group" aria-labelledby="lb-status"></div></div>
+    </div>
+    <div class="filters" id="entryfilters">
+      <div class="fgroup"><span class="flabel">CONV at sale</span><div class="range"><input id="conv-min" type="number" min="0" max="100" inputmode="numeric" aria-label="Minimum CONV"> to <input id="conv-max" type="number" min="0" max="100" inputmode="numeric" aria-label="Maximum CONV"></div></div>
+      <div class="fgroup"><span class="flabel">Days to expiry</span><div class="range"><input id="dte-min" type="number" min="0" max="120" inputmode="numeric" aria-label="Minimum days"> to <input id="dte-max" type="number" min="0" max="120" inputmode="numeric" aria-label="Maximum days"></div></div>
+      <div class="fgroup"><span class="flabel">Cushion, % OTM</span><div class="range"><input id="cush-min" type="number" min="0" max="50" step="0.5" inputmode="decimal" aria-label="Minimum cushion %"> to <input id="cush-max" type="number" min="0" max="50" step="0.5" inputmode="decimal" aria-label="Maximum cushion %"></div></div>
+      <div class="fgroup"><span class="flabel">Min ROM %</span><div class="range"><input id="rom-min" type="number" min="0" max="20" step="0.25" inputmode="decimal" aria-label="Minimum return on margin %"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-pop">POP at sale</span><div class="seg" id="f-pop" role="group" aria-labelledby="lb-pop"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-side">Side</span><div class="seg" id="f-side" role="group" aria-labelledby="lb-side"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-gate">Gate</span><div class="seg" id="f-gate" role="group" aria-labelledby="lb-gate"></div></div>
+      <div class="fgroup"><span class="flabel" id="lb-exp">Expiries</span><div class="seg" id="f-exp" role="group" aria-labelledby="lb-exp"></div></div>
+    </div>
+    <p class="hint" id="rulehint"></p>
+  </section>
+
+  <section class="kpis" id="kpis" aria-label="Summary"></section>
+
+  <section class="charts">
+    <figure>
+      <figcaption><b>Return per year, by conviction at sale</b><span>Finished trades · average per trade · n and win rate under each bar</span></figcaption>
+      <div id="c-conv"></div>
+      <div class="legend"><span><i class="sw"></i><i class="sw l"></i>Made</span><span><i class="tk"></i>Promised at sale</span></div>
+    </figure>
+    <figure>
+      <figcaption><b>Return per year, by days to expiry at sale</b><span>Finished trades · average per trade · n and win rate under each bar</span></figcaption>
+      <div id="c-dte"></div>
+      <div class="legend"><span><i class="sw"></i><i class="sw l"></i>Made</span><span><i class="tk"></i>Promised at sale</span></div>
+    </figure>
+  </section>
+
+  <section class="charts">
+    <figure>
+      <figcaption><b>Conviction × days to expiry</b><span>Return per year made, finished trades · n trades · L = losers · hover for detail</span></figcaption>
+      <div class="wrapx"><table class="heat" id="heat"></table></div>
+    </figure>
+    <figure>
+      <figcaption><b>By commodity</b><span id="bymetal-cap">Same filters · finished trades unless noted</span></figcaption>
+      <div class="wrapx"><table class="mtable" id="bymetal"></table></div>
+    </figure>
+  </section>
+
+  <section class="charts">
+    <figure style="grid-column: 1 / -1">
+      <figcaption><b>Month by month</b><span id="bymonth-cap"></span></figcaption>
+      <div class="wrapx"><table class="mtable" id="bymonth"></table></div>
+    </figure>
+  </section>
+
+  <section style="display:grid;gap:10px;min-width:0">
+    <div class="bookhead"><h2>Every trade</h2><span id="count"></span><button class="link" type="button" id="copy">Copy as CSV</button></div>
+    <div class="tablewrap"><table class="book" id="book"><thead></thead><tbody></tbody></table></div>
+  </section>
+
+  <section class="lab" id="lab" aria-labelledby="lab-h">
+    <div class="bookhead"><h2 id="lab-h">Recommended settings, per commodity</h2><span id="lab-asof"></span></div>
+    <p class="labnote" id="labnote"></p>
+    <div class="tabs seg" id="labtabs" role="group" aria-label="Commodity"></div>
+    <div id="labbody" style="display:grid;gap:16px;min-width:0"></div>
+  </section>
+
+  <section class="lab" aria-labelledby="find-h">
+    <h2 id="find-h">What the research found</h2>
+    <ul class="findings" id="findings"></ul>
+    <h2 style="font-size:17px">What changed since the 10 Dec search</h2>
+    <ul class="findings" id="changes"></ul>
+  </section>
+
+  <footer>
+    <h3>How to read this</h3>
+    <ul>
+      <li><b>Everything the Sell tab listed</b>: a trade is the first time the tab listed a strike (top 8 per side, per expiry) at or above the chosen conviction, one short lot. The other entry filters (days, cushion, ROM, POP, gate, side) act on the figures at that moment. <b>Telegram alerts</b>: the first alert per strike the current rules would have sent.</li>
+      <li><b>Recommended presets</b> show the research's own trades exactly: the rule's entry filters are fixed (shown, not editable), and for <i>one position at a time</i> the page carries the exact sequence for every exit combination, because a different exit changes which trade comes next. With the other trade sets, <i>one position at a time</i> is approximate: it can only sell a strike at its first qualifying moment.</li>
+      <li><b>Exits.</b> Take profit buys back at the first snapshot whose price had decayed to half (or a quarter) of the sale price. A stop buys back at the first snapshot at 1.5×, 2× or 3× the sale price; snapshots land every few minutes to hours, so the fill can be worse than the stop level. A time stop buys back at the first snapshot with that many days or fewer left. Whatever fires first wins; a trade that hits none is held to expiry and settled at intrinsic value against the last future captured. A take-profit does not cap a loss.</li>
+      <li><b>Return on margin</b> is P&amp;L ÷ the broker's margin for one lot, the same for any number of lots; ₹ figures scale with the lots or capital you enter. <b>Return per year</b> made = total return ÷ total days held × 365, over finished trades; promised = the premium's return on margin × 365 ÷ days to expiry at sale.</li>
+      <li><b>Margin</b> is the broker's: a flat share of the futures contract whatever the strike (12.8% silver, 9.1% gold, 9.3% copper; crude's own calibrated scan), matching the owner's Sensibull figures. <b>No brokerage, taxes or slippage</b> anywhere on this page.</li>
+      <li>The sample is small and correlated: four or five monthly expiries per metal and three for crude have run to the end, and strikes on one expiry win or lose together. Confidence is graded on the number of expiries, not trades. A <span class="chip">VRP</span> or <span class="chip">veto</span> flag means the Sell tab's gate was blocking new selling on that expiry when the trade was taken.</li>
+      <li>Reproduce: <code>scripts/ledger-build.mjs</code> → <code>scripts/ledger-research.mjs</code> → <code>scripts/ledger-page.mjs</code> in the repo; the write-up with every table is <code id="mdpath"></code>.</li>
+    </ul>
+  </footer>
+</div>
+
+<script type="application/json" id="ledger">__DATA__</script>
+<script>
+(() => {
+  const D = JSON.parse(document.getElementById("ledger").textContent);
+  const META = D.meta, RS = D.research;
+  const METAL = {
+    silver: { name: "Silver", color: "var(--silver)" },
+    gold: { name: "Gold", color: "var(--gold)" },
+    copper: { name: "Copper", color: "var(--copper)" },
+    crude: { name: "Crude oil", color: "var(--crude)" },
+  };
+  const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const DAY = 864e5;
+  const ist = (t) => new Date(t + 5.5 * 3600e3);
+  const fDate = (t) => { const d = ist(t); return `${d.getUTCDate()} ${MON[d.getUTCMonth()]}`; };
+  const fTime = (t) => ist(t).toISOString().slice(11, 16);
+  const fDay = (ymd) => `${Number(ymd.slice(8, 10))} ${MON[Number(ymd.slice(5, 7)) - 1]}`;
+  const expT = (ymd) => Date.parse(ymd + "T18:00:00Z");
+  const daysBetween = (a, b) => Math.round((Date.parse(b + "T00:00:00Z") - Date.parse(a + "T00:00:00Z")) / DAY);
+  const inr = (n) => (n < 0 ? "−₹" : "₹") + Math.abs(Math.round(n)).toLocaleString("en-IN");
+  const sinr = (n) => (n > 0 ? "+" : "") + inr(n);
+  const pct = (n, d = 1) => (n == null || !isFinite(n) ? "–" : n.toFixed(d) + "%");
+  const spct = (n, d = 1) => (n == null || !isFinite(n) ? "–" : (n > 0 ? "+" : n < 0 ? "−" : "") + Math.abs(n).toFixed(d) + "%");
+  const prem = (n) => n == null ? "–" : n >= 1000 ? Math.round(n).toLocaleString("en-IN") : n >= 100 ? (+n.toFixed(1)).toString() : (+n.toFixed(2)).toString();
+  const sign = (n) => (n > 0 ? "pos" : n < 0 ? "neg" : "");
+  const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
+  const avg = (xs, f) => { const v = xs.map(f).filter((x) => x != null && isFinite(x)); return v.length ? v.reduce((a, b) => a + b, 0) / v.length : null; };
+  const num = (v) => (v === "" || v == null || !isFinite(Number(v)) ? null : Number(v));
+  /** Return per year, pooled: total return ÷ total days held (an average of per-trade ratios explodes on trades stopped within hours). */
+  const pooledYr = (fin) => { const d = fin.reduce((a, t) => a + Math.max(0.25, t.held), 0); return d > 0 ? (fin.reduce((a, t) => a + (t.rom ?? 0), 0) / d) * 365 : null; };
+  const GATE = { none: "", vrp: "VRP", veto: "veto", both: "VRP+veto" };
+  const REC_IDS = Object.keys(METAL).filter((k) => RS.metals[k]?.rec);
+
+  // ---------------------------------------------------------------- state
+  const DEFAULTS = { set: "alerts", recId: null, mode: "every", bar: 0, tp: 50, stop: 0, ts: 0, metals: Object.keys(METAL), side: "all",
+    convMin: "", convMax: "", dteMin: "", dteMax: "", cushMin: "", cushMax: "", romMin: "", pop: 0, gate: "any", status: "all", near: false,
+    lots: 1, capital: "", sort: { key: "at", dir: -1 }, preset: "alerts" };
+  const st = { ...DEFAULTS, metals: new Set(DEFAULTS.metals) };
+  try { const s = JSON.parse(localStorage.getItem("sell-ledger-v4") || "null"); if (s) Object.assign(st, s, { metals: new Set(s.metals || DEFAULTS.metals), sort: s.sort || DEFAULTS.sort }); } catch {}
+  const save = () => { try { localStorage.setItem("sell-ledger-v4", JSON.stringify({ ...st, metals: [...st.metals] })); } catch {} };
+  if (st.set === "rec" && !(st.recId === "all" || REC_IDS.includes(st.recId))) Object.assign(st, DEFAULTS, { metals: new Set(DEFAULTS.metals) });
+  if (st.stop === "own" && !(st.set === "rec" && st.recId === "all")) st.stop = 0;
+
+  const exitKey = () => `${st.tp}|${st.stop}|${st.ts}`;
+  const recOf = (id) => RS.metals[id]?.rec;
+  /** The rule's entry filters, written into the deck when a recommended preset is on. */
+  function ruleFilters(o) {
+    return { bar: [0, 50, 55, 60, 65, 70, 75, 80].includes(o.conv) ? o.conv : 0, convMin: o.conv || "", convMax: "", dteMin: o.dte[0], dteMax: o.dte[1] < 999 ? o.dte[1] : "",
+      cushMin: o.cush || "", cushMax: "", romMin: "", pop: 0, gate: o.gate === "open" ? "open" : "any", side: o.side === "both" ? "all" : o.side, near: false };
+  }
+
+  // ---------------------------------------------------------------- trades
+  const lotsFor = (margin) => { const c = num(st.capital); if (c != null && c > 0) return Math.max(0, Math.floor(c / margin)); return Math.max(1, Math.floor(num(st.lots) ?? 1)); };
+  function finish(t) {
+    t.lots = lotsFor(t.e.margin);
+    t.rom = t.e.margin ? (t.pnl / t.e.margin) * 100 : null;
+    t.promised = t.e.margin ? (t.e.credit / t.e.margin) * 100 : null;
+    t.promisedYr = t.promised != null && t.e.dte > 0 ? (t.promised * 365) / t.e.dte : null;
+    t.madeYr = t.rom != null && t.done ? (t.rom * 365) / Math.max(0.25, t.held) : null;
+    t.left = daysBetween(META.asOfDay, t.expiry);
+    return t;
+  }
+  /** Resolve a sale's exit from its precomputed marks and the exit controls. */
+  function resolve(base, e, now, lot, X = { tp: st.tp, stop: st.stop, ts: st.ts }) {
+    const ev = [];
+    if (X.tp === 50 && e.x.tp50) ev.push(["tp", e.x.tp50]);
+    if (X.tp === 75 && e.x.tp75) ev.push(["tp", e.x.tp75]);
+    const sk = { 1.5: "s15", 2: "s2", 3: "s3" }[X.stop]; if (sk && e.x[sk]) ev.push(["stop", e.x[sk]]);
+    const tk = { 7: "t7", 5: "t5", 3: "t3" }[X.ts]; if (tk && e.x[tk]) ev.push(["time", e.x[tk]]);
+    ev.sort((a, b) => a[1][0] - b[1][0]);
+    let status, exitP, exitAt, done;
+    if (ev.length) { [status, [exitAt, exitP]] = [ev[0][0], ev[0][1]]; done = true; }
+    else if (now.state === "expired") { exitP = now.price ?? e.prem; exitAt = expT(base.expiry); status = exitP > e.prem ? "loss" : exitP > 0 ? "itm" : "win"; done = true; }
+    else { exitP = now.price ?? e.prem; exitAt = null; status = "open"; done = false; }
+    const held = (done ? exitAt : META.lastT) - e.at;
+    return finish({ ...base, e, now, lot, status, done, exitP, exitAt, held: held / DAY, pnl: (e.prem - exitP) * lot,
+      half: e.x.tp50 ? (e.x.tp50[0] - e.at) / DAY : null, dip: e.margin ? ((e.prem - e.worst) * lot / e.margin) * 100 : null });
+  }
+  const meta = (id) => META.metals[id];
+  /** A trade the research already resolved (exact one-position sequence). */
+  function fromSeq(id, x) {
+    const m = meta(id);
+    const e = { at: x.t, conv: x.conv, dte: x.dte, prem: x.prem, credit: x.credit, margin: x.margin, pop: x.pop, fut: x.fut, cush: x.cushPct, sigma: x.sigma, rom: x.rom, yr: x.yr, gate: x.gate, slot: x.slot, x: {}, worst: null };
+    const how = x.how;
+    const status = how === "open" ? "open" : how === "expiry" ? (x.exitPx > x.prem ? "loss" : x.exitPx > 0 ? "itm" : "win") : how;
+    const done = how !== "open";
+    return finish({ metal: id, symbol: m.symbol, expiry: x.exp, strike: x.strike, type: x.type, e, lot: m.lotUnits, status, done,
+      exitP: x.exitPx, exitAt: x.exitT, held: ((x.exitT ?? META.lastT) - x.t) / DAY, pnl: x.pnl, half: null, dip: x.dip, peakConv: x.conv, nowFut: null });
+  }
+  const passCommon = (r, e) => {
+    if (!st.metals.has(r.metal)) return false;
+    const cMin = num(st.convMin), cMax = num(st.convMax), dMin = num(st.dteMin), dMax = num(st.dteMax), kMin = num(st.cushMin), kMax = num(st.cushMax), rMin = num(st.romMin);
+    if (st.side === "PE" || st.side === "CE") { if (r.type !== st.side) return false; }
+    else if (st.side === "trend") { const s = e.score ?? 0; if (s <= -1 && r.type !== "CE") return false; if (s >= 1 && r.type !== "PE") return false; }
+    if (cMin != null && e.conv < cMin) return false;
+    if (cMax != null && e.conv > cMax) return false;
+    if (dMin != null && e.dte < dMin) return false;
+    if (dMax != null && e.dte > dMax) return false;
+    if (kMin != null && !(e.cush >= kMin)) return false;
+    if (kMax != null && !(e.cush <= kMax)) return false;
+    if (rMin != null && !(e.rom >= rMin)) return false;
+    if (st.pop && (e.pop == null || e.pop * 100 < st.pop)) return false;
+    if (st.gate === "open" && e.gate !== "none") return false;
+    if (st.gate === "blocked" && e.gate === "none") return false;
+    if (st.near && e.slot > 1) return false;
+    return true;
+  };
+  /** One position at a time over first-qualifying entries (approximate). */
+  function sequence(T) {
+    const out = []; let busy = -Infinity;
+    const sorted = [...T].sort((a, b) => a.e.at - b.e.at || (b.e.yr ?? 0) - (a.e.yr ?? 0));
+    for (const t of sorted) { if (t.e.at < busy) continue; out.push(t); busy = t.done ? t.exitAt : Infinity; }
+    return out;
+  }
+  function trades() {
+    let T = [];
+    if (st.set === "rec") {
+      const ids = st.recId === "all" ? RS.combined.order : [st.recId];
+      const own = st.stop === "own";
+      if (st.mode === "one") {
+        T = st.recId === "all"
+          ? (own ? RS.combined.trades : RS.combined.seq[exitKey()] ?? []).map((x) => fromSeq(x.metal, x))
+          : (recOf(st.recId)?.seq?.[exitKey()] ?? []).map((x) => fromSeq(st.recId, x));
+      } else {
+        for (const id of ids) for (const x of recOf(id)?.everyEntries ?? []) {
+          const m = meta(id), ex = recOf(id).rule.exit;
+          const X = own ? { tp: ex.tp ? Math.round((1 - ex.tp) * 100) : 0, stop: ex.stop ?? 0, ts: ex.timeStop ?? 0 } : undefined;
+          T.push(resolve({ metal: id, symbol: m.symbol, expiry: x.expiry, strike: x.strike, type: x.type, peakConv: x.conv }, { ...x, x: x.x, worst: x.worst }, x.now, m.lotUnits, X));
+        }
+      }
+    } else {
+      const alertsSet = st.set === "alerts";
+      for (const r of alertsSet ? D.alerts : D.rows) {
+        const e = alertsSet ? r.e : r.entries[st.bar];
+        if (!e || !passCommon(r, e)) continue;
+        T.push(resolve({ metal: r.metal, symbol: r.symbol, expiry: r.expiry, strike: r.strike, type: r.type, peakConv: r.peakConv, alerts: r.alerts }, e, r.now, r.lotUnits));
+      }
+      if (st.mode === "one") T = sequence(T);
+    }
+    if (st.status === "open") T = T.filter((t) => !t.done);
+    if (st.status === "done") T = T.filter((t) => t.done);
+    return T;
+  }
+
+  // ---------------------------------------------------------------- deck
+  function seg(id, items, isOn, onPick, disabled = false) {
+    const el = document.getElementById(id);
+    el.innerHTML = items.map((it, i) => `<button type="button" id="${id}-${i}" aria-pressed="${isOn(it.v)}" ${disabled ? "disabled" : ""}>${it.html}</button>`).join("");
+    el.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => { onPick(items[i].v); save(); render(); }));
+  }
+  const PRESETS = [
+    { v: "alerts", html: "1 · Current alerts" },
+    ...REC_IDS.map((id) => ({ v: id, html: `<span class="dot" style="background:${METAL[id].color}"></span>${METAL[id].name}${recOf(id).edge ? "" : " ✕"}` })),
+    { v: "all", html: "All recommended" },
+    { v: "reset", html: "Reset" },
+  ];
+  function applyPreset(v) {
+    const keep = { lots: st.lots, capital: st.capital, sort: st.sort };
+    if (v === "alerts") Object.assign(st, DEFAULTS, keep, { set: "alerts", preset: "alerts", metals: new Set(DEFAULTS.metals) });
+    else if (v === "reset") Object.assign(st, DEFAULTS, keep, { set: "ledger", preset: "reset", metals: new Set(DEFAULTS.metals) });
+    else if (v === "all") Object.assign(st, DEFAULTS, keep, { set: "rec", recId: "all", mode: "one", preset: "all", stop: "own", metals: new Set(RS.combined.order.length ? RS.combined.order : DEFAULTS.metals) });
+    else { const r = recOf(v), ex = r.rule.exit; Object.assign(st, DEFAULTS, keep, ruleFilters(r.o), { set: "rec", recId: v, mode: "one", preset: v, tp: ex.tp ? Math.round((1 - ex.tp) * 100) : 0, stop: ex.stop ?? 0, ts: ex.timeStop ?? 0, metals: new Set([v]) }); }
+    if (st.stop === "own" && !(st.set === "rec" && st.recId === "all")) st.stop = 0;
+  }
+  function filters() {
+    const locked = st.set === "rec";
+    seg("f-preset", PRESETS, (v) => v === st.preset, (v) => applyPreset(v));
+    seg("f-set", [{ v: "alerts", html: "Telegram alerts (current rules)" }, { v: "ledger", html: "Everything the Sell tab listed" }, ...(locked ? [{ v: "rec", html: `Recommended · ${st.recId === "all" ? "all" : METAL[st.recId].name}` }] : [])],
+      (v) => v === st.set, (v) => { if (v !== "rec") { st.set = v; st.preset = null; if (locked) Object.assign(st, { recId: null }); } });
+    seg("f-mode", [{ v: "every", html: "Every qualifying trade, 1 lot each" }, { v: "one", html: "One position at a time" }], (v) => v === st.mode, (v) => (st.mode = v));
+    document.getElementById("g-bar").style.opacity = st.set === "ledger" ? 1 : 0.45;
+    seg("f-bar", META.bars.map((b) => ({ v: b, html: b === 0 ? "Any" : `${b}+` })), (v) => v === st.bar, (v) => (st.bar = v), locked || st.set !== "ledger");
+    seg("f-metal", Object.entries(METAL).map(([k, m]) => ({ v: k, html: `<span class="dot" style="background:${m.color}"></span>${m.name}` })),
+      (v) => st.metals.has(v), (v) => { if (st.metals.has(v) && st.metals.size > 1) st.metals.delete(v); else st.metals.add(v); }, locked);
+    const allRec = st.set === "rec" && st.recId === "all", own = st.stop === "own";
+    if (own && !allRec) st.stop = 0;
+    seg("f-tp", [{ v: 0, html: "None, hold" }, { v: 50, html: "50%" }, { v: 75, html: "75%" }], (v) => v === st.tp && !own, (v) => (st.tp = v), own);
+    seg("f-stop", [...(allRec ? [{ v: "own", html: "Each rule's own" }] : []), { v: 0, html: "None" }, { v: 1.5, html: "1.5×" }, { v: 2, html: "2×" }, { v: 3, html: "3×" }], (v) => v === st.stop, (v) => { st.stop = v; if (v !== "own") { st.tp = st.tp || 50; } });
+    seg("f-ts", [{ v: 0, html: "None" }, { v: 7, html: "7d left" }, { v: 5, html: "5d" }, { v: 3, html: "3d" }], (v) => v === st.ts && !own, (v) => (st.ts = v), own);
+    seg("f-status", [{ v: "all", html: "All" }, { v: "done", html: "Finished" }, { v: "open", html: "Open" }], (v) => v === st.status, (v) => (st.status = v));
+    seg("f-pop", [0, 85, 90, 95].map((p) => ({ v: p, html: p ? `${p}%+` : "Any" })), (v) => v === st.pop, (v) => (st.pop = v), locked);
+    seg("f-side", [{ v: "all", html: "Both" }, { v: "PE", html: "Puts" }, { v: "CE", html: "Calls" }, { v: "trend", html: "With the trend" }], (v) => v === st.side, (v) => (st.side = v), locked);
+    seg("f-gate", [{ v: "any", html: "Any" }, { v: "open", html: "Exclude blocked" }, { v: "blocked", html: "Only blocked" }], (v) => v === st.gate, (v) => (st.gate = v), locked);
+    seg("f-exp", [{ v: false, html: "All" }, { v: true, html: "Current + next" }], (v) => v === st.near, (v) => (st.near = v), locked);
+    for (const [id, key] of INPUTS) {
+      const el = document.getElementById(id);
+      el.disabled = locked;
+      if (document.activeElement !== el) el.value = st[key] ?? "";
+    }
+    for (const [id, key] of [["lots", "lots"], ["capital", "capital"]]) { const el = document.getElementById(id); if (document.activeElement !== el) el.value = st[key] ?? ""; }
+    const hint = document.getElementById("rulehint");
+    if (locked) {
+      const r = st.recId === "all" ? null : recOf(st.recId);
+      hint.innerHTML = `<span class="locked">${st.recId === "all"
+        ? `All recommended: each commodity under its own rule (${RS.combined.order.map((k) => METAL[k].name).join(" → ") || "none has an edge"}), one position at a time across all of them; when two qualify on the same run, the better out-of-sample record goes first.`
+        : `Recommended ${esc(METAL[st.recId].name)} rule, entry filters fixed: ${esc(r.sentence)}.`}</span> ${st.mode === "one" ? "Exact research sequence for the exit chosen above." : "Every qualifying trade, one lot each, exits as chosen above."} Pick “Everything the Sell tab listed” to explore freely.`;
+    } else {
+      const parts = [st.set === "alerts"
+        ? `the first Telegram alert per strike under the current rules (CONV ${D.alertRules.threshold}+, ${D.alertRules.minDte}+ days left, current and next expiry, top ${D.alertRules.topN} per commodity by return per year, red gates allowed)`
+        : `sold when CONV first reached ${st.bar || "any level"}`];
+      if (num(st.convMin) != null || num(st.convMax) != null) parts.push(`CONV ${st.convMin || 0}–${st.convMax || 100}`);
+      if (num(st.dteMin) != null || num(st.dteMax) != null) parts.push(`${st.dteMin || 0}–${st.dteMax || "∞"} days left`);
+      if (num(st.cushMin) != null || num(st.cushMax) != null) parts.push(`${st.cushMin || 0}–${st.cushMax || "∞"}% out of the money`);
+      if (num(st.romMin) != null) parts.push(`ROM ${st.romMin}%+`);
+      if (st.pop) parts.push(`POP ${st.pop}%+`);
+      if (st.side !== "all") parts.push(st.side === "trend" ? "with the trend" : st.side === "PE" ? "puts" : "calls");
+      if (st.gate !== "any") parts.push(st.gate === "open" ? "gate open only" : "gate blocking only");
+      parts.push(st.near ? "current and next expiry" : "all expiries");
+      hint.textContent = "Showing " + parts.join(" · ") + (st.mode === "one" ? " · one position at a time (approximate: each strike only at its first qualifying moment)." : ".");
+    }
+  }
+  const INPUTS = [["conv-min", "convMin"], ["conv-max", "convMax"], ["dte-min", "dteMin"], ["dte-max", "dteMax"], ["cush-min", "cushMin"], ["cush-max", "cushMax"], ["rom-min", "romMin"]];
+  for (const [id, key] of [...INPUTS, ["lots", "lots"], ["capital", "capital"]]) {
+    document.getElementById(id).addEventListener("input", (ev) => { st[key] = ev.target.value; if (key !== "lots" && key !== "capital") st.preset = null; save(); render(); });
+  }
+
+  // ---------------------------------------------------------------- summary
+  const rup = (t, v) => v * t.lots;
+  function kpis(T) {
+    const fin = T.filter((t) => t.done), op = T.filter((t) => !t.done);
+    const losers = fin.filter((t) => t.pnl < 0).length;
+    const realised = fin.reduce((a, t) => a + rup(t, t.pnl), 0), mtm = op.reduce((a, t) => a + rup(t, t.pnl), 0);
+    const worst = T.reduce((a, t) => (!a || t.rom < a.rom ? t : a), null);
+    const span = (META.lastT - Math.min(...T.map((t) => t.e.at), META.lastT)) / (30.44 * DAY);
+    const sumRom = T.reduce((a, t) => a + (t.rom ?? 0), 0);
+    const marginUsed = st.mode === "one" ? Math.max(0, ...T.map((t) => t.e.margin * t.lots)) : null;
+    const sizeNote = num(st.capital) ? `capital ${inr(num(st.capital))} → lots per trade from its margin` : `${Math.max(1, Math.floor(num(st.lots) ?? 1))} lot${(num(st.lots) ?? 1) > 1 ? "s" : ""} per trade`;
+    const cell = (k, v, s, cls = "") => `<div class="kpi"><span class="k">${k}</span><span class="v ${cls}">${v}</span><span class="s">${s}</span></div>`;
+    document.getElementById("kpis").innerHTML = [
+      cell("Trades", T.length.toLocaleString("en-IN"), `${fin.length} finished · ${op.length} open`),
+      cell("Won", fin.length ? pct(((fin.length - losers) / fin.length) * 100, 0) : "–", `${losers} lost money of ${fin.length} finished`),
+      st.mode === "one"
+        ? cell("Per month, % of margin", span > 0.2 ? spct(sumRom / span, 2) : "–", `one position at a time · ${pct(sumRom, 1)} over ${span.toFixed(1)} months`, sign(sumRom))
+        : cell("Return per trade", pct(avg(fin, (t) => t.rom), 2), `promised ${pct(avg(fin, (t) => t.promised), 2)} at sale · finished`, sign(avg(fin, (t) => t.rom))),
+      cell("Realised P&L", fin.length ? sinr(realised) : "–", sizeNote, sign(realised)),
+      cell("Open P&L", op.length ? sinr(mtm) : "–", op.length ? `marked ${fDate(META.lastT)} ${fTime(META.lastT)} IST` : "nothing open", sign(mtm)),
+      cell("Return per year", pct(pooledYr(fin), 0), `promised ${pct(avg(fin, (t) => t.promisedYr), 0)} · finished, pooled`, sign(pooledYr(fin))),
+      marginUsed != null ? cell("Margin used", marginUsed ? inr(marginUsed) : "–", "largest single position") : cell("Reached 50% decay", T.length ? pct((T.filter((t) => t.half != null).length / T.length) * 100, 0) : "–", "of these trades"),
+      cell("Worst trade", worst ? spct(worst.rom, 1) : "–", worst ? `${esc(worst.symbol)} ${worst.strike} ${worst.type} · ${fDay(worst.expiry)} · ${sinr(rup(worst, worst.pnl))}` : "", worst ? sign(worst.rom) : ""),
+    ].join("");
+  }
+
+  // ---------------------------------------------------------------- charts
+  const tip = document.createElement("div"); tip.className = "tip"; tip.hidden = true; document.body.appendChild(tip);
+  const showTip = (html, ev) => { tip.innerHTML = html; tip.hidden = false; const x = Math.min(window.innerWidth - tip.offsetWidth - 8, ev.clientX + 14); tip.style.left = Math.max(8, x) + "px"; tip.style.top = ev.clientY + 14 + "px"; };
+  const hideTip = () => (tip.hidden = true);
+  const CB = [[0, 49, "<50"], [50, 54, "50–54"], [55, 59, "55–59"], [60, 64, "60–64"], [65, 69, "65–69"], [70, 74, "70–74"], [75, 79, "75–79"], [80, 100, "80+"]];
+  const DB = [[0, 5, "≤5"], [6, 9, "6–9"], [10, 14, "10–14"], [15, 19, "15–19"], [20, 29, "20–29"], [30, 999, "30+"]];
+  function stats(xs) {
+    const fin = xs.filter((t) => t.done);
+    return { n: xs.length, fin: fin.length, wins: fin.filter((t) => t.pnl >= 0).length, losers: fin.filter((t) => t.pnl < 0).length,
+      yr: pooledYr(fin), pyr: avg(fin, (t) => t.promisedYr), rom: avg(fin, (t) => t.rom), pnl: fin.reduce((a, t) => a + rup(t, t.pnl), 0),
+      dip: fin.length ? Math.min(...fin.map((t) => t.dip ?? 0)) : null };
+  }
+  function niceStep(span) { return [0.5, 1, 2, 2.5, 5, 10, 20, 25, 50, 100, 200, 250, 500].find((s) => span / s <= 5) || 1000; }
+  function chart(el, groups) {
+    const W = Math.max(300, el.clientWidth || 420), H = 250, m = { t: 14, r: 8, b: 48, l: 48 };
+    const live = groups.filter((g) => g.s.fin);
+    if (!live.length) { el.innerHTML = `<div class="empty">No finished trades under these filters.</div>`; return; }
+    const vals = live.flatMap((g) => [g.s.yr, g.s.pyr, 0]);
+    let lo = Math.min(...vals), hi = Math.max(...vals);
+    const step = niceStep(hi - lo || 1);
+    lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+    const y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const bw = (W - m.l - m.r) / groups.length, barW = Math.min(40, bw * 0.56);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Average return per year by band">`;
+    for (let v = lo; v <= hi + 1e-9; v += step) {
+      s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)" stroke-width="1"/><text x="${m.l - 8}" y="${y(v) + 4}" text-anchor="end" font-size="10.5" fill="var(--ink-3)">${v}%</text>`;
+    }
+    groups.forEach((g, i) => {
+      const cx = m.l + bw * i + bw / 2;
+      s += `<text x="${cx}" y="${H - m.b + 17}" text-anchor="middle" font-size="11" fill="var(--ink)">${g.label}</text>`;
+      s += `<text x="${cx}" y="${H - m.b + 32}" text-anchor="middle" font-size="10" fill="var(--ink-3)">${g.s.fin ? `n${g.s.fin} · ${Math.round((g.s.wins / g.s.fin) * 100)}%` : "–"}</text>`;
+      if (!g.s.fin) return;
+      s += bar(cx - barW / 2, barW, y(0), y(g.s.yr), g.s.yr >= 0 ? "var(--gain)" : "var(--loss)");
+      s += `<line x1="${cx - barW / 2 - 5}" x2="${cx + barW / 2 + 5}" y1="${y(g.s.pyr)}" y2="${y(g.s.pyr)}" stroke="var(--ink)" stroke-width="2"/>`;
+      s += `<rect class="hit" data-i="${i}" x="${m.l + bw * i}" y="${m.t}" width="${bw}" height="${H - m.t - m.b + 36}" fill="transparent"/>`;
+    });
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink-3)" stroke-width="1"/></svg>`;
+    el.innerHTML = s;
+    el.querySelectorAll(".hit").forEach((h) => {
+      const g = groups[+h.dataset.i];
+      h.addEventListener("mousemove", (ev) => showTip(`<b>${g.title}</b><br>${g.s.fin} finished · ${g.s.losers} lost money<br>Per year: promised ${pct(g.s.pyr, 0)} · made ${pct(g.s.yr, 0)}<br>Per trade: ${pct(g.s.rom, 2)} · P&amp;L ${sinr(g.s.pnl)}<br>Deepest dip ${pct(g.s.dip, 1)} of margin`, ev));
+      h.addEventListener("mouseleave", hideTip);
+    });
+  }
+  function bar(x, w, y0, y1, fill, extra = "") {
+    const up = y1 <= y0, h = Math.abs(y1 - y0), r = Math.min(4, h / 2);
+    const d = up
+      ? `M${x},${y0} V${y1 + r} Q${x},${y1} ${x + r},${y1} H${x + w - r} Q${x + w},${y1} ${x + w},${y1 + r} V${y0} Z`
+      : `M${x},${y0} V${y1 - r} Q${x},${y1} ${x + r},${y1} H${x + w - r} Q${x + w},${y1} ${x + w},${y1 - r} V${y0} Z`;
+    return `<path d="${d}" fill="${fill}" ${extra}/>`;
+  }
+  const inBand = (v, [lo, hi]) => v >= lo && v <= hi;
+  function charts(T) {
+    chart(document.getElementById("c-conv"), CB.map((b) => ({ label: b[2], title: `CONV ${b[2]} at sale`, s: stats(T.filter((t) => inBand(t.e.conv, b))) })));
+    chart(document.getElementById("c-dte"), DB.map((b) => ({ label: b[2], title: `${b[2]} days to expiry at sale`, s: stats(T.filter((t) => inBand(t.e.dte, b))) })));
+  }
+  function heat(T) {
+    const cells = CB.map((c) => DB.map((d) => stats(T.filter((t) => inBand(t.e.conv, c) && inBand(t.e.dte, d)))));
+    const max = Math.max(1, ...cells.flat().filter((s) => s.fin).map((s) => Math.abs(s.yr ?? 0)));
+    let h = `<thead><tr><th class="rowh">CONV \\ days</th>${DB.map((d) => `<th>${d[2]}</th>`).join("")}</tr></thead><tbody>`;
+    CB.forEach((c, i) => {
+      h += `<tr><th class="rowh">${c[2]}</th>`;
+      DB.forEach((d, j) => {
+        const s = cells[i][j];
+        if (!s.fin) { h += `<td class="empty">${s.n ? `${s.n} open` : "·"}</td>`; return; }
+        const k = Math.round(12 + 60 * Math.min(1, Math.abs(s.yr) / max));
+        h += `<td data-i="${i}" data-j="${j}" style="background:color-mix(in srgb, ${s.yr >= 0 ? "var(--gain)" : "var(--loss)"} ${k}%, var(--surface))"><b>${Math.round(s.yr)}%</b><span>n${s.fin}${s.losers ? ` · ${s.losers}L` : ""}</span></td>`;
+      });
+      h += `</tr>`;
+    });
+    const el = document.getElementById("heat");
+    el.innerHTML = h + "</tbody>";
+    el.querySelectorAll("td[data-i]").forEach((td) => {
+      const c = CB[+td.dataset.i], d = DB[+td.dataset.j], s = cells[+td.dataset.i][+td.dataset.j];
+      td.addEventListener("mousemove", (ev) => showTip(`<b>CONV ${c[2]} · ${d[2]} days</b><br>${s.fin} finished · ${s.losers} lost money<br>Per year: promised ${pct(s.pyr, 0)} · made ${pct(s.yr, 0)}<br>Per trade ${pct(s.rom, 2)} · P&amp;L ${sinr(s.pnl)}<br>Deepest dip ${pct(s.dip, 1)} of margin`, ev));
+      td.addEventListener("mouseleave", hideTip);
+    });
+  }
+  function byMetal(T) {
+    let h = `<thead><tr><th>Commodity</th><th>Trades</th><th>Won</th><th>Per trade</th><th>Per year</th><th>Realised P&amp;L</th><th>Open</th><th>Deepest dip</th></tr></thead><tbody>`;
+    for (const [k, mt] of Object.entries(METAL)) {
+      const xs = T.filter((t) => t.metal === k); if (!xs.length) continue;
+      const s = stats(xs), open = xs.filter((t) => !t.done);
+      h += `<tr><td><span class="dot" style="background:${mt.color}"></span>${mt.name}</td><td>${s.n}</td><td>${s.fin ? `${s.wins}/${s.fin}` : "–"}</td><td class="${sign(s.rom)}">${pct(s.rom, 2)}</td><td class="${sign(s.yr)}">${pct(s.yr, 0)}</td><td class="${sign(s.pnl)}">${s.fin ? sinr(s.pnl) : "–"}</td><td>${open.length ? `${open.length} · ${sinr(open.reduce((a, t) => a + rup(t, t.pnl), 0))}` : "–"}</td><td>${pct(s.dip, 1)}</td></tr>`;
+    }
+    document.getElementById("bymetal").innerHTML = h + "</tbody>";
+  }
+  function byMonth(T) {
+    const monthOf = (t) => (t.done ? new Date(t.exitAt + 5.5 * 3600e3).toISOString().slice(0, 7) : "open");
+    const months = [...new Set(T.map(monthOf))].sort((a, b) => (a === "open") - (b === "open") || a.localeCompare(b));
+    const ids = Object.keys(METAL).filter((k) => T.some((t) => t.metal === k));
+    const label = (m) => (m === "open" ? "Still open (marked)" : `${MON[Number(m.slice(5, 7)) - 1]} ${m.slice(0, 4)}`);
+    let h = `<thead><tr><th>Finished in</th>${ids.map((k) => `<th>${METAL[k].name}</th>`).join("")}<th>All</th>${st.mode === "one" ? "<th>% of margin</th>" : ""}</tr></thead><tbody>`;
+    for (const m of months) {
+      const cell = (xs) => { if (!xs.length) return `<td>–</td>`; const p = xs.reduce((a, t) => a + rup(t, t.pnl), 0), l = xs.filter((t) => t.pnl < 0).length;
+        return `<td><span class="${sign(p)}">${sinr(p)}</span><span class="sub">${xs.length} trade${xs.length > 1 ? "s" : ""}${l ? ` · ${l} lost` : ""}</span></td>`; };
+      const xs = T.filter((t) => monthOf(t) === m);
+      const r = xs.reduce((a, t) => a + (t.rom ?? 0), 0);
+      h += `<tr><td>${label(m)}</td>${ids.map((k) => cell(xs.filter((t) => t.metal === k))).join("")}${cell(xs)}${st.mode === "one" ? `<td class="${sign(r)}">${spct(r, 1)}</td>` : ""}</tr>`;
+    }
+    document.getElementById("bymonth").innerHTML = h + "</tbody>";
+    document.getElementById("bymonth-cap").textContent = `P&L at your size, summed by the month each trade closed or expired${st.mode === "one" ? "; last column: return on one position's margin" : ""} · same filters`;
+  }
+
+  // ---------------------------------------------------------------- trade book
+  const PILL = { open: (t) => `<span class="pill open">Open · ${t.left <= 0 ? "expires today" : t.left + "d left"}</span>`, tp: () => `<span class="pill win">Took profit</span>`,
+    stop: () => `<span class="pill itm">Stopped</span>`, time: (t) => `<span class="pill ${t.pnl >= 0 ? "win" : "itm"}">Time exit</span>`, win: () => `<span class="pill win">Expired worthless</span>`,
+    itm: () => `<span class="pill win">Expired ITM, kept some</span>`, loss: () => `<span class="pill itm">Expired ITM, lost</span>` };
+  const COLS = [
+    { k: "at", h: "Sold (IST)", l: 1, sticky: 1, v: (t) => t.e.at, csv: (t) => `${fDate(t.e.at)} ${fTime(t.e.at)}`, c: (t) => `<span class="strong">${fDate(t.e.at)}</span><span class="sub">${fTime(t.e.at)}</span>` },
+    { k: "contract", h: "Contract", l: 1, v: (t) => t.metal + t.expiry, csv: (t) => `${t.symbol} ${t.expiry}`, c: (t) => `<span class="dot" style="background:${METAL[t.metal].color}"></span><span class="strong">${esc(t.symbol)}</span><span class="sub">exp ${fDay(t.expiry)}</span>` },
+    { k: "strike", h: "Strike", v: (t) => t.strike, csv: (t) => `${t.strike} ${t.type}`, c: (t) => `<span class="num strong">${t.strike.toLocaleString("en-IN")} ${t.type}</span><span class="sub">fut ${prem(t.e.fut)}</span>` },
+    { k: "dte", h: "Days left", v: (t) => t.e.dte, csv: (t) => t.e.dte, c: (t) => `<span class="num">${t.e.dte}</span>` },
+    { k: "conv", h: "CONV at sale", v: (t) => t.e.conv, csv: (t) => t.e.conv,
+      c: (t) => `<span class="num strong">${t.e.conv}</span>${t.e.gate && t.e.gate !== "none" ? `<span class="chip" title="Gate blocking on this expiry when sold">${GATE[t.e.gate]}</span>` : ""}${t.alerts > 1 ? `<span class="sub">alerted ×${t.alerts}</span>` : t.peakConv > t.e.conv ? `<span class="sub">peak ${t.peakConv}</span>` : ""}` },
+    { k: "cush", h: "Cushion", v: (t) => t.e.cush ?? 0, csv: (t) => t.e.cush ?? "", c: (t) => `<span class="num">${t.e.cush != null ? t.e.cush.toFixed(1) + "%" : "–"}</span><span class="sub">${t.e.sigma != null ? t.e.sigma.toFixed(2) + "σ" : ""}</span>` },
+    { k: "pop", h: "POP", v: (t) => t.e.pop ?? 0, csv: (t) => t.e.pop != null ? Math.round(t.e.pop * 100) : "", c: (t) => `<span class="num">${t.e.pop != null ? Math.round(t.e.pop * 100) + "%" : "–"}</span>` },
+    { k: "prem", h: "Sold at", v: (t) => t.e.credit, csv: (t) => t.e.prem, c: (t) => `<span class="num">${prem(t.e.prem)}</span><span class="sub">${inr(t.e.credit * t.lots)}${t.lots > 1 ? ` · ${t.lots} lots` : "/lot"}</span>` },
+    { k: "margin", h: "Margin", v: (t) => t.e.margin ?? 0, csv: (t) => t.e.margin ?? "", c: (t) => `<span class="num">${t.e.margin ? inr(t.e.margin * t.lots) : "–"}</span>${t.lots > 1 ? `<span class="sub">${inr(t.e.margin)}/lot</span>` : ""}` },
+    { k: "promised", h: "ROM to be made", v: (t) => t.promisedYr ?? -1, csv: (t) => t.promised?.toFixed(2) ?? "", c: (t) => `<span class="num strong">${pct(t.promised, 2)}</span><span class="sub">${t.promisedYr != null ? Math.round(t.promisedYr) + "% /yr" : ""}</span>` },
+    { k: "dip", h: "Worst dip", v: (t) => t.dip ?? 0, csv: (t) => t.dip?.toFixed(1) ?? "", c: (t) => `<span class="num ${t.dip <= -0.05 ? "neg" : ""}">${t.dip == null ? "–" : t.dip <= -0.05 ? pct(t.dip, 1) : "0%"}</span>` },
+    { k: "status", h: "Outcome", l: 1, v: (t) => ({ open: 4, tp: 3, time: 2, win: 1, itm: 0, stop: -1, loss: -2 })[t.status], csv: (t) => t.status, c: (t) => PILL[t.status](t) },
+    { k: "exit", h: "Exit / now", v: (t) => t.exitP, csv: (t) => t.exitP,
+      c: (t) => `<span class="num">${prem(t.exitP)}</span><span class="sub">${["tp", "stop", "time"].includes(t.status) ? `${fDate(t.exitAt)} · ${t.held.toFixed(1)}d` : t.done ? "settled" : "mark"}</span>` },
+    { k: "pnl", h: "P&L", v: (t) => t.pnl * t.lots, csv: (t) => Math.round(t.pnl * t.lots), c: (t) => `<span class="num strong ${sign(t.pnl)}">${sinr(t.pnl * t.lots)}</span>${t.lots > 1 ? `<span class="sub">${sinr(t.pnl)}/lot</span>` : ""}` },
+    { k: "rom", h: "ROM made", v: (t) => t.rom ?? -999, csv: (t) => t.rom?.toFixed(2) ?? "", c: (t) => `<span class="num ${sign(t.rom)}">${spct(t.rom, 2)}</span><span class="sub">${t.madeYr != null ? Math.round(t.madeYr) + "% /yr" : t.done ? "" : "open"}</span>` },
+  ];
+  let lastRows = [];
+  function table(T) {
+    const thead = document.querySelector("#book thead"), tbody = document.querySelector("#book tbody");
+    thead.innerHTML = `<tr>${COLS.map((c) => `<th class="${c.l ? "l" : ""} ${c.sticky ? "sticky" : ""}" aria-sort="${st.sort.key === c.k ? (st.sort.dir > 0 ? "ascending" : "descending") : "none"}"><button type="button" id="sort-${c.k}" ${st.sort.key === c.k ? "data-on" : ""}>${c.h}${st.sort.key === c.k ? (st.sort.dir > 0 ? " ↑" : " ↓") : ""}</button></th>`).join("")}</tr>`;
+    thead.querySelectorAll("button").forEach((b, i) => b.addEventListener("click", () => {
+      const k = COLS[i].k; st.sort = { key: k, dir: st.sort.key === k ? -st.sort.dir : (["at", "promised", "rom", "pnl", "conv", "pop", "cush"].includes(k) ? -1 : 1) }; save(); render();
+    }));
+    const col = COLS.find((c) => c.k === st.sort.key) || COLS[0];
+    lastRows = [...T].sort((a, b) => { const x = col.v(a), y = col.v(b); return (x < y ? -1 : x > y ? 1 : 0) * st.sort.dir || b.e.at - a.e.at; });
+    tbody.innerHTML = lastRows.length
+      ? lastRows.map((t) => `<tr>${COLS.map((c) => `<td class="${c.l ? "l" : ""} ${c.sticky ? "sticky" : ""}">${c.c(t)}</td>`).join("")}</tr>`).join("")
+      : `<tr><td colspan="${COLS.length}" class="empty l">No trades match these filters. Widen the CONV, days or cushion range, or lower the bar.</td></tr>`;
+    document.getElementById("count").textContent = `${lastRows.length} trades · ${st.mode === "one" ? "one position at a time" : "one row per strike"} · click a column to sort`;
+  }
+  document.getElementById("copy").addEventListener("click", async (ev) => {
+    const csv = [COLS.map((c) => c.h).join(","), ...lastRows.map((t) => COLS.map((c) => `"${String(c.csv(t)).replace(/"/g, '""')}"`).join(","))].join("\n");
+    const btn = ev.currentTarget;
+    try { await navigator.clipboard.writeText(csv); btn.textContent = `Copied ${lastRows.length} rows`; } catch { btn.textContent = "Copy blocked by this viewer"; }
+    setTimeout(() => (btn.textContent = "Copy as CSV"), 2500);
+  });
+
+  // ---------------------------------------------------------------- passing now
+  const confBadge = (r) => !r ? `<span class="badge off">no rule</span>` : !r.edge ? `<span class="badge off">no edge found</span>` : `<span class="badge ${r.confidence === "high" ? "ok" : r.confidence === "medium" ? "ok" : "off"}">${r.confidence} confidence</span>`;
+  function nowPanel() {
+    let h = "";
+    let at = 0;
+    for (const id of Object.keys(METAL)) {
+      const M = RS.metals[id], r = M?.rec, n = M?.now;
+      if (!M) continue;
+      at = Math.max(at, n?.at ?? 0);
+      if (!r || !r.edge) {
+        h += `<div class="ncard off"><h3><span><span class="dot" style="background:${METAL[id].color}"></span>${METAL[id].name}</span><span class="badge off">❌ not traded</span></h3>
+          <div class="big">No edge found — don't trade it on this screen</div>
+          <p class="hint">${r ? `Best rule tried: ${esc(r.sentence)}. Out of sample ${spct(r.oos.perMonth, 2)} a month.` : "No rule passed the sample-size guardrails."}</p></div>`;
+        continue;
+      }
+      const ok = n?.ok;
+      h += `<div class="ncard ${ok ? "ok" : "no"}"><h3><span><span class="dot" style="background:${METAL[id].color}"></span>${METAL[id].name}</span><span class="badge ${ok ? "ok" : "no"}">${ok ? "✅ passing" : "❌ not passing"}</span></h3>`;
+      if (ok) {
+        const b = n.best;
+        h += `<div class="big">${esc(meta(id).symbol)} ${b.strike.toLocaleString("en-IN")} ${b.type} · ${fDay(b.exp)}</div>
+          <div class="grid2"><span>CONV · days</span><b>${b.conv} · ${b.dte}d</b><span>Cushion</span><b>${b.cushPct.toFixed(1)}% · ${b.sigma?.toFixed(2)}σ</b><span>Premium</span><b>${prem(b.prem)} · ${inr(b.credit)}/lot</b><span>ROM</span><b>${pct(b.rom, 2)} of ${inr(b.margin)} · ${b.yr}%/yr</b><span>Gate</span><b>${b.gate === "none" ? "open" : GATE[b.gate] + " blocking"}</b><span>Qualifying since</span><b>${fDate(b.since)} ${fTime(b.since)}</b></div>`;
+        if (n.others?.length) h += `<p class="hint">Also passing: ${n.others.map((o) => `${o.strike} ${o.type} ${fDay(o.exp)} (CONV ${o.conv}, ${pct(o.rom, 1)})`).join(" · ")}</p>`;
+      } else if (n?.nearest) {
+        const b = n.nearest;
+        h += `<div class="big">Closest: ${b.strike.toLocaleString("en-IN")} ${b.type} · ${fDay(b.exp)}</div><ul class="fails">${b.fails.map((f) => `<li>${esc(f)}</li>`).join("")}</ul>`;
+      } else h += `<div class="big">Nothing listed on the latest snapshot</div>`;
+      h += `<p class="hint">Rule: ${esc(r.sentence)} · ${r.confidence} confidence · out of sample ${spct(r.oos.perMonth, 2)}/month</p></div>`;
+    }
+    document.getElementById("now").innerHTML = h;
+    document.getElementById("now-asof").textContent = at ? `latest snapshot ${fDate(at)} ${fTime(at)} IST · refreshed when the page is rebuilt, not live` : "";
+  }
+
+  // ---------------------------------------------------------------- recommended settings (charts)
+  let labId = REC_IDS.find((k) => recOf(k)?.edge) || REC_IDS[0] || "all";
+  try { labId = localStorage.getItem("sell-ledger-lab4") || labId; } catch {}
+  function lineChart(el, series, { yfmt = (v) => v + "%", h = 220 } = {}) {
+    const W = Math.max(280, el.clientWidth || 420), H = h, m = { t: 12, r: 10, b: 26, l: 46 };
+    const pts = series.flatMap((s) => s.pts);
+    if (!pts.length) { el.innerHTML = `<div class="empty">No trades.</div>`; return; }
+    const x0 = Math.min(...pts.map((p) => p[0])), x1 = Math.max(...pts.map((p) => p[0]), x0 + DAY);
+    let lo = Math.min(0, ...pts.map((p) => p[1])), hi = Math.max(0, ...pts.map((p) => p[1]));
+    const step = niceStep(hi - lo || 1); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+    const X = (t) => m.l + (W - m.l - m.r) * ((t - x0) / (x1 - x0)), Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="Cumulative return">`;
+    for (let v = lo; v <= hi + 1e-9; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="var(--ink-3)">${yfmt(+v.toFixed(1))}</text>`;
+    const d0 = new Date(x0 + 5.5 * 3600e3); let mt = Date.UTC(d0.getUTCFullYear(), d0.getUTCMonth() + 1, 1) - 5.5 * 3600e3;
+    for (; mt < x1; mt = Date.UTC(new Date(mt + 6 * 3600e3).getUTCFullYear(), new Date(mt + 6 * 3600e3).getUTCMonth() + 1, 1) - 5.5 * 3600e3) s += `<line x1="${X(mt)}" x2="${X(mt)}" y1="${m.t}" y2="${H - m.b}" stroke="var(--rule)" stroke-dasharray="2 3"/><text x="${X(mt) + 3}" y="${H - 8}" font-size="10" fill="var(--ink-3)">${MON[new Date(mt + 6 * 3600e3).getUTCMonth()]}</text>`;
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)"/>`;
+    for (const se of series) {
+      if (!se.pts.length) continue;
+      const p = [[se.start ?? se.pts[0][0], 0], ...se.pts];
+      const d = p.map((q, i) => `${i ? "L" : "M"}${X(q[0]).toFixed(1)},${Y(q[1]).toFixed(1)}`).join(" ");
+      s += `<path d="${d}" fill="none" stroke="${se.color}" stroke-width="${se.w ?? 2}" opacity="${se.op ?? 1}" stroke-linejoin="round"/>`;
+    }
+    el.innerHTML = s + "</svg>";
+  }
+  function barsChart(el, groups, { fmt = (v) => spct(v, 1), h = 200, hiNote = "chosen" } = {}) {
+    const W = Math.max(260, el.clientWidth || 380), H = h, m = { t: 16, r: 6, b: 40, l: 42 };
+    const live = groups.filter((g) => g.v != null);
+    if (!live.length) { el.innerHTML = `<div class="empty">No data.</div>`; return; }
+    let lo = Math.min(0, ...live.map((g) => g.v)), hi = Math.max(0, ...live.map((g) => g.v));
+    const step = niceStep(hi - lo || 1); lo = Math.floor(lo / step) * step; hi = Math.ceil(hi / step) * step; if (hi === lo) hi = lo + step;
+    const Y = (v) => m.t + (H - m.t - m.b) * (1 - (v - lo) / (hi - lo));
+    const bw = (W - m.l - m.r) / groups.length, barW = Math.min(34, bw * 0.6);
+    let s = `<svg width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img">`;
+    for (let v = lo; v <= hi + 1e-9; v += step) s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(v)}" y2="${Y(v)}" stroke="var(--rule)"/><text x="${m.l - 6}" y="${Y(v) + 4}" text-anchor="end" font-size="10" fill="var(--ink-3)">${+v.toFixed(1)}%</text>`;
+    groups.forEach((g, i) => {
+      const x = m.l + bw * i, cx = x + bw / 2;
+      if (g.hi) s += `<rect x="${x + 1}" y="${m.t - 12}" width="${bw - 2}" height="${H - m.t - m.b + 26}" fill="var(--open-bg)" rx="4"/>`;
+      s += `<text x="${cx}" y="${H - m.b + 14}" text-anchor="middle" font-size="10.5" fill="var(--ink)" font-weight="${g.hi ? 700 : 400}">${esc(g.label)}</text>`;
+      s += `<text x="${cx}" y="${H - m.b + 27}" text-anchor="middle" font-size="9.5" fill="var(--ink-3)">${g.sub ?? ""}</text>`;
+      if (g.v == null) return;
+      s += bar(cx - barW / 2, barW, Y(0), Y(g.v), g.dim ? "var(--ink-3)" : g.v >= 0 ? "var(--gain)" : "var(--loss)", g.dim ? 'opacity="0.45"' : "");
+      s += `<rect class="hit" data-i="${i}" x="${x}" y="${m.t - 12}" width="${bw}" height="${H - m.t - m.b + 40}" fill="transparent"/>`;
+    });
+    s += `<line x1="${m.l}" x2="${W - m.r}" y1="${Y(0)}" y2="${Y(0)}" stroke="var(--ink-3)"/></svg>`;
+    el.innerHTML = s;
+    el.querySelectorAll(".hit").forEach((hh) => { const g = groups[+hh.dataset.i]; hh.addEventListener("mousemove", (ev) => showTip(g.tip ?? `${esc(g.label)}: ${fmt(g.v)}`, ev)); hh.addEventListener("mouseleave", hideTip); });
+  }
+  const fig = (id, title, sub) => `<figure><figcaption><b>${title}</b><span>${sub}</span></figcaption><div id="${id}"></div></figure>`;
+  /** Which factor buckets fall inside the rule's band. */
+  function inRule(o, factor, label) {
+    const rng = (s) => { const m = s.match(/([\d.]+)/g); if (s.startsWith("<")) return [-Infinity, +m[0]]; if (s.endsWith("+")) return [+m[0], Infinity]; return m.length > 1 ? [+m[0], +m[1] + (s.includes("%") ? 0 : 1)] : [+m[0], +m[0] + 1]; };
+    if (factor === "CONV at sale") { if (!o.conv) return true; const [a] = rng(label); return a >= o.conv; }
+    if (factor === "Days to expiry") { const [a, b] = rng(label); return a >= o.dte[0] && (o.dte[1] >= 999 || b - 1 <= o.dte[1]); }
+    if (factor.startsWith("Cushion, %")) { if (!o.cush) return true; const [a] = rng(label); return a >= o.cush; }
+    if (factor === "Gate when sold") return o.gate === "any" || label === "open";
+    return false;
+  }
+  function lab() {
+    const tabs = document.getElementById("labtabs");
+    const ids = [...REC_IDS, "all"];
+    if (!ids.includes(labId)) labId = ids[0];
+    tabs.innerHTML = ids.map((k) => `<button type="button" id="lab-${k}" aria-pressed="${k === labId}">${k === "all" ? "All recommended" : `<span class="dot" style="background:${METAL[k].color}"></span>${METAL[k].name}`}</button>`).join("");
+    tabs.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => { labId = b.id.slice(4); try { localStorage.setItem("sell-ledger-lab4", labId); } catch {} lab(); }));
+    const body = document.getElementById("labbody");
+    const kpi = (k, v, sub, cls = "") => `<div class="kpi"><span class="k">${k}</span><span class="v ${cls}">${v}</span><span class="s">${sub}</span></div>`;
+    if (labId === "all") {
+      const c = RS.combined, s = c.stats;
+      body.innerHTML = `<p class="sentence">Each commodity under its own recommended rule, but <b>one position at a time across all of them</b>. When two qualify on the same data run, the one with the better out-of-sample record goes first (${c.order.map((k) => METAL[k].name).join(" → ") || "no commodity has an edge"}); the other is skipped.</p>
+        <div class="kpis tight">${[kpi("Per month", spct(s.perMonth, 2), "% of one position's margin, take profit 50%", sign(s.perMonth)), kpi("Trades", s.n, `${pct(s.winRate * 100, 0)} won`), kpi("Worst trade", spct(s.worstTrade, 1), "% of margin", sign(s.worstTrade)), kpi("Worst month", spct(s.worstMonth, 1), "% of margin", sign(s.worstMonth)), kpi("Skipped", c.skipped.length, "qualifying sales skipped: another commodity was held")].join("")}</div>
+        <div class="minis">${fig("lab-eq", "Cumulative return, one position at a time", "% of margin per lot · coloured by commodity")}</div>
+        <div><button class="link" type="button" id="lab-apply">Show these trades above</button></div>
+        <details class="fx"><summary>Skipped sales (${c.skipped.length})</summary><div><div class="wrapx"><table class="mtable"><thead><tr><th>When</th><th>Skipped</th><th>CONV</th><th>Held instead</th></tr></thead><tbody>${c.skipped.slice(-40).reverse().map((k) => `<tr><td>${fDate(k.t)} ${fTime(k.t)}</td><td>${METAL[k.metal].name} ${k.strike} ${k.type} · ${fDay(k.exp)}</td><td>${k.conv}</td><td>${METAL[k.for].name}</td></tr>`).join("")}</tbody></table></div></div></details>`;
+      let eq = 0;
+      const pts = c.trades.map((t) => [t.exitT ?? META.lastT, (eq += t.ret)]);
+      lineChart(document.getElementById("lab-eq"), [{ pts, color: "var(--accent)", w: 2.5 }]);
+      document.getElementById("lab-apply").addEventListener("click", () => { applyPreset("all"); save(); render(); document.getElementById("kpis").scrollIntoView({ behavior: "smooth" }); });
+      return;
+    }
+    const M = RS.metals[labId], r = M.rec;
+    const verdict = !r.edge ? `<span class="verdict bad">No edge found — don't trade it on this screen</span>` : `<span class="verdict ${r.confidence === "low" ? "mid" : "good"}">${r.confidence} confidence</span>`;
+    let h = `<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center">${verdict}<span class="hint">data to ${fDay(RS.asOfDay)} · ${M.finished.length} expiries finished (${M.finished.map(fDay).join(", ")}) · ${r.positiveExpiries}/${r.finishedExpiries} held-out finished expiries positive · same rule picked in ${r.stability} folds</span></div>`;
+    h += `<p class="sentence"><b>${r.edge ? "Sell" : "Best rule tried"}:</b> ${esc(r.sentence)}.</p>`;
+    if (r.needsStop) {
+      const alt = r.exits.filter((e) => e.exit.stop && JSON.stringify(e.exit) !== JSON.stringify(r.rule.exit)).sort((a, b) => b.worstTrade - a.worstTrade)[0];
+      h += `<p class="labnote">Its worst trade lost ${pct(-r.est.worstTrade, 1)} of margin, more than 10%.${alt ? ` The tightest alternative, ${esc(alt.label.toLowerCase())}: ${spct(alt.perMonth, 2)} a month expected, worst trade ${spct(alt.worstTrade, 1)}.` : ""} Pick the stop in the deck above to see those trades.</p>`;
+    }
+    h += `<div class="kpis tight">${[
+      kpi("Out of sample", spct(r.oos.perMonth, 2), `per month ± ${r.oosSE.toFixed(2)} · each expiry traded by a rule fitted without it`, sign(r.oos.perMonth)),
+      kpi("In sample", spct(r.inSample.perMonth, 2), `expected per month, fitted on everything · one simulated position made ${spct(r.inSample.pmMin, 1)} to ${spct(r.inSample.pmMax, 1)} from six start dates`, sign(r.inSample.perMonth)),
+      kpi("Walk-forward", spct(r.wfPerMonth, 2), "per month tested, fitted on earlier months only", sign(r.wfPerMonth)),
+      kpi("Win rate", pct(r.est.winRate * 100, 0), `${r.est.n} entries on ${r.est.strikes} strikes, ${r.est.exps} expiries · avg ${spct(r.est.avg, 2)} over ${r.est.days.toFixed(1)} days`),
+      kpi("Worst trade", spct(r.est.worstTrade, 1), "% of margin, any qualifying entry", sign(r.est.worstTrade)),
+      kpi("Worst month", spct(r.inSample.worstMonth, 1), `one position, worst of six start dates · drawdown ${spct(r.inSampleDD, 1)}`, sign(r.inSample.worstMonth)),
+      kpi("Every qualifying trade", spct(r.every.avg, 2), `average per trade · ${r.every.n} trades · worst ${spct(r.every.worstTrade, 1)}`, sign(r.every.avg)),
+    ].join("")}</div>`;
+    h += `<div><button class="link" type="button" id="lab-apply">Apply the ${esc(METAL[labId].name)} preset above</button></div>`;
+    h += `<div class="minis">${fig("lab-reg", "Out of sample, by exit", "the same search run with each exit · expected %/month on held-out expiries · shaded: chosen")}${fig("lab-wf", "Walk-forward, month by month", "rule fitted only on months before · expected %/month while held")}</div>`;
+    h += `<div class="minis">${fig("lab-eq", "Cumulative return, one position at a time", "% of margin per lot · thick: from the first snapshot; thin: five later start dates")}${fig("lab-folds", "Each expiry, traded out of sample", "average return per entry on that expiry, by the rule fitted on the other expiries · grey: still running")}</div>`;
+    const F = Object.fromEntries(M.factors.map((f) => [f.name, f]));
+    h += `<div class="minis">${fig("lab-f-conv", "By CONV at sale", `avg return per trade, ${esc(M.factorsExit)} · shaded: inside the rule`)}${fig("lab-f-dte", "By days to expiry", "same · shaded: inside the rule")}${fig("lab-f-cush", "By cushion, % out of the money", "same · shaded: inside the rule")}${fig("lab-f-gate", "Gate when sold", "same · every listing, not just this rule")}</div>`;
+    h += `<p class="hint">Factor charts: each strike's first listing each day, everything the Sell tab listed for ${esc(METAL[labId].name.toLowerCase())}, exit ${esc(M.factorsExit)} (n under each bar; strikes on one expiry move together). Grey bars have fewer than 15 trades.</p>`;
+    h += `<div class="minis">${fig("lab-sw-conv", "Rule's CONV floor, varied", "score: expected %/month one position at a time · other settings fixed · n = distinct strikes")}${fig("lab-sw-dte", "Rule's days-to-expiry band, varied", "same")}${fig("lab-sw-cush", "Rule's cushion floor, varied", "same")}${fig("lab-sw-gate", "Gate respected or ignored", "same")}</div>`;
+    const chosenExit = (e) => JSON.stringify(e.exit) === JSON.stringify(r.rule.exit);
+    h += `<div class="wrapx"><table class="mtable"><thead><tr><th>Exit, same entry rule</th><th>Entries</th><th>Won</th><th>Per month (expected)</th><th>Avg per trade</th><th>Days held</th><th>Worst trade</th><th>One position, six starts</th><th>One position worst</th><th>Drawdown</th></tr></thead><tbody>${r.exits.map((e) => `<tr${chosenExit(e) ? ' style="font-weight:650"' : ""}><td>${esc(e.label)}${chosenExit(e) ? " ✅" : ""}</td><td>${e.n}</td><td>${pct(e.winRate * 100, 0)}</td><td class="${sign(e.perMonth)}">${spct(e.perMonth, 2)}</td><td class="${sign(e.avg)}">${spct(e.avg, 2)}</td><td>${e.days.toFixed(1)}</td><td class="${sign(e.worstTrade)}">${spct(e.worstTrade, 1)}</td><td class="${sign(e.pathPerMonth)}">${spct(e.pathPerMonth, 2)}</td><td class="${sign(e.pathWorst)}">${spct(e.pathWorst, 1)}</td><td class="neg">${spct(e.dd, 1)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="hint">Every exit on the same entries. A 50% take-profit alone never caps a loss: a trade that never decays is held, which is where the −100%+ trades come from.</p>`;
+    h += `<details class="fx"><summary>How each family of rules did out of sample</summary><div><div class="wrapx"><table class="mtable"><thead><tr><th>Settings tuned</th><th>Rules</th><th>Out of sample /month</th><th>± SE</th><th>Expiries positive</th><th>Walk-forward</th><th>Same pick</th><th>Fit on all data</th></tr></thead><tbody>${M.families.map((f) => `<tr><td>${esc(f.label)}${f.id === M.chosenFamily ? " ✅" : ""}</td><td>${f.members}</td><td class="${sign(f.oosPerMonth)}">${spct(f.oosPerMonth, 2)}</td><td>${f.oosSE.toFixed(2)}</td><td>${f.oosPositive}/${f.folds}</td><td class="${sign(f.wfPerMonth)}">${spct(f.wfPerMonth, 2)}</td><td>${f.stability}</td><td style="text-align:left;white-space:normal">${esc(f.fitSentence ?? "none passed")}</td></tr>`).join("")}</tbody></table></div>
+      <p class="hint">The simplest family within one standard error of the best out-of-sample result is chosen (✅). More settings tuned rarely helped out of sample.</p></div></details>`;
+    if (M.gate) {
+      const g = M.gate;
+      h += `<p class="labnote"><b>Gate:</b> under this rule with the gate ignored, trades taken while the gate was open averaged ${spct(g.open.avg, 2)} (n ${g.open.n}, worst ${spct(g.open.worst, 1)}); trades taken while it was blocking averaged ${spct(g.blocked.avg, 2)} (n ${g.blocked.n} on ${g.blocked.expiries} expiries, worst ${spct(g.blocked.worst, 1)}).</p>`;
+    }
+    body.innerHTML = h;
+    // charts
+    barsChart(document.getElementById("lab-reg"), r.regimes.map((g) => ({ label: g.id === "tp50" ? "50% only" : `+ stop ${g.exit.stop}×`, v: g.oosPerMonth, hi: g.id === r.regime, sub: `${g.positive} exp +`,
+      tip: `<b>${esc(g.label)}</b><br>${spct(g.oosPerMonth, 2)} a month out of sample (± ${g.oosSE?.toFixed(2)})<br>walk-forward ${spct(g.wfPerMonth, 2)}<br>worst held-out trade ${spct(g.oosWorst, 1)}<br>${g.edge ? "has an edge" : "no edge"}<br>${esc(g.sentence ?? "")}` })));
+    barsChart(document.getElementById("lab-wf"), r.wf.map((w) => ({ label: MON[Number(w.month.slice(5, 7)) - 1], v: w.rate, sub: `n${w.n}`, tip: `<b>${w.month}</b><br>${spct(w.rate, 1)} a month while held · avg ${spct(w.avg, 2)} per entry · ${w.n} entries` })));
+    const eqs = r.pathEquity.map((p, i) => ({ pts: p, color: METAL[labId].color, w: i ? 1 : 2.8, op: i ? 0.45 : 1, start: M.firstT + [0, 2.5, 5, 7.5, 10, 12.5][i] * DAY }));
+    lineChart(document.getElementById("lab-eq"), eqs);
+    barsChart(document.getElementById("lab-folds"), r.perFold.map((f) => ({ label: fDay(f.exp), v: f.avg, sub: `n${f.n}`, dim: !f.finished,
+      tip: `<b>${fDay(f.exp)} expiry</b><br>avg ${spct(f.avg, 2)} of margin per entry · ${f.n} entries<br>≈ ${spct(f.rate, 1)} a month while held · worst ${spct(f.worst, 1)}<br>${f.finished ? "finished" : "still running (marked)"}` })));
+    const fchart = (id, name) => {
+      const fct = F[name]; if (!fct) return;
+      barsChart(document.getElementById(id), fct.rows.filter((b) => b.n).map((b) => ({ label: b.label, v: b.avg, sub: `n${b.n}`, hi: inRule(r.o, name, b.label), dim: b.n < 15,
+        tip: `<b>${esc(name)}: ${esc(b.label)}</b><br>${b.n} trades on ${b.expiries} expiries · ${pct(b.winRate * 100, 0)} won<br>avg ${spct(b.avg, 2)} (held to expiry ${spct(b.avgHold, 2)})<br>/YR made ${Math.round(b.yrMade)}% vs promised ${Math.round(b.yrPromised)}%<br>worst ${spct(b.worst, 1)} · worst dip ${spct(b.dip, 1)}` })));
+    };
+    fchart("lab-f-conv", "CONV at sale"); fchart("lab-f-dte", "Days to expiry"); fchart("lab-f-cush", "Cushion, % out of the money"); fchart("lab-f-gate", "Gate when sold");
+    const sw = (id, arr) => barsChart(document.getElementById(id), arr.map((x) => ({ label: x.label, v: x.perMonth, hi: x.chosen, dim: !x.passes, sub: x.passes ? `n${x.strikes}` : "too few",
+      tip: `<b>${esc(x.label)}</b><br>${spct(x.perMonth, 2)} a month expected, one position at a time<br>avg ${spct(x.avg, 2)} per entry · ${x.n} entries on ${x.strikes} strikes<br>worst trade ${spct(x.worstTrade, 1)}${x.passes ? "" : "<br>fails the guardrails"}` })));
+    sw("lab-sw-conv", r.sweeps.conv); sw("lab-sw-dte", r.sweeps.dte); sw("lab-sw-cush", r.sweeps.cush); sw("lab-sw-gate", r.sweeps.gate);
+    document.getElementById("lab-apply").addEventListener("click", () => { applyPreset(labId); save(); render(); document.getElementById("kpis").scrollIntoView({ behavior: "smooth" }); });
+  }
+
+  // ---------------------------------------------------------------- text
+  function findings() {
+    const L = [], C = [];
+    const fmt = (id) => { const r = RS.metals[id]?.rec; return r ? `${METAL[id].name}: ${r.edge ? esc(r.sentence) : "no edge found"} (out of sample ${spct(r.oos.perMonth, 2)}/month, in sample ${spct(r.inSample.perMonth, 2)}, worst trade ${spct(r.inSample.worstTrade, 1)}, ${r.confidence} confidence)` : `${METAL[id].name}: no rule`; };
+    for (const f of D.findings) L.push(`<li>${f}</li>`);
+    for (const f of D.changes) C.push(`<li>${f}</li>`);
+    L.push(`<li><b>The rules, as of ${fDay(RS.asOfDay)}:</b><br>${REC_IDS.map(fmt).join("<br>")}</li>`);
+    document.getElementById("findings").innerHTML = L.join("");
+    document.getElementById("changes").innerHTML = C.join("");
+  }
+
+  function render() { filters(); const T = trades(); kpis(T); charts(T); heat(T); byMetal(T); byMonth(T); table(T); }
+
+  const runs = Object.values(META.metals).reduce((a, m) => a + m.snaps, 0);
+  document.getElementById("range").textContent = `${fDate(META.firstT)} → ${fDate(META.lastT)} 2026`;
+  document.getElementById("asof").textContent = `marked ${fDate(META.lastT)} ${fTime(META.lastT)} IST`;
+  document.getElementById("lab-asof").textContent = `one position at a time · % of the broker's margin per lot · take profit 50% · no costs · data to ${fDay(RS.asOfDay)}`;
+  document.getElementById("labnote").innerHTML = D.labnote;
+  document.getElementById("mdpath").textContent = D.mdPath;
+  document.getElementById("lede").innerHTML =
+    `Every strike the Sell tab listed for silver, gold, copper and crude oil, replayed from <b>${runs.toLocaleString("en-IN")} archived snapshots</b>. The panel below says which commodity's recommended rule has a strike passing right now. Pick a preset, or set conviction, days, cushion, ROM, gate and exit yourself, and see what those trades actually did: P&amp;L at your size, return on real margin, return per year and how deep they dipped first. Further down, each commodity's recommended rule with its out-of-sample evidence.`;
+
+  nowPanel(); findings(); render(); lab();
+  let rz; window.addEventListener("resize", () => { clearTimeout(rz); rz = setTimeout(() => { charts(trades()); lab(); }, 150); });
+})();
+</script>
